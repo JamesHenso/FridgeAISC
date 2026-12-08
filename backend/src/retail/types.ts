@@ -140,6 +140,18 @@ export interface TransferProposal extends SyntheticRecord {
   status: ProposalStatus;
 }
 
+export interface TransferDestination extends SyntheticRecord {
+  source_store_id: string;
+  destination_store_id: string;
+  expected_demand: number;
+  max_transfer_quantity: number;
+  distance_km: number;
+  estimated_hours: number;
+  estimated_transfer_cost: number;
+  storage_compatible: boolean;
+  net_waste_value_after_cost: number;
+}
+
 export interface PromotionProposal extends SyntheticRecord {
   id: string;
   risk_case_id: string;
@@ -155,6 +167,10 @@ export interface PromotionProposal extends SyntheticRecord {
   discount_cost: number;
   explanation: string;
   status: ProposalStatus;
+}
+
+export interface PromotionPolicy {
+  prevent_negative_margin: boolean;
 }
 
 export interface MarketingDraft extends SyntheticRecord {
@@ -246,4 +262,3 @@ export interface RetailState {
   approval_records: ApprovalRecord[];
   outcomes: ActionOutcome[];
 }
-
