@@ -48,6 +48,10 @@ export class RetailAgentCoordinator {
   createActionPlan(riskCaseId: string, asOf: string): ActionPlan {
     const riskCase = this.repository.getRiskCase(riskCaseId);
     if (!riskCase) throw new Error(`Unknown risk case: ${riskCaseId}`);
+    const planId = `PLAN_${riskCase.id}`;
+    if (this.repository.getActionPlan(planId)) {
+      throw new Error(`Action plan already exists for risk case: ${riskCaseId}`);
+    }
 
     const evidence = this.tools.getRiskEvidence(riskCaseId);
     const destinations = this.tools.findTransferDestinations(riskCaseId, asOf);
@@ -74,7 +78,7 @@ export class RetailAgentCoordinator {
       : null;
 
     const plan: ActionPlan = {
-      id: `PLAN_${riskCase.id}`,
+      id: planId,
       risk_case_id: riskCase.id,
       correlation_id: `CORR_${riskCase.id}`,
       created_at: new Date(Date.parse(asOf)).toISOString(),
@@ -100,4 +104,3 @@ export class RetailAgentCoordinator {
     return this.tools.submitForApproval(plan.id, asOf);
   }
 }
-

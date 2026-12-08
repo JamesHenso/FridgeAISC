@@ -60,6 +60,11 @@ describe("golden near-expiry retail copilot scenario", () => {
     assert.equal(outcome.comparison.after_transfer_and_promotion.units_wasted, 0);
     assert.ok(outcome.comparison.after_transfer_and_promotion.revenue > outcome.comparison.after_transfer.revenue);
     assert.deepEqual(app.getOutcomeReport(plan.id), outcome);
+    assert.throws(
+      () => app.generateRecommendation(golden.id),
+      /already exists/i,
+      "regenerating the deterministic plan ID must not bypass the single-execution gate",
+    );
     assert.deepEqual(app.getSyntheticDataset().inventory_lots, inventoryBefore, "simulation must not mutate synthetic inventory");
   });
 
@@ -87,6 +92,8 @@ describe("golden near-expiry retail copilot scenario", () => {
     assert.match(demo.report, /Approval evidence/);
     assert.match(demo.report, /Baseline vs action outcome/);
     assert.match(demo.report, /pnpm retail:demo/);
+    assert.match(demo.report, /supabaseUrl is required/);
+    assert.match(demo.report, /native WebSocket/);
     assert.doesNotMatch(demo.report, /`ackend\//, "Git porcelain leading space must not truncate the first path");
     assert.match(demo.report, /`backend\/package\.json`/);
   });

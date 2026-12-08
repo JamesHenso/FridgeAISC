@@ -104,7 +104,7 @@ The demo regenerates `artifacts/retail-agent-demo-report.md` and prints the risk
 
 The isolated retail suite contains 38 passing tests covering deterministic generation, validation, features, risk, transfer limits/expiry/demand/storage, promotion margin, consent, deterministic copy, approval gates, single execution, audit trail, golden end-to-end behavior, manager authorization, reset, CLI stages, and outcome comparison. TypeScript build passes.
 
-The repository's pre-existing full backend suite fails on this machine under Node 20 during Supabase client initialization (native WebSocket/Node 22 requirement). This was reproduced before the retail implementation and is not caused by/imported into retail tests. Dependencies and household/OCR paths were intentionally left unchanged.
+The repository's pre-existing full backend suite fails during Supabase client initialization: without local Supabase env it raises `supabaseUrl is required`; with dummy local env on Node 20 it reaches the locked client's native WebSocket/Node 22 requirement. Both signatures were reproduced before the retail implementation and are not caused by/imported into retail tests. Dependencies and household/OCR paths were intentionally left unchanged.
 
 ## Known limitations
 
@@ -116,4 +116,3 @@ The repository's pre-existing full backend suite fails on this machine under Nod
 ## Replacing synthetic adapters
 
 Implement `RetailRepository` with a durable database for workflow state and adapters that map POS sales/inventory plus WMS lots/transfers into the existing contracts. Keep risk/decision/coordinator/application interfaces unchanged. A production adapter must add transactions, inventory reservation, idempotency keys, retry/reconciliation, privacy/consent governance, currency precision, observability, and operational error handling before enabling any write integration.
-
