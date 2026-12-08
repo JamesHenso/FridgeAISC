@@ -1,5 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { createRetailApplication } from "../src/retail/application.js";
 import { runRetailDemo } from "../src/retail/cli.js";
 import { InMemoryRetailRepository } from "../src/retail/repository.js";
@@ -71,6 +73,12 @@ describe("golden near-expiry retail copilot scenario", () => {
   it("renders every required CLI demo stage and a reproducible report", () => {
     const demo = runRetailDemo({ write_report: false });
     const output = demo.lines.join("\n");
+    const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
+    const implementationCommit = execFileSync(
+      "git",
+      ["log", "-1", "--format=%h", "--", "backend", "docs/retail-agent-mvp.md"],
+      { cwd: repositoryRoot, encoding: "utf8" },
+    ).trim();
 
     for (const stage of [
       "Risk detected",
@@ -88,6 +96,7 @@ describe("golden near-expiry retail copilot scenario", () => {
       assert.match(output, new RegExp(stage));
     }
     assert.match(demo.report, /Branch: `feat\/agent`/);
+    assert.ok(demo.report.includes(`Generation commit: \`${implementationCommit}\``));
     assert.match(demo.report, /Golden scenario input/);
     assert.match(demo.report, /Approval evidence/);
     assert.match(demo.report, /Baseline vs action outcome/);

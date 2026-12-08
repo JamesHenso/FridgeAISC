@@ -50,7 +50,7 @@ function buildReport(
   outcome: ActionOutcome,
 ): string {
   const branch = git(["branch", "--show-current"]);
-  const commit = git(["rev-parse", "--short", "HEAD"]);
+  const commit = git(["log", "-1", "--format=%h", "--", "backend", "docs/retail-agent-mvp.md"]);
   const files = changedFiles().map((file) => `- \`${file}\``).join("\n");
   const audit = pretty(outcome.comparison);
   return `# Synthetic Near-Expiry Retail Copilot Demo Report
