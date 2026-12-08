@@ -196,6 +196,7 @@ export interface ActionPlan extends SyntheticRecord {
   marketing: MarketingDraft | null;
   tool_outputs: Record<string, unknown>;
   assumptions: string[];
+  manager_edits: string | null;
 }
 
 export interface ApprovalRecord extends SyntheticRecord {
