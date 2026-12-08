@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { createRetailApplication } from "../src/retail/application.js";
+import { runRetailDemo } from "../src/retail/cli.js";
 import { InMemoryRetailRepository } from "../src/retail/repository.js";
 import { generateSyntheticRetailData } from "../src/retail/synthetic.js";
 
@@ -60,6 +61,34 @@ describe("golden near-expiry retail copilot scenario", () => {
     assert.ok(outcome.comparison.after_transfer_and_promotion.revenue > outcome.comparison.after_transfer.revenue);
     assert.deepEqual(app.getOutcomeReport(plan.id), outcome);
     assert.deepEqual(app.getSyntheticDataset().inventory_lots, inventoryBefore, "simulation must not mutate synthetic inventory");
+  });
+
+  it("renders every required CLI demo stage and a reproducible report", () => {
+    const demo = runRetailDemo({ write_report: false });
+    const output = demo.lines.join("\n");
+
+    for (const stage of [
+      "Risk detected",
+      "Evidence",
+      "Transfer recommendation",
+      "Promotion recommendation",
+      "Marketing draft",
+      "Approval status: PENDING_APPROVAL",
+      "Execution blocked before approval",
+      "Approved",
+      "Executed",
+      "Duplicate execution blocked",
+      "Outcome comparison",
+    ]) {
+      assert.match(output, new RegExp(stage));
+    }
+    assert.match(demo.report, /Branch: `feat\/agent`/);
+    assert.match(demo.report, /Golden scenario input/);
+    assert.match(demo.report, /Approval evidence/);
+    assert.match(demo.report, /Baseline vs action outcome/);
+    assert.match(demo.report, /pnpm retail:demo/);
+    assert.doesNotMatch(demo.report, /`ackend\//, "Git porcelain leading space must not truncate the first path");
+    assert.match(demo.report, /`backend\/package\.json`/);
   });
 
   it("builds a promotion-only plan when no destination has demand", () => {
