@@ -7,7 +7,6 @@ import type {
 function assertNonNegative(value: number, field: string): void {
   if (!Number.isFinite(value) || value < 0) throw new Error(`${field} cannot be negative`);
 }
-
 export function validateSyntheticDataset(dataset: SyntheticRetailDataset): void {
   const storeIds = new Set(dataset.stores.map((store) => store.id));
   const productSkus = new Set(dataset.products.map((product) => product.sku));
@@ -82,4 +81,3 @@ export function validateMarketingDraft(draft: MarketingDraft, dataset: Synthetic
     if (!consent?.marketing_allowed) throw new Error(`Marketing consent missing for customer ${customerId}`);
   }
 }
-

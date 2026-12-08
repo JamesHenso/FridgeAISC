@@ -8,7 +8,6 @@ function statusFor(error: Error): number {
   if (/requires|already|Transition/i.test(error.message)) return 409;
   return 400;
 }
-
 function safe(handler: Handler): Handler {
   return (req, res) => {
     try {
@@ -65,4 +64,3 @@ export function createRetailController(application: RetailApplicationService) {
     outcome: safe((req, res) => { res.json(application.getOutcomeReport(req.params.planId)); }),
   };
 }
-

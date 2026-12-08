@@ -138,4 +138,3 @@ Tests use real in-memory repository and engines. They assert deterministic equal
 - Sales forecasts, promotion lift, conversions, and financial simulations are intentionally simple rules.
 - Authorization assumes a trusted `app_metadata.role` claim provisioned outside this MVP.
 - Execution is simulation only; real adapters need idempotency keys, transactions, retries, inventory reservations, privacy controls, and integration reconciliation.
-

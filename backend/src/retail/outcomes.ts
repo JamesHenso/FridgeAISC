@@ -3,7 +3,6 @@ import type { ActionPlan, OutcomeComparison, ScenarioMetrics } from "./types.js"
 function round(value: number): number {
   return Number(value.toFixed(2));
 }
-
 function metrics(overrides: Partial<ScenarioMetrics>): ScenarioMetrics {
   return {
     units_transferred: 0,
@@ -53,4 +52,3 @@ export function buildOutcomeComparison(plan: ActionPlan): OutcomeComparison {
     data_origin: "SYNTHETIC",
   };
 }
-

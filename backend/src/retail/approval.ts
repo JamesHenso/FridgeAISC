@@ -122,4 +122,3 @@ export class ApprovalWorkflow {
     return plan;
   }
 }
-

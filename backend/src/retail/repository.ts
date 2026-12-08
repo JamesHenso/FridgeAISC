@@ -10,7 +10,6 @@ import type {
 function clone<T>(value: T): T {
   return structuredClone(value);
 }
-
 export interface RetailRepository {
   reset(dataset: SyntheticRetailDataset): void;
   getDataset(): SyntheticRetailDataset;
@@ -106,4 +105,3 @@ export class InMemoryRetailRepository implements RetailRepository {
     };
   }
 }
-

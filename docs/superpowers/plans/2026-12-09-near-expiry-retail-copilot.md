@@ -153,4 +153,3 @@
 - [ ] Document architecture/contracts/tools/approval/golden run/adapters/limitations and update the generated report with branch, commit placeholder, changed files, commands, totals, evidence, outcomes, and blockers.
 - [ ] Run `pnpm build`, `pnpm test:retail`, `pnpm retail:demo`, rerun `pnpm test` to confirm the pre-existing Node 20/Supabase failure signature, and inspect git diff/status for scope.
 - [ ] Create final local commits, regenerate report with final commit metadata if needed, amend the documentation commit, verify a clean working tree, and do not push.
-

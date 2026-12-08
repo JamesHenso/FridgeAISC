@@ -22,7 +22,6 @@ export interface RetailApplicationOptions {
   marketing_provider?: MarketingProvider;
   planner?: RetailPlanner;
 }
-
 export interface ProposalEvidenceView {
   plan_id: string;
   correlation_id: string;
@@ -127,4 +126,3 @@ export function createRetailApplication(options: RetailApplicationOptions = {}):
   );
   return new RetailApplicationService(repository, tools, coordinator, asOf);
 }
-

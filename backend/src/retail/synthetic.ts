@@ -23,7 +23,6 @@ function seededRandom(seed: number): () => number {
     return ((next ^ (next >>> 14)) >>> 0) / 4_294_967_296;
   };
 }
-
 function isoAt(referenceMs: number, dayOffset: number): string {
   return new Date(referenceMs + dayOffset * DAY_MS).toISOString();
 }
@@ -173,4 +172,3 @@ export function generateSyntheticRetailData(seed: number, asOf: string): Synthet
   validateSyntheticDataset(result);
   return result;
 }
-

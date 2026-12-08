@@ -5,7 +5,6 @@ export interface MarketingProviderInput {
   promotion: PromotionProposal;
   audience_customer_ids: string[];
 }
-
 export interface MarketingProvider {
   draft(input: MarketingProviderInput): MarketingDraft;
 }
@@ -26,4 +25,3 @@ export class DeterministicMarketingProvider implements MarketingProvider {
     };
   }
 }
-

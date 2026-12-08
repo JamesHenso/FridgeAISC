@@ -12,7 +12,6 @@ const SALES_WINDOW_DAYS = 60;
 function round(value: number): number {
   return Number(value.toFixed(2));
 }
-
 function salesForLot(dataset: SyntheticRetailDataset, lot: InventoryLot, asOfMs: number) {
   const windowStart = asOfMs - SALES_WINDOW_DAYS * DAY_MS;
   return dataset.sales_history.filter((sale) => {
@@ -108,4 +107,3 @@ export function detectRiskCases(dataset: SyntheticRetailDataset, asOf: string): 
     return [riskCase];
   });
 }
-

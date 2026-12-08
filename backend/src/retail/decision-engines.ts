@@ -14,7 +14,6 @@ const SALES_WINDOW_DAYS = 60;
 function round(value: number): number {
   return Number(value.toFixed(2));
 }
-
 function averageDailySales(
   dataset: SyntheticRetailDataset,
   storeId: string,
@@ -175,4 +174,3 @@ export function selectEligibleAudience(
     .map((customer) => customer.customer_id)
     .sort();
 }
-

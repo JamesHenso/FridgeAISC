@@ -6,4 +6,3 @@ export function requireRetailManager(req: Request, res: Response, next: NextFunc
   }
   next();
 }
-

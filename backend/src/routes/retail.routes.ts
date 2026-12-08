@@ -22,4 +22,3 @@ export function createRetailRoutes(application: RetailApplicationService = creat
 }
 
 export default createRetailRoutes;
-
