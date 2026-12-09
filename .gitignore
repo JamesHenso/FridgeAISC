@@ -56,8 +56,14 @@ env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Retail AI: corpora, vector indexes, model weights, and local caches are
+# reproducible/runtime artifacts. Commit source registries and evaluation
+# reports instead of redistributing downloaded third-party pages or models.
 retail-ai/data/knowledge/
-retail-ai/data/knowledge-bge-m3/
+retail-ai/data/knowledge-*/
+retail-ai/models/
+retail-ai/.cache/
+retail-ai/**/*.gguf
 retail-ai/data/index/
 retail-ai/src/*.egg-info/
 

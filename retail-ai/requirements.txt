@@ -1,0 +1,12 @@
+# Cài từ thư mục retail-ai:
+#   python -m pip install -r requirements.txt
+#
+# Mã nguồn lõi, generator, alert agent và hash retrieval chỉ dùng Python
+# standard library. Hai dependency dưới đây tái tạo benchmark semantic
+# retrieval bằng BAAI/bge-m3 và FAISS.
+FlagEmbedding==1.4.2
+faiss-cpu==1.16.1
+
+# llama-cpp-python là dependency tùy chọn cho Qwen GGUF và chưa cần cho
+# benchmark hiện tại. Khi nhóm chọn model generation, cài bằng:
+#   python -m pip install "llama-cpp-python>=0.3,<1"
