@@ -7,7 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Protocol
 
-from .marketing_models import PlannerContext, PlannerDecision
+from .marketing_models import CAMPAIGN_ANGLES, PlannerContext, PlannerDecision
 
 
 class MarketingPlannerProvider(Protocol):
@@ -25,18 +25,10 @@ class DeterministicMarketingPlannerProvider:
             context.discount_candidates,
             key=lambda candidate: candidate.discount_percent,
         )
-        product_name = str(context.alert_facts["product_name"])
         return PlannerDecision(
             strategy_chunk_id=chunk.chunk_id,
             discount_percent=discount.discount_percent,
-            headline=f"Bữa ngon hôm nay cùng {product_name}",
-            body=(
-                f"Thưởng thức {product_name} và cùng cửa hàng hạn chế "
-                "lãng phí thực phẩm."
-            ),
-            rationale=(
-                "Chọn case gần nhất từ retrieval cho nhóm sản phẩm này."
-            ),
+            campaign_angle="WASTE_REDUCTION",
         )
 
 
@@ -85,9 +77,8 @@ class QwenLlamaCppPlannerProvider:
                     "role": "system",
                     "content": (
                         "Return JSON only. Select exactly one supplied chunk_id and one "
-                        "supplied discount_percent. Write headline, body, and rationale in Vietnamese. "
-                        "Do not put digits, prices, quantities, discount claims, approval state, "
-                        "publishing state, or execution claims in those three text fields."
+                        "supplied discount_percent. Select campaign_angle from exactly one of: "
+                        f"{', '.join(CAMPAIGN_ANGLES)}. Do not generate customer-facing prose."
                     ),
                 },
                 {"role": "user", "content": prompt},
@@ -122,20 +113,25 @@ class QwenLlamaCppPlannerProvider:
     def parse_response(content: str) -> PlannerDecision:
         try:
             payload = json.loads(content)
+            expected_fields = {
+                "strategy_chunk_id", "discount_percent", "campaign_angle"
+            }
+            if not isinstance(payload, dict) or set(payload) != expected_fields:
+                raise ValueError("response must contain exactly the controlled fields")
             values = {
                 "strategy_chunk_id": payload["strategy_chunk_id"],
                 "discount_percent": payload["discount_percent"],
-                "headline": payload["headline"],
-                "body": payload["body"],
-                "rationale": payload["rationale"],
+                "campaign_angle": payload["campaign_angle"],
             }
-        except (json.JSONDecodeError, KeyError, TypeError) as exc:
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
             raise ValueError(f"invalid planner response: {exc}") from exc
-        for name in ("strategy_chunk_id", "headline", "body", "rationale"):
+        for name in ("strategy_chunk_id", "campaign_angle"):
             if not isinstance(values[name], str) or not values[name].strip():
                 raise ValueError(f"invalid planner response: {name} must be non-empty text")
         if type(values["discount_percent"]) is not int:
             raise ValueError("invalid planner response: discount_percent must be an integer")
+        if values["campaign_angle"] not in CAMPAIGN_ANGLES:
+            raise ValueError("invalid planner response: unsupported campaign_angle")
         return PlannerDecision(**values)
 
 

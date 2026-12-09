@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import hashlib
-import re
 
 from .alert_models import ExpiryAlert, SourceProduct
 from .marketing_models import (
+    CAMPAIGN_ANGLES,
     MarketingCitation,
     MarketingPolicy,
     MarketingProposal,
@@ -72,15 +72,23 @@ class NearExpiryMarketingAgent:
         }
         if decision.discount_percent not in candidate_by_percentage:
             raise ValueError("planner selected a value outside the discount candidate tool output")
-        self._validate_planner_copy(decision.headline, decision.body, decision.rationale)
+        if decision.campaign_angle not in CAMPAIGN_ANGLES:
+            raise ValueError("planner selected an unsupported campaign angle")
         selected_chunk = selected_chunks[decision.strategy_chunk_id]
         selected_discount = candidate_by_percentage[decision.discount_percent]
+        headline, body, rationale = self._render_copy(
+            alert,
+            selected_discount.discount_percent,
+            selected_discount.discounted_unit_price,
+            selected_discount.currency,
+            decision.campaign_angle,
+            selected_chunk.chunk_id,
+        )
         identity = "\0".join((
             alert.alert_id,
             selected_chunk.chunk_id,
             str(selected_discount.discount_percent),
-            decision.headline,
-            decision.body,
+            decision.campaign_angle,
         ))
         proposal_id = f"MKT_{hashlib.sha256(identity.encode('utf-8')).hexdigest()[:20]}"
         citation = MarketingCitation(
@@ -100,19 +108,9 @@ class NearExpiryMarketingAgent:
             product_id=alert.product_id,
             strategy_chunk_id=selected_chunk.chunk_id,
             selected_discount=selected_discount,
-            headline=(
-                f"Giảm {selected_discount.discount_percent}%: "
-                f"{decision.headline.strip()}"
-            ),
-            body=(
-                f"{decision.body.strip()} Phạm vi đề xuất: "
-                f"{alert.quantity_on_hand} sản phẩm {alert.product_name}. "
-                "Nội dung chỉ được sử dụng sau khi quản lý phê duyệt."
-            ),
-            rationale=(
-                f"Chiến lược được truy xuất từ {selected_chunk.chunk_id}. "
-                f"{decision.rationale.strip()}"
-            ),
+            headline=headline,
+            body=body,
+            rationale=rationale,
             citations=(citation,),
             policy_version=policy.policy_version,
             alert_evidence=alert.evidence,
@@ -130,20 +128,32 @@ class NearExpiryMarketingAgent:
         )
 
     @staticmethod
-    def _validate_planner_copy(*values: str) -> None:
-        combined = " ".join(values)
-        lowered = combined.casefold()
-        forbidden = (
-            "%", "discount", "giảm", "price", "giá", "cost", "chi phí",
-            "margin", "biên lợi nhuận", "quantity", "số lượng", "tồn kho",
-            "approved", "rejected", "executed", "pending_approval", "publish",
-            "phê duyệt", "đăng bài", "thực thi",
+    def _render_copy(
+        alert: ExpiryAlert,
+        discount_percent: int,
+        discounted_unit_price: int,
+        currency: str,
+        campaign_angle: str,
+        strategy_chunk_id: str,
+    ) -> tuple[str, str, str]:
+        angle_messages = {
+            "WASTE_REDUCTION": "Cùng cửa hàng hạn chế lãng phí thực phẩm.",
+            "VALUE": "Một lựa chọn tiết kiệm cho nhu cầu hôm nay.",
+            "URGENCY": "Ưu đãi dành cho lô sản phẩm đang gần hạn.",
+            "LOYALTY": "Ưu đãi gần hạn dành cho khách hàng của cửa hàng.",
+        }
+        message = angle_messages[campaign_angle]
+        headline = f"Giảm {discount_percent}% cho {alert.product_name} gần hạn"
+        body = (
+            f"{message} Còn {alert.quantity_on_hand} sản phẩm, giá đề xuất "
+            f"{discounted_unit_price:,} {currency} mỗi sản phẩm. "
+            "Nội dung đang chờ quản lý phê duyệt và chưa được đăng."
         )
-        if re.search(r"\d", combined) or any(term in lowered for term in forbidden):
-            raise ValueError(
-                "planner copy must not contain numeric, pricing, inventory, "
-                "approval, publishing, or execution claims"
-            )
+        rationale = (
+            f"Góc truyền thông {campaign_angle}; chiến lược được truy xuất từ "
+            f"{strategy_chunk_id}; mức giảm do discount tool tính theo margin policy."
+        )
+        return headline, body, rationale
 
 
 __all__ = ["NearExpiryMarketingAgent"]

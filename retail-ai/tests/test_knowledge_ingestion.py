@@ -73,10 +73,13 @@ class KnowledgeRegistryTests(unittest.TestCase):
         return path
 
     def test_loads_reviewed_https_sources_with_provenance(self) -> None:
-        sources = load_source_registry(self._write_registry(source_payload()))
+        payload = source_payload()
+        payload["sources"][1]["include_headings"] = ["Combo tiết kiệm"]
+        sources = load_source_registry(self._write_registry(payload))
 
         self.assertEqual([source.source_id for source in sources], ["CASE_001", "GUIDE_001"])
         self.assertEqual(sources[0].publisher, "Example Retailer")
+        self.assertEqual(sources[0].include_headings, ("Combo tiết kiệm",))
         self.assertEqual(sources[1].published_at, "2024-01-02")
 
     def test_rejects_duplicate_ids_non_https_and_unreviewed_hosts(self) -> None:
@@ -102,6 +105,23 @@ class KnowledgeRegistryTests(unittest.TestCase):
             with self.subTest(source_id=unsafe):
                 with self.assertRaisesRegex(ValueError, "source_id"):
                     load_source_registry(self._write_registry(payload))
+
+    def test_rejects_invalid_reviewed_heading_filter(self) -> None:
+        for headings in ("not-an-array", [""], ["Case", "case"]):
+            payload = source_payload()
+            payload["sources"][1]["include_headings"] = headings
+            with self.subTest(headings=headings):
+                with self.assertRaisesRegex(ValueError, "include_headings"):
+                    load_source_registry(self._write_registry(payload))
+
+    def test_committed_circlek_source_has_reviewed_content_boundaries(self) -> None:
+        sources = load_source_registry(PROJECT_ROOT / "config" / "marketing_sources.json")
+        circlek = next(source for source in sources if source.source_id == "CIRCLEK_CK_CLUB")
+
+        self.assertEqual(
+            circlek.include_headings,
+            ("GIỚI THIỆU", "ƯU ĐÃI CHO THÀNH VIÊN"),
+        )
 
 
 class KnowledgeIngestionTests(unittest.TestCase):
@@ -147,6 +167,46 @@ class KnowledgeIngestionTests(unittest.TestCase):
         self.assertIn("Dynamic Pricing and Markdowns", combined)
         self.assertNotIn("Menu không phải nội dung", combined)
         self.assertNotIn("Thông tin bản quyền", combined)
+
+    def test_reviewed_heading_filter_excludes_unrelated_article_sections(self) -> None:
+        payload = source_payload()
+        payload["sources"] = [payload["sources"][1]]
+        payload["sources"][0]["include_headings"] = ["Combo tiết kiệm"]
+        registry = self.root / "filtered-sources.json"
+        registry.write_text(json.dumps(payload), encoding="utf-8")
+        sources = load_source_registry(registry)
+        output = self.root / "filtered-knowledge"
+
+        self._ingestor().build(sources, output)
+
+        rows = [json.loads(line) for line in (output / "chunks.jsonl").read_text().splitlines()]
+        self.assertTrue(rows)
+        self.assertEqual({row["heading"] for row in rows}, {"Combo tiết kiệm"})
+        self.assertNotIn("Chiến dịch không liên quan", " ".join(row["text"] for row in rows))
+
+    def test_circlek_live_derived_fixture_excludes_page_chrome(self) -> None:
+        sources = load_source_registry(PROJECT_ROOT / "config" / "marketing_sources.json")
+        circlek = next(source for source in sources if source.source_id == "CIRCLEK_CK_CLUB")
+        fetcher = FixtureFetcher({
+            "CIRCLEK_CK_CLUB": (FIXTURES / "circlek_ck_club.html").read_bytes(),
+        })
+        ingestor = CuratedKnowledgeIngestor(
+            fetcher,
+            {"html": HtmlKnowledgeParser()},
+            max_chunk_characters=240,
+        )
+        output = self.root / "circlek-knowledge"
+
+        ingestor.build((circlek,), output)
+
+        rows = [json.loads(line) for line in (output / "chunks.jsonl").read_text().splitlines()]
+        combined = " ".join(row["text"] for row in rows)
+        self.assertEqual(
+            {row["heading"] for row in rows},
+            {"GIỚI THIỆU", "ƯU ĐÃI CHO THÀNH VIÊN"},
+        )
+        for chrome in ("Homepage", "Liên Hệ", "Hóa Đơn Đỏ", "tuyển dụng", "điều khoản"):
+            self.assertNotIn(chrome, combined)
 
     def test_repeat_build_is_byte_identical_and_chunk_ids_do_not_collide(self) -> None:
         output = self.root / "knowledge"

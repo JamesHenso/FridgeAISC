@@ -17,7 +17,8 @@ TypeScript backend, household/OCR flows, Supabase, or live data.
    BGE-M3 plus FAISS.
 6. Retrieve cited strategies, then calculate margin-safe discount candidates
    with a deterministic tool.
-7. Allow a planner to select only returned tool outputs and create a marketing
+7. Allow a planner to select only a returned strategy, a safe discount, and a
+   controlled campaign angle. Render copy from tool-owned facts and create a
    draft with status `PENDING_APPROVAL`.
 
 ## Live crawl evidence
@@ -27,15 +28,18 @@ Command run on 2026-12-10:
 ```bash
 PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-build \
   --sources retail-ai/config/marketing_sources.json \
-  --output /tmp/fridgeaisc-marketing-knowledge \
+  --output retail-ai/data/knowledge \
   --embedding hash
 ```
 
-Result: 12 reviewed public sources were fetched and parsed into 476 cited
-chunks. The initial audit found and removed/replaced three invalid inputs rather
+Result: 11 reviewed public sources were fetched and parsed into 357 cited
+chunks. The initial audit found and removed/replaced invalid inputs rather
 than silently accepting bad data: an EU endpoint returning `429`, a publisher
 landing page returning `403`, and a Circle K campaign URL redirecting to the
-home page. The final registry includes accessible international guidance and
+home page. A later content audit removed the noisy Circle K Special Offers page,
+restricted CK Club to `GIỚI THIỆU` and `ƯU ĐÃI CHO THÀNH VIÊN`, and restricted
+the Edeka page to its reviewed `Wasteless` section. The final
+registry includes accessible international guidance and
 cases from ReFED, EBRD, Carrefour, EU CAP Network, Edeka/Wasteless and a pricing
 study, plus GS25 and Circle K campaign mechanisms.
 
@@ -46,7 +50,7 @@ PYTHONPATH=retail-ai/src python3 -m retail_ai marketing-demo \
   --input retail-ai/data/generated \
   --expiry-policy retail-ai/config/expiry_policy.json \
   --marketing-policy retail-ai/config/marketing_policy.json \
-  --knowledge /tmp/fridgeaisc-marketing-knowledge \
+  --knowledge retail-ai/data/knowledge \
   --embedding hash \
   --planner deterministic \
   --report /tmp/marketing-demo-report.md
@@ -69,7 +73,7 @@ Observed proposal:
 PYTHONPATH=retail-ai/src python3 -m unittest discover -s retail-ai/tests -v
 ```
 
-Result: **72 tests passed**. The suite includes generator/Idea 1 regression
+Result: **77 tests passed**. The suite includes generator/Idea 1 regression
 coverage plus allowlist validation, HTML/PDF parsing, atomic crawl failure,
 bounded retry behaviour, cross-host redirect rejection, stable chunks, normalized retrieval, metadata
 round-trip, margin gates, invalid LLM selection rejection, citations, CLI
@@ -91,8 +95,10 @@ loading optional packages, proving their imports remain lazy.
 The final review added regression coverage proving that a failed embedding
 phase cannot replace a complete previous build, unsafe `source_id` values are
 rejected before filesystem access, same-host redirects to a homepage fail, and
-planner prose cannot inject numbers or approval/execution claims. The final
-manifest hashes the selected local index and records its embedding provider.
+reviewed heading filters exclude unrelated article sections. The planner no
+longer returns prose: it can only select a retrieved chunk, safe discount, and
+controlled campaign angle. The final manifest hashes the selected local index
+and records its embedding provider.
 
 ## Safety and data boundaries
 
@@ -100,8 +106,8 @@ manifest hashes the selected local index and records its embedding provider.
 - Third-party knowledge retains publisher, source URL, content hash and
   retrieval time and is not labelled synthetic.
 - Failed fetch or parse does not replace the last valid corpus.
-- The LLM cannot create numeric discounts or cite chunks absent from tool
-  output.
+- The LLM cannot create numeric discounts, cite chunks absent from tool output,
+  select unknown campaign angles, or write customer-facing claims.
 - No API key, network, GPU, Supabase or model download is required by tests.
 - Generated raw pages and local indexes are gitignored and should not be
   redistributed without a licensing review.
@@ -112,7 +118,8 @@ manifest hashes the selected local index and records its embedding provider.
   production-quality bilingual search requires the optional BGE-M3/FAISS path.
 - Source pages can change or introduce anti-bot controls; the allowlist needs
   periodic human review.
-- HTML extraction is intentionally generic and may retain some page chrome.
+- HTML extraction is generic; reviewed-heading filters should be added for any
+  future mixed-content page that retains unrelated sections.
 - There is no sales-history forecast, audience targeting, approval UI,
   publishing integration, or action execution in this increment.
 - A real local Qwen GGUF model was not committed or downloaded; the lazy

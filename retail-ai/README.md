@@ -127,7 +127,9 @@ The marketing increment crawls a finite, reviewed allowlist; it does not crawl
 links discovered on a page. The default registry includes public ReFED and EBRD
 guidance, a Carrefour report, a European near-expiry awareness case, an
 Edeka/Wasteless case, a registered pricing study, and published Circle K/GS25
-campaign pages. Dunnhumby is not used.
+campaign pages. Dunnhumby is not used. A source can optionally declare an
+`include_headings` allowlist when a long page mixes the reviewed case with
+unrelated material; the build fails if those headings disappear.
 
 ```bash
 PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-build \
@@ -202,7 +204,10 @@ for the machine and run `--planner qwen --model /absolute/path/model.gguf`.
 Nothing in this repository downloads a model or asks for an API key.
 
 The LLM receives only alert facts, retrieved chunks, and safe discount
-candidates. The coordinator rejects a response that names an unreturned chunk
-or discount. Pricing and margin calculations never come from the LLM. Every
-proposal is created as `PENDING_APPROVAL`; this increment contains no execution,
-publishing, notification, or inventory-mutation path.
+candidates. It may choose only a returned chunk, a returned discount, and one
+controlled campaign angle. It cannot generate customer-facing prose. The
+coordinator renders the draft from tool-owned inventory and pricing facts, and
+rejects any unreturned value or unknown angle. Pricing and margin calculations
+never come from the LLM. Every proposal is created as `PENDING_APPROVAL`; this
+increment contains no execution, publishing, notification, or
+inventory-mutation path.

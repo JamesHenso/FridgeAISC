@@ -282,6 +282,16 @@ class CuratedKnowledgeIngestor:
                 content_hash = hashlib.sha256(resource.content).hexdigest()
                 (raw_dir / f"{source.source_id}.{source.format}").write_bytes(resource.content)
                 sections = parser.parse(resource.content)
+                if source.include_headings:
+                    allowed = {heading.casefold() for heading in source.include_headings}
+                    sections = [
+                        section for section in sections
+                        if section.heading.casefold() in allowed
+                    ]
+                    if not sections:
+                        raise ValueError(
+                            f"source {source.source_id} contains none of its reviewed headings"
+                        )
                 chunks.extend(self._chunks(source, resource, sections, content_hash))
             if not chunks:
                 raise ValueError("knowledge build produced no chunks")

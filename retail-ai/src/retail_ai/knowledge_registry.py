@@ -11,10 +11,11 @@ from urllib.parse import urlparse
 from .knowledge_models import KnowledgeSource
 
 
-SOURCE_FIELDS = {
+SOURCE_REQUIRED_FIELDS = {
     "source_id", "title", "publisher", "url", "format", "language",
     "source_type", "published_at",
 }
+SOURCE_OPTIONAL_FIELDS = {"include_headings"}
 SOURCE_FORMATS = {"html", "pdf"}
 SOURCE_LANGUAGES = {"en", "vi"}
 SOURCE_TYPES = {"GUIDANCE", "RESEARCH", "RETAILER_CASE"}
@@ -50,7 +51,11 @@ def load_source_registry(path: str | Path) -> tuple[KnowledgeSource, ...]:
     ids: set[str] = set()
     urls: set[str] = set()
     for index, raw in enumerate(raw_sources):
-        if not isinstance(raw, dict) or set(raw) != SOURCE_FIELDS:
+        if (
+            not isinstance(raw, dict)
+            or not SOURCE_REQUIRED_FIELDS.issubset(raw)
+            or not set(raw).issubset(SOURCE_REQUIRED_FIELDS | SOURCE_OPTIONAL_FIELDS)
+        ):
             raise ValueError(f"source[{index}] has an invalid schema")
         source_id = _non_blank(raw["source_id"], f"source[{index}].source_id")
         if re.fullmatch(r"[A-Z][A-Z0-9_]*", source_id) is None:
@@ -86,6 +91,13 @@ def load_source_registry(path: str | Path) -> tuple[KnowledgeSource, ...]:
                 date.fromisoformat(published_at)
             except ValueError as exc:
                 raise ValueError(f"source {source_id} published_at must be an ISO date or null") from exc
+        include_headings = raw.get("include_headings", [])
+        if (
+            not isinstance(include_headings, list)
+            or any(not isinstance(item, str) or not item.strip() for item in include_headings)
+            or len({item.casefold() for item in include_headings}) != len(include_headings)
+        ):
+            raise ValueError(f"source {source_id} include_headings must contain unique text")
         sources.append(KnowledgeSource(
             source_id=source_id,
             title=_non_blank(raw["title"], f"source[{index}].title"),
@@ -95,5 +107,6 @@ def load_source_registry(path: str | Path) -> tuple[KnowledgeSource, ...]:
             language=language,
             source_type=source_type,
             published_at=published_at,
+            include_headings=tuple(item.strip() for item in include_headings),
         ))
     return tuple(sorted(sources, key=lambda source: source.source_id))

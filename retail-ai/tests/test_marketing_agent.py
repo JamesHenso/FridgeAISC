@@ -133,9 +133,7 @@ class MarketingAgentTests(unittest.TestCase):
         planner = FixturePlanner(PlannerDecision(
             strategy_chunk_id="CHK_CASE",
             discount_percent=20,
-            headline="Bữa ngon hôm nay",
-            body="Thưởng thức cơm nắm cá ngừ và cùng hạn chế lãng phí thực phẩm.",
-            rationale="Chọn case campaign phù hợp với nhóm đồ ăn chế biến sẵn.",
+            campaign_angle="WASTE_REDUCTION",
         ))
         agent = NearExpiryMarketingAgent(
             retrieval_tool=retrieval,
@@ -168,9 +166,7 @@ class MarketingAgentTests(unittest.TestCase):
                 planner = FixturePlanner(PlannerDecision(
                     strategy_chunk_id=strategy,
                     discount_percent=discount,
-                    headline="Thông điệp hợp lệ",
-                    body="Nội dung không chứa số liệu do planner tự tạo.",
-                    rationale="Kiểm tra coordinator.",
+                    campaign_angle="VALUE",
                 ))
                 agent = NearExpiryMarketingAgent(
                     retrieval, DiscountSimulationTool(), planner
@@ -181,7 +177,7 @@ class MarketingAgentTests(unittest.TestCase):
     def test_agent_refuses_unsupported_alert_or_no_safe_discount(self) -> None:
         retrieval = FixtureRetrievalTool([RetrievalHit(make_chunk(), 0.93)])
         planner = FixturePlanner(PlannerDecision(
-            "CHK_CASE", 10, "Món ngon hôm nay", "Cùng hạn chế lãng phí.", "Case phù hợp."
+            "CHK_CASE", 10, "WASTE_REDUCTION"
         ))
         agent = NearExpiryMarketingAgent(retrieval, DiscountSimulationTool(), planner)
 
@@ -196,36 +192,40 @@ class MarketingAgentTests(unittest.TestCase):
         valid = provider.parse_response(json.dumps({
             "strategy_chunk_id": "CHK_CASE",
             "discount_percent": 20,
-            "headline": "Ưu đãi hôm nay",
-            "body": "Nội dung tiếng Việt đủ rõ ràng.",
-            "rationale": "Dựa trên case đã truy xuất.",
+            "campaign_angle": "VALUE",
         }))
         self.assertEqual(valid.discount_percent, 20)
 
         for response in [
             "not-json",
             '{"strategy_chunk_id":"CHK_CASE","discount_percent":"20"}',
-            '{"strategy_chunk_id":"CHK_CASE","discount_percent":20,"headline":"","body":"x","rationale":"y"}',
+            '{"strategy_chunk_id":"CHK_CASE","discount_percent":20,"campaign_angle":"INVENTED"}',
+            '{"strategy_chunk_id":"CHK_CASE","discount_percent":20,"campaign_angle":"VALUE","headline":"free prose"}',
         ]:
             with self.subTest(response=response):
                 with self.assertRaisesRegex(ValueError, "planner response"):
                     provider.parse_response(response)
 
-    def test_agent_rejects_planner_copy_that_invents_numbers_or_action_state(self) -> None:
+    def test_agent_rejects_unapproved_campaign_angle(self) -> None:
         retrieval = FixtureRetrievalTool([RetrievalHit(make_chunk(), 0.93)])
-        unsafe_copy = [
-            ("Giảm 90% hôm nay", "Nội dung an toàn", "Case phù hợp"),
-            ("Món ngon hôm nay", "Chỉ còn 100 sản phẩm", "Case phù hợp"),
-            ("Món ngon hôm nay", "Nội dung an toàn", "Đã được APPROVED và publish"),
-        ]
-        for headline, body, rationale in unsafe_copy:
-            with self.subTest(headline=headline, body=body, rationale=rationale):
-                planner = FixturePlanner(PlannerDecision(
-                    "CHK_CASE", 20, headline, body, rationale
-                ))
-                agent = NearExpiryMarketingAgent(retrieval, DiscountSimulationTool(), planner)
-                with self.assertRaisesRegex(ValueError, "planner copy"):
-                    agent.recommend(make_alert(), make_product(), self.policy)
+        planner = FixturePlanner(PlannerDecision("CHK_CASE", 20, "INVENTED"))
+        agent = NearExpiryMarketingAgent(retrieval, DiscountSimulationTool(), planner)
+
+        with self.assertRaisesRegex(ValueError, "campaign angle"):
+            agent.recommend(make_alert(), make_product(), self.policy)
+
+    def test_customer_copy_is_rendered_only_from_tool_owned_facts(self) -> None:
+        retrieval = FixtureRetrievalTool([RetrievalHit(make_chunk(), 0.93)])
+        planner = FixturePlanner(PlannerDecision("CHK_CASE", 30, "URGENCY"))
+        agent = NearExpiryMarketingAgent(retrieval, DiscountSimulationTool(), planner)
+
+        proposal = agent.recommend(make_alert(), make_product(), self.policy)
+
+        self.assertEqual(proposal.headline, "Giảm 30% cho Cơm nắm cá ngừ gần hạn")
+        self.assertIn("Còn 5 sản phẩm", proposal.body)
+        self.assertIn("14,000 VND", proposal.body)
+        self.assertIn("chờ quản lý phê duyệt", proposal.body)
+        self.assertIn("Góc truyền thông URGENCY", proposal.rationale)
 
     def test_policy_validation_rejects_duplicate_discounts_and_invalid_margin(self) -> None:
         payload = policy_payload()

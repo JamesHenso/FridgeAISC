@@ -7,6 +7,14 @@ from dataclasses import dataclass, field
 from .knowledge_models import KnowledgeChunk
 
 
+CAMPAIGN_ANGLES = (
+    "WASTE_REDUCTION",
+    "VALUE",
+    "URGENCY",
+    "LOYALTY",
+)
+
+
 @dataclass(frozen=True)
 class MarketingPolicy:
     schema_version: int
@@ -52,9 +60,7 @@ class PlannerContext:
 class PlannerDecision:
     strategy_chunk_id: str
     discount_percent: int
-    headline: str
-    body: str
-    rationale: str
+    campaign_angle: str
 
 
 @dataclass(frozen=True)
@@ -89,6 +95,7 @@ class MarketingProposal:
 
 
 __all__ = [
+    "CAMPAIGN_ANGLES",
     "DiscountCandidate",
     "DiscountSimulation",
     "MarketingCitation",

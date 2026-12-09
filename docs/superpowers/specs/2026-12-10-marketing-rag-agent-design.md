@@ -20,8 +20,9 @@ deterministic tools, draft a recommendation, and submit it as
 - The ingestion command uses a reviewed allowlist. It is not a recursive web
   crawler and does not follow discovered links.
 - Tests never require network, GPU, model downloads, API keys, or Supabase.
-- The LLM may select and explain a strategy, but cannot invent inventory,
-  economics, discounts, or approval state.
+- The LLM may select a retrieved strategy, a tool-returned discount, and a
+  controlled campaign angle. It cannot generate customer-facing prose or
+  invent inventory, economics, discounts, or approval state.
 - Recommendation generation never publishes content or changes inventory.
 
 ## Architecture
@@ -36,10 +37,13 @@ catalog.
 
 ### Curated knowledge ingestion
 
-`config/marketing_sources.json` contains reviewed ReFED, European Commission,
-EBRD, research, GS25, and Circle K sources. `KnowledgeSourceRegistry` validates
-unique IDs, HTTPS URLs, supported publishers, formats, languages, and source
-types. `CuratedKnowledgeIngestor` fetches exactly those URLs through a fetcher
+`config/marketing_sources.json` contains reviewed ReFED, EU CAP Network, EBRD,
+Carrefour, Edeka/Wasteless, research, GS25, and Circle K sources.
+`KnowledgeSourceRegistry` validates unique IDs, HTTPS URLs, supported
+publishers, formats, languages, and source types. An optional per-source
+`include_headings` allowlist narrows mixed pages to the reviewed case and fails
+closed if the page structure changes. `CuratedKnowledgeIngestor` fetches
+exactly those URLs through a fetcher
 interface, parses HTML or PDF through parser interfaces, chunks by headings and
 paragraph boundaries, and writes deterministic JSONL plus a manifest.
 
@@ -80,8 +84,9 @@ injected `MarketingPlannerProvider`. The production provider runs a local
 Qwen3-8B GGUF model through `llama-cpp-python`; tests use a deterministic
 provider. The provider receives only tool outputs and must return a structured
 plan containing a selected retrieved strategy, a selected valid discount, and
-Vietnamese draft content. The coordinator validates those references before
-creating the pending proposal.
+a controlled campaign angle. The coordinator validates all three values and
+renders Vietnamese draft content from tool-owned facts before creating the
+pending proposal.
 
 ## Initial sources
 
@@ -91,7 +96,7 @@ The reviewed seed corpus includes:
 - European Commission food-waste prevention recommendations;
 - EBRD retailer roadmap;
 - research on dynamic expiration-date markdowns and product salience;
-- Circle K Vietnam Special Offers, CK Club, and a published campaign case;
+- Circle K Vietnam CK Club and GS25 published campaign mechanisms;
 - GS25 Vietnam membership and published promotion-rule cases.
 
 These sources provide strategy evidence, not company policy. Exact discount

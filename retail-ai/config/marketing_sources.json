@@ -70,7 +70,10 @@
       "format": "html",
       "language": "en",
       "source_type": "RETAILER_CASE",
-      "published_at": "2021-05-01"
+      "published_at": "2021-05-01",
+      "include_headings": [
+        "Wasteless"
+      ]
     },
     {
       "source_id": "RESEARCH_PRICING_SALIENCE_WASTE",
@@ -83,16 +86,6 @@
       "published_at": null
     },
     {
-      "source_id": "CIRCLEK_SPECIAL_OFFERS",
-      "title": "Circle K Vietnam Special Offers",
-      "publisher": "Circle K Vietnam",
-      "url": "https://www.circlek.com.vn/vi/specials-offers/",
-      "format": "html",
-      "language": "vi",
-      "source_type": "RETAILER_CASE",
-      "published_at": null
-    },
-    {
       "source_id": "CIRCLEK_CK_CLUB",
       "title": "CK Club Loyalty Program",
       "publisher": "Circle K Vietnam",
@@ -100,7 +93,11 @@
       "format": "html",
       "language": "vi",
       "source_type": "RETAILER_CASE",
-      "published_at": null
+      "published_at": null,
+      "include_headings": [
+        "GIỚI THIỆU",
+        "ƯU ĐÃI CHO THÀNH VIÊN"
+      ]
     },
     {
       "source_id": "GS25_MEMBERSHIP",

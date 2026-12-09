@@ -15,6 +15,7 @@ class KnowledgeSource:
     language: str
     source_type: str
     published_at: str | None
+    include_headings: tuple[str, ...] = field(default_factory=tuple)
 
 
 @dataclass(frozen=True)
