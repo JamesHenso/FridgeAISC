@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .distributions import validate_weights
+from .models import PriceBand
 
 
 STORAGE_TYPES = {"AMBIENT", "CHILLED", "FROZEN"}
@@ -129,3 +130,66 @@ def load_product_pool(path: str | Path) -> list[dict[str, Any]]:
     if not enabled_products:
         raise ValueError("product pool has no enabled products")
     return enabled_products
+
+
+def load_category_economics(path: str | Path) -> dict[str, PriceBand]:
+    payload = _read_json(path)
+    if payload.get("schema_version") != 1:
+        raise ValueError("category economics schema_version must be 1")
+    if payload.get("currency") != "VND":
+        raise ValueError("category economics currency must be VND")
+    step = _positive_integer(payload.get("price_step_vnd"), "price_step_vnd")
+    raw_bands = payload.get("bands")
+    if not isinstance(raw_bands, list) or not raw_bands:
+        raise ValueError("category economics bands must be a non-empty array")
+
+    expected_fields = {
+        "band_id", "categories", "unit_cost_min_vnd", "unit_cost_max_vnd",
+        "selling_price_min_vnd", "selling_price_max_vnd",
+    }
+    economics: dict[str, PriceBand] = {}
+    band_ids: set[str] = set()
+    for index, raw_band in enumerate(raw_bands):
+        if not isinstance(raw_band, dict) or set(raw_band) != expected_fields:
+            raise ValueError(f"category economics band[{index}] has an invalid schema")
+        band_id = _non_blank_text(raw_band["band_id"], f"bands[{index}].band_id")
+        if band_id in band_ids:
+            raise ValueError(f"duplicate price band: {band_id}")
+        band_ids.add(band_id)
+        categories = raw_band["categories"]
+        if not isinstance(categories, list) or not categories:
+            raise ValueError(f"bands[{index}].categories must be a non-empty array")
+        if any(not isinstance(category, str) or not category.strip() for category in categories):
+            raise ValueError(f"bands[{index}].categories contains a blank category")
+        values = {
+            field: _positive_integer(raw_band[field], f"bands[{index}].{field}")
+            for field in (
+                "unit_cost_min_vnd", "unit_cost_max_vnd",
+                "selling_price_min_vnd", "selling_price_max_vnd",
+            )
+        }
+        if values["unit_cost_min_vnd"] > values["unit_cost_max_vnd"]:
+            raise ValueError(f"bands[{index}] unit cost minimum exceeds maximum")
+        if values["selling_price_min_vnd"] > values["selling_price_max_vnd"]:
+            raise ValueError(f"bands[{index}] selling price minimum exceeds maximum")
+        if values["selling_price_min_vnd"] <= values["unit_cost_max_vnd"]:
+            raise ValueError(f"bands[{index}] selling price must exceed unit cost")
+        if any(value % step for value in values.values()):
+            raise ValueError(f"bands[{index}] price values must align to price_step_vnd")
+        band = PriceBand(
+            band_id=band_id,
+            currency="VND",
+            price_step_vnd=step,
+            **values,
+        )
+        for category in categories:
+            if category in economics:
+                raise ValueError(f"duplicate category in economics: {category}")
+            economics[category] = band
+    return economics
+
+
+def _non_blank_text(value: object, field: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be a non-blank string")
+    return value

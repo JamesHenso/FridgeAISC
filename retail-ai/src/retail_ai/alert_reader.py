@@ -12,7 +12,8 @@ from .alert_models import AlertSourceDataset, SourceLot, SourceProduct
 
 
 PRODUCT_COLUMNS = {
-    "product_id", "brand", "name", "package_size", "category", "data_origin"
+    "product_id", "brand", "name", "package_size", "category", "unit_cost",
+    "selling_price", "data_origin"
 }
 LOT_COLUMNS = {
     "lot_id", "store_id", "product_id", "quantity_on_hand", "received_at",
@@ -75,12 +76,21 @@ def read_alert_source(input_dir: str | Path) -> AlertSourceDataset:
             raise ValueError(f"duplicate product_id: {product_id}")
         if row["data_origin"] != "SYNTHETIC":
             raise ValueError(f"product {product_id} data_origin must be SYNTHETIC")
+        try:
+            unit_cost = int(row["unit_cost"])
+            selling_price = int(row["selling_price"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"product {product_id} has invalid economics") from exc
+        if unit_cost <= 0 or selling_price <= unit_cost:
+            raise ValueError(f"product {product_id} has invalid economics")
         products[product_id] = SourceProduct(
             product_id=product_id,
             brand=row["brand"],
             name=row["name"],
             package_size=row["package_size"],
             category=row["category"],
+            unit_cost=unit_cost,
+            selling_price=selling_price,
             data_origin=row["data_origin"],
         )
 

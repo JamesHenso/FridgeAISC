@@ -109,6 +109,10 @@ def validate_dataset(dataset: RetailDataset, settings: dict[str, Any]) -> None:
     for product in dataset.products:
         if product.data_origin != "SYNTHETIC":
             raise ValueError(f"product {product.product_id} must be SYNTHETIC")
+        if product.unit_cost <= 0:
+            raise ValueError(f"product {product.product_id} has non-positive unit cost")
+        if product.selling_price <= product.unit_cost:
+            raise ValueError(f"product {product.product_id} selling price must exceed unit cost")
     for store in dataset.stores:
         if store.data_origin != "SYNTHETIC":
             raise ValueError(f"store {store.store_id} must be SYNTHETIC")

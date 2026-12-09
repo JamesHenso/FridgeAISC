@@ -35,6 +35,8 @@ class SourceProduct:
     name: str
     package_size: str
     category: str
+    unit_cost: int
+    selling_price: int
     data_origin: str
 
 

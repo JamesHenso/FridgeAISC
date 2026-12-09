@@ -11,6 +11,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from retail_ai.distributions import allocate_counts
 from retail_ai.generator import generate_dataset
+from retail_ai.models import PriceBand
 from retail_ai.validation import classify_expiry, validate_dataset
 
 
@@ -77,16 +78,31 @@ def make_product_pool() -> list[dict]:
     ]
 
 
+def make_category_economics() -> dict[str, PriceBand]:
+    return {
+        category: PriceBand(
+            band_id=f"TEST_{category}",
+            currency="VND",
+            price_step_vnd=500,
+            unit_cost_min_vnd=5000,
+            unit_cost_max_vnd=10000,
+            selling_price_min_vnd=15000,
+            selling_price_max_vnd=25000,
+        )
+        for category in ("READY_TO_EAT", "BEVERAGE", "SEASONING")
+    }
+
+
 class GeneratorTests(unittest.TestCase):
     def test_same_seed_produces_equal_dataset(self) -> None:
-        first = generate_dataset(make_settings(), make_product_pool())
-        second = generate_dataset(make_settings(), make_product_pool())
+        first = generate_dataset(make_settings(), make_product_pool(), make_category_economics())
+        second = generate_dataset(make_settings(), make_product_pool(), make_category_economics())
 
         self.assertEqual(first, second)
 
     def test_generates_configured_row_counts_and_valid_foreign_keys(self) -> None:
         settings = make_settings()
-        dataset = generate_dataset(settings, make_product_pool())
+        dataset = generate_dataset(settings, make_product_pool(), make_category_economics())
 
         self.assertEqual(len(dataset.products), 3)
         self.assertEqual(len(dataset.stores), 2)
@@ -101,7 +117,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_expiry_scenarios_match_configured_percentages_exactly(self) -> None:
         settings = make_settings()
-        dataset = generate_dataset(settings, make_product_pool())
+        dataset = generate_dataset(settings, make_product_pool(), make_category_economics())
         observed = Counter(
             classify_expiry(lot.expiry_date, settings["as_of"], near_expiry_days=3)
             for lot in dataset.inventory_lots
@@ -121,7 +137,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_dates_respect_as_of_and_product_shelf_life(self) -> None:
         settings = make_settings()
-        dataset = generate_dataset(settings, make_product_pool())
+        dataset = generate_dataset(settings, make_product_pool(), make_category_economics())
         as_of = date.fromisoformat(settings["as_of"])
         products = {product.product_id: product for product in dataset.products}
 
@@ -139,7 +155,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_short_shelf_life_product_is_never_assigned_safe_expiry(self) -> None:
         settings = make_settings()
-        dataset = generate_dataset(settings, make_product_pool())
+        dataset = generate_dataset(settings, make_product_pool(), make_category_economics())
         short_product = next(product for product in dataset.products if product.template_id == "REF_SHORT")
 
         short_scenarios = {
@@ -151,7 +167,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_zero_quantity_lots_are_depleted_and_positive_lots_are_active(self) -> None:
         settings = make_settings()
-        dataset = generate_dataset(settings, make_product_pool())
+        dataset = generate_dataset(settings, make_product_pool(), make_category_economics())
         zero_count = sum(lot.quantity_on_hand == 0 for lot in dataset.inventory_lots)
 
         self.assertEqual(zero_count, 10)
@@ -161,7 +177,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_validation_rejects_broken_foreign_key(self) -> None:
         settings = make_settings()
-        dataset = generate_dataset(settings, make_product_pool())
+        dataset = generate_dataset(settings, make_product_pool(), make_category_economics())
         broken = copy.deepcopy(dataset)
         broken.inventory_lots[0].store_id = "STORE_MISSING"
 
@@ -185,7 +201,11 @@ class GeneratorTests(unittest.TestCase):
         }
         settings["near_expiry_days"] = {"1": 1.0, "2": 0.0}
 
-        dataset = generate_dataset(settings, [make_product_pool()[0]])
+        dataset = generate_dataset(
+            settings,
+            [make_product_pool()[0]],
+            {"READY_TO_EAT": make_category_economics()["READY_TO_EAT"]},
+        )
 
         self.assertEqual(len(dataset.inventory_lots), 10)
         validate_dataset(dataset, settings)

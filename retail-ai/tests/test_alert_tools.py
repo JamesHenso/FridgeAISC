@@ -40,6 +40,8 @@ def boundary_source() -> AlertSourceDataset:
         name="Demo Sandwich",
         package_size="1 item",
         category="READY_TO_EAT",
+        unit_cost=12000,
+        selling_price=20000,
         data_origin="SYNTHETIC",
     )
     return AlertSourceDataset(

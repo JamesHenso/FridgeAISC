@@ -5,6 +5,17 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 
+@dataclass(frozen=True)
+class PriceBand:
+    band_id: str
+    currency: str
+    price_step_vnd: int
+    unit_cost_min_vnd: int
+    unit_cost_max_vnd: int
+    selling_price_min_vnd: int
+    selling_price_max_vnd: int
+
+
 @dataclass(eq=True)
 class Product:
     product_id: str
@@ -17,6 +28,8 @@ class Product:
     storage_type: str
     shelf_life_min_days: int
     shelf_life_max_days: int
+    unit_cost: int
+    selling_price: int
     data_origin: str = "SYNTHETIC"
 
 
@@ -57,4 +70,3 @@ class RetailDataset:
     stores: list[Store] = field(default_factory=list)
     store_staff: list[StoreStaff] = field(default_factory=list)
     inventory_lots: list[InventoryLot] = field(default_factory=list)
-

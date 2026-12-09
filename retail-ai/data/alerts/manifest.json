@@ -25,7 +25,7 @@
   "schema_version": 1,
   "source_sha256": {
     "inventory_lots.csv": "a803b90bd2e69ef69118f8ff08592b18251a44ee4d49d78a8c20c9aff7888757",
-    "manifest.json": "1603a038c5b8b1efc997e7ab97e437ea8958283cbc1942611a584eee977026c5",
-    "products.csv": "7709899b02d9690f113c8648c7e052ff81bd312e8b5307eccc4c2781b5872a29"
+    "manifest.json": "daa972e8b9b25235f26a15b8a7c1fc02d798a9ca83905453a7b88cf5562eb9da",
+    "products.csv": "e7321fcbbf457313d99a340d6502b240966c156fdd6a93afe7e67c1e1108f8c1"
   }
 }

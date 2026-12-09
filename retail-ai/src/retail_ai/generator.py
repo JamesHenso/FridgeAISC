@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import random
+import hashlib
 from datetime import date, timedelta
 from typing import Any
 
 from .distributions import allocate_counts
-from .models import InventoryLot, Product, RetailDataset, Store, StoreStaff
+from .models import InventoryLot, PriceBand, Product, RetailDataset, Store, StoreStaff
 
 
 DATA_ORIGIN = "SYNTHETIC"
@@ -19,13 +20,28 @@ LOCATION_PREFIXES = {
 }
 
 
-def _make_products(product_pool: list[dict[str, Any]], count: int, rng: random.Random) -> list[Product]:
+def _price_in_band(rng: random.Random, minimum: int, maximum: int, step: int) -> int:
+    return rng.randrange(minimum, maximum + step, step)
+
+
+def _make_products(
+    product_pool: list[dict[str, Any]],
+    count: int,
+    rng: random.Random,
+    economics_rng: random.Random,
+    category_economics: dict[str, PriceBand],
+) -> list[Product]:
     if count > len(product_pool):
         raise ValueError(f"product_count {count} exceeds enabled product pool size {len(product_pool)}")
     selected = rng.sample(product_pool, count)
     selected.sort(key=lambda item: item["template_id"])
-    return [
-        Product(
+    missing = sorted({item["category"] for item in selected} - set(category_economics))
+    if missing:
+        raise ValueError(f"missing category economics for: {', '.join(missing)}")
+    products: list[Product] = []
+    for index, template in enumerate(selected, start=1):
+        band = category_economics[template["category"]]
+        products.append(Product(
             product_id=f"PROD_{index:04d}",
             template_id=template["template_id"],
             sku=f"SKU_{index:04d}",
@@ -36,9 +52,20 @@ def _make_products(product_pool: list[dict[str, Any]], count: int, rng: random.R
             storage_type=template["storage_type"],
             shelf_life_min_days=template["shelf_life_min_days"],
             shelf_life_max_days=template["shelf_life_max_days"],
-        )
-        for index, template in enumerate(selected, start=1)
-    ]
+            unit_cost=_price_in_band(
+                economics_rng,
+                band.unit_cost_min_vnd,
+                band.unit_cost_max_vnd,
+                band.price_step_vnd,
+            ),
+            selling_price=_price_in_band(
+                economics_rng,
+                band.selling_price_min_vnd,
+                band.selling_price_max_vnd,
+                band.price_step_vnd,
+            ),
+        ))
+    return products
 
 
 def _make_stores(count: int) -> list[Store]:
@@ -134,11 +161,26 @@ def _lot_dates(
     return received.isoformat(), expiry.isoformat()
 
 
-def generate_dataset(settings: dict[str, Any], product_pool: list[dict[str, Any]]) -> RetailDataset:
+def generate_dataset(
+    settings: dict[str, Any],
+    product_pool: list[dict[str, Any]],
+    category_economics: dict[str, PriceBand],
+) -> RetailDataset:
     """Generate a complete in-memory dataset from already validated inputs."""
     rng = random.Random(settings["seed"])
+    economics_seed = int.from_bytes(
+        hashlib.sha256(f"{settings['seed']}:economics".encode("utf-8")).digest(),
+        "big",
+    )
+    economics_rng = random.Random(economics_seed)
     scale = settings["scale"]
-    products = _make_products(product_pool, scale["product_count"], rng)
+    products = _make_products(
+        product_pool,
+        scale["product_count"],
+        rng,
+        economics_rng,
+        category_economics,
+    )
     stores = _make_stores(scale["store_count"])
     staff = _make_staff(stores, scale["staff_per_store"])
     total_lots = scale["store_count"] * scale["lots_per_store"]
@@ -207,4 +249,3 @@ def generate_dataset(settings: dict[str, Any], product_pool: list[dict[str, Any]
 
     validate_dataset(dataset, settings)
     return dataset
-

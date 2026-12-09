@@ -11,7 +11,7 @@ from .alert_policy import load_expiry_policy
 from .alert_reader import read_alert_source
 from .alert_tools import RuleBasedExpiryDetectionTool, RuleBasedLabelTaskTool
 from .alert_writer import write_alert_result
-from .config import load_product_pool, load_settings
+from .config import load_category_economics, load_product_pool, load_settings
 from .generator import generate_dataset
 from .writers import sha256_file, write_dataset
 
@@ -27,6 +27,11 @@ def _parser() -> argparse.ArgumentParser:
     generate.add_argument(
         "--product-pool", type=Path, default=PROJECT_ROOT / "config" / "product_pool.json"
     )
+    generate.add_argument(
+        "--category-economics",
+        type=Path,
+        default=PROJECT_ROOT / "config" / "category_economics.json",
+    )
     generate.add_argument("--output", type=Path, default=PROJECT_ROOT / "data" / "generated")
     alerts = subcommands.add_parser("alerts", help="detect expiry alerts and propose label tasks")
     alerts.add_argument("--input", type=Path, default=PROJECT_ROOT / "data" / "generated")
@@ -40,7 +45,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if arguments.command == "generate":
         settings = load_settings(arguments.config)
         product_pool = load_product_pool(arguments.product_pool)
-        dataset = generate_dataset(settings, product_pool)
+        category_economics = load_category_economics(arguments.category_economics)
+        dataset = generate_dataset(settings, product_pool, category_economics)
         output = write_dataset(
             dataset,
             settings,
@@ -48,6 +54,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             input_hashes={
                 "product_pool": sha256_file(arguments.product_pool),
                 "settings": sha256_file(arguments.config),
+                "category_economics": sha256_file(arguments.category_economics),
             },
         )
         print(

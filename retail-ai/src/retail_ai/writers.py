@@ -24,7 +24,7 @@ TABLES = {
         (
             "product_id", "template_id", "sku", "brand", "name", "package_size",
             "category", "storage_type", "shelf_life_min_days", "shelf_life_max_days",
-            "data_origin",
+            "unit_cost", "selling_price", "data_origin",
         ),
     ),
     "stores.csv": (
