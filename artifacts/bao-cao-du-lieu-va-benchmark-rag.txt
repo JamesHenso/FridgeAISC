@@ -369,9 +369,12 @@ Chi tiết từng query, top 5 chunks, score, URL, excerpt và HIT/MISS nằm t�
 - Corpus hiện thiên về tiếng Anh: 302/357 chunks. Cần thêm case tiếng Việt có
   chất lượng nếu hệ thống phục vụ chủ yếu tại Việt Nam.
 - Chưa có reranker, hybrid BM25+dense retrieval hoặc query expansion.
-- Chưa benchmark hallucination/citation correctness của một generation LLM.
-- Chưa tải hoặc commit Qwen GGUF. Việc chọn model phải cân bằng VRAM 8 GB,
-  context length, tốc độ và chất lượng tiếng Việt.
+- Generation Qwen đã có smoke benchmark riêng, nhưng chưa có bộ chấm
+  faithfulness do con người gán nhãn ở quy mô đủ lớn. Xem
+  artifacts/bao-cao-generation-qwen.txt.
+- Qwen GGUF chỉ được tải local và được gitignore, không commit model weights.
+  Cấu hình Q5_K_M chạy được cùng BGE-M3 trên RTX 4060 8 GB trong benchmark,
+  nhưng cần đo thêm với context dài và tải đồng thời trước khi dùng production.
 - Chưa có dữ liệu bán hàng thật, conversion thật hay A/B test; vì vậy chưa
   thể khẳng định một chiến lược sẽ tăng doanh thu hoặc giảm waste thực tế.
 
@@ -385,8 +388,8 @@ Chi tiết từng query, top 5 chunks, score, URL, excerpt và HIT/MISS nằm t�
    chỉ Hit@5.
 3. Thêm query khó: phủ định, câu hỏi mơ hồ, sai chính tả, mixed Việt-Anh,
    sản phẩm không có evidence và yêu cầu ngoài phạm vi.
-4. Chọn một Qwen Instruct GGUF phù hợp RTX 4060 8 GB, sau đó benchmark riêng
-   phần generation: groundedness, faithfulness, citation và tiếng Việt.
+4. Mở rộng generation benchmark hiện tại bằng human grading cho groundedness,
+   faithfulness, citation coverage và chất lượng tiếng Việt.
 5. Giữ ranh giới an toàn: retrieval/LLM chỉ đề xuất; giá, margin, inventory và
    approval tiếp tục do tool/state machine deterministic kiểm soát.
 6. Khi có đối tác cửa hàng, thay synthetic input bằng adapter POS/WMS nhưng

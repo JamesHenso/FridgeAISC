@@ -106,6 +106,18 @@ class QwenRagAnswerProviderTests(unittest.TestCase):
         self.assertIn(injection, messages[1]["content"])
         self.assertIn("/no_think", messages[1]["content"])
 
+    def test_accepts_multiple_ids_in_one_inline_citation_group(self) -> None:
+        second = make_chunk("CHK_SECOND")
+        transport = FixtureTransport(json.dumps({
+            "answer": "Hai nguồn cùng hỗ trợ nhận định [CHK_ALLOWED, CHK_SECOND].",
+            "cited_chunk_ids": ["CHK_ALLOWED", "CHK_SECOND"],
+        }))
+        provider = QwenRagAnswerProvider(transport, model="Qwen3-4B-Q5_K_M")
+
+        result = provider.generate(request_with(make_chunk(), second))
+
+        self.assertEqual(result.cited_chunk_ids, ("CHK_ALLOWED", "CHK_SECOND"))
+
     def test_rejects_unknown_duplicate_missing_or_invisible_citations(self) -> None:
         invalid_payloads = [
             {

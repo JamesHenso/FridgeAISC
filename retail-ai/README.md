@@ -227,3 +227,62 @@ rejects any unreturned value or unknown angle. Pricing and margin calculations
 never come from the LLM. Every proposal is created as `PENDING_APPROVAL`; this
 increment contains no execution, publishing, notification, or
 inventory-mutation path.
+
+## Run grounded Qwen generation
+
+The question-answering path keeps embedding, retrieval, and generation as
+separate responsibilities: BGE-M3 embeds and retrieves evidence; a local Qwen
+server writes an answer only from that evidence. The repository does not
+download or commit model weights. The benchmark used the official
+`Qwen/Qwen3-4B-GGUF` `Qwen3-4B-Q5_K_M.gguf` file with a CUDA llama.cpp server.
+
+Start a local OpenAI-compatible server (example for the benchmark machine):
+
+```bash
+LD_LIBRARY_PATH=/path/to/llama.cpp/lib \
+  /path/to/llama-server \
+  --model retail-ai/models/Qwen3-4B-Q5_K_M.gguf \
+  --host 127.0.0.1 --port 18080 \
+  --ctx-size 8192 --gpu-layers 99 --flash-attn on \
+  --parallel 1 --metrics --no-webui
+```
+
+Ask one grounded question using the same BGE-M3 corpus and service used by the
+benchmark:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai rag-answer \
+  --knowledge retail-ai/data/knowledge-bge-m3 \
+  --embedding bge-m3 --limit 3 \
+  --base-url http://127.0.0.1:18080 \
+  --model-label Qwen3-4B-Q5_K_M \
+  --language vi \
+  --query 'Có case thực tế nào khuyến khích khách mua sản phẩm sữa gần hết hạn không?'
+```
+
+Reproduce the eight-query Vietnamese/English generation benchmark:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai generation-eval \
+  --queries retail-ai/config/marketing_retrieval_queries.json \
+  --knowledge retail-ai/data/knowledge-bge-m3 \
+  --embedding bge-m3 --limit 3 \
+  --base-url http://127.0.0.1:18080 \
+  --model-label Qwen3-4B-Q5_K_M --timeout 180 \
+  --hardware 'NVIDIA GeForce RTX 4060 8 GB' \
+  --runtime-label 'llama.cpp b13129 CUDA 12.8; context 8192; GPU layers 99; flash attention on' \
+  --report artifacts/marketing-generation-benchmark.txt
+```
+
+The provider uses deterministic decoding settings and `/no_think`. It requires
+strict JSON, rejects unknown or invisible chunk IDs, and reconstructs URLs and
+source metadata from trusted retrieval output rather than model text. The HTTP
+transport accepts loopback hosts only. Retrieved pages are treated as untrusted
+evidence, not instructions.
+
+`expected-source citation` in the generated report is a smoke-test metric: it
+checks that the answer cited at least one independently reviewed expected
+source. It does not prove semantic correctness, complete citation coverage, or
+business impact. The Vietnamese audit and exact raw answers are in
+`artifacts/bao-cao-generation-qwen.txt` and
+`artifacts/marketing-generation-benchmark.txt`.

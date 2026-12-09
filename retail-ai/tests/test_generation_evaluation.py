@@ -124,6 +124,7 @@ class GenerationEvaluationTests(unittest.TestCase):
         })
 
         content = report.read_text(encoding="utf-8")
+        self.assertTrue(all(line == line.rstrip() for line in content.splitlines()))
         self.assertIn("Câu hỏi nguyên văn?", content)
         self.assertIn("Câu trả lời nguyên văn từ model [CHK_EXPECTED].", content)
         self.assertIn("https://example.org/expected_source", content)

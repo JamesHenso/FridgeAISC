@@ -1,0 +1,240 @@
+BÁO CÁO BENCHMARK GENERATION QWEN CHO MARKETING RAG
+Ngày chạy: 10/12/2026
+Branch: feat/agent
+
+======================================================================
+1. MỤC TIÊU
+======================================================================
+
+Benchmark này kiểm tra phần generation của chatbot/agent marketing sau retrieval:
+
+  Câu hỏi -> BGE-M3 embedding -> FAISS top-3 chunks -> Qwen3-4B -> câu trả lời
+  có citation -> validator đối chiếu citation với evidence đã retrieve.
+
+BGE-M3 không sinh câu trả lời. BGE-M3 chỉ biểu diễn câu hỏi/chunks thành vector
+và tìm evidence gần nhất. Qwen3-4B chỉ viết câu trả lời từ evidence được đưa vào.
+Các phép tính hạn sử dụng, discount, margin, inventory và approval không giao
+cho LLM; chúng tiếp tục thuộc deterministic tools/policy.
+
+======================================================================
+2. CẤU HÌNH THỰC NGHIỆM
+======================================================================
+
+- GPU: NVIDIA GeForce RTX 4060 8 GB.
+- Embedding: BAAI/bge-m3, index FAISS local.
+- Generation: Qwen/Qwen3-4B-GGUF, file Qwen3-4B-Q5_K_M.gguf chính thức.
+- SHA-256 model: aca596860e8cb40af6539e3f2ea40df305f42515deac56d49c08d39a02e6533f.
+- Kích thước model local: khoảng 2,7 GiB (file công bố khoảng 2,89 GB).
+- Runtime: llama.cpp b13129, CUDA 12.8.
+- Context: 8192; GPU layers: 99; flash attention: on; parallel: 1.
+- Endpoint: HTTP loopback 127.0.0.1:18080; không gọi cloud/API key/network LLM.
+- Retrieval top-k: 3.
+- Decoding: temperature 0,2; seed 20261210; tối đa 800 completion tokens;
+  prompt dùng /no_think.
+- Tập benchmark: 8 câu Việt/Anh trong
+  retail-ai/config/marketing_retrieval_queries.json.
+
+Model weights, FAISS index, raw web snapshots và cache đều là local artifacts
+đã gitignore; repository không phân phối lại model hoặc nội dung web thô.
+
+======================================================================
+3. KẾT QUẢ ĐỊNH LƯỢNG
+======================================================================
+
+- Generation thành công: 8/8.
+- Ít nhất một citation thuộc expected-source đã review: 8/8.
+- Tổng thời gian generation: 28,943 giây.
+- Trung bình: 3,618 giây/câu.
+- Tổng token: 7.793 (6.474 prompt + 1.319 completion).
+- Model và BGE-M3 chạy đồng thời trên RTX 4060; llama-server dùng khoảng
+  4,1 GiB VRAM trong lần đo.
+
+Expected-source citation chỉ là smoke metric. Nó không tự chứng minh mọi câu
+trong answer đều được evidence hỗ trợ, câu trả lời đã tối ưu marketing, hay
+chiến dịch sẽ tăng doanh thu ngoài thực tế.
+
+======================================================================
+4. TRUY VẤN VÀ CÂU TRẢ LỜI NGUYÊN VĂN
+======================================================================
+
+CASE 1
+Query: Cửa hàng nên giảm giá thực phẩm còn hai ngày sử dụng như thế nào để vừa
+giảm lãng phí vừa bảo vệ lợi nhuận?
+Answer: Cửa hàng có thể giảm giá thực phẩm còn hai ngày sử dụng bằng cách quảng
+bá sản phẩm có ngày hết hạn gần đó, đồng thời sử dụng các chiến dịch truyền
+thông trong cửa hàng và mạng xã hội để khuyến khích người mua chọn các sản phẩm
+này. Điều này giúp giảm lãng phí thực phẩm mà vẫn bảo vệ lợi nhuận do việc bán
+sản phẩm với giá thấp hơn nhưng vẫn có thể bán được
+[CHK_ca28e19eb173b3e4fffc7dfc].
+Latency: 8,544 giây. Token: 861 prompt + 151 completion = 1.012.
+
+CASE 2
+Query: Có case thực tế nào khuyến khích khách mua sản phẩm sữa gần hết hạn không?
+Answer: Có, một case thực tế là chiến dịch nâng cao nhận thức về sản phẩm sữa
+gần hết hạn tại Đan Mạch [CHK_9af709fa7e2f0b0150360be2]. Chiến dịch này sử
+dụng truyền thông trong cửa hàng và mạng xã hội để tạo sự chú ý đến các sản
+phẩm sữa có thời hạn sử dụng ngắn. Mục tiêu là giảm thiểu lãng phí thực phẩm
+bằng cách khuyến khích người mua chọn các sản phẩm sữa gần hết hạn, đồng thời
+cung cấp các ý tưởng thực tế về cách sử dụng chúng tại nhà.
+Latency: 3,119 giây. Token: 1.031 + 173 = 1.204.
+
+CASE 3
+Query: Cửa hàng tiện lợi có thể dùng thành viên, tích tem hoặc nhân đôi điểm để
+chạy khuyến mãi như thế nào?
+Answer: Cửa hàng tiện lợi có thể sử dụng các chương trình như tích tem đổi quà,
+chương trình nhân đôi điểm thành viên và các hình thức khuyến mại khác để chạy
+khuyến mãi. Cụ thể, thành viên có thể tích tem để đổi quà, trong khi chương
+trình nhân đôi điểm thành viên cho phép mỗi 1.000 VND mua sản phẩm thuộc nhóm
+hàng của nhà tài trợ được quy đổi thành 02 điểm tích lũy. Ngoài ra, chương trình
+còn bao gồm các hình thức tặng thưởng dựa trên số lượng hoặc trị giá mua hàng
+hóa, dịch vụ của khách hàng
+[CHK_412314d5da29245528313559, CHK_568f624cfb96418779f5d364].
+Latency: 4,361 giây. Token: 978 + 254 = 1.232.
+
+CASE 4
+Query: Hướng dẫn vận hành nào giúp nhà bán lẻ giảm thực phẩm bị lãng phí tại
+cửa hàng?
+Answer: Hướng dẫn vận hành giúp nhà bán lẻ giảm thực phẩm bị lãng phí tại cửa
+hàng bao gồm việc phát triển văn hóa giảm lãng phí từ cấp quản lý đến nhân
+viên, tận dụng công nghệ mới để ngăn ngừa lãng phí, tận dụng các chính sách như
+PATH Act để cải thiện kinh tế của việc thu hồi thực phẩm, và sử dụng các công
+cụ mới từ việc tái chế để tạo ra lợi thế cạnh tranh và tăng doanh thu
+[CHK_25612a07b6d5ffdcb172a4f5].
+Latency: 2,830 giây. Token: 692 + 163 = 855.
+
+CASE 5
+Query: How can dynamic pricing for about-to-expire groceries reduce waste
+without destroying retail margins?
+Answer: Dynamic pricing for about-to-expire groceries can reduce waste by
+encouraging customers to purchase products that are close to their expiry
+dates at a lower price, thus minimizing the amount of food that goes to waste.
+This approach can be implemented in a way that does not destroy retail margins
+by focusing on promoting products that are still in good condition but have a
+short shelf life, as seen in the case of Wasteless, a dynamic pricing engine
+designed to reduce food waste in retail [CHK_93c5507fa2bb5ca94079044d].
+Latency: 2,752 giây. Token: 565 + 162 = 727.
+
+CASE 6
+Query: What real campaign encouraged shoppers to choose near-expiry dairy products?
+Answer: The campaign is called 'Encouraging Shoppers to Choose Near-Expiry
+Dairy Products: A Danish Awareness Campaign' [CHK_9af709fa7e2f0b0150360be2].
+Latency: 1,784 giây. Token: 1.015 + 94 = 1.109.
+
+CASE 7
+Query: What actions should grocery retailers take to prevent and track food waste?
+Answer: Grocery retailers should develop a top-down food waste reduction
+culture that flows from the executive suite to store employees and permeates
+every department in support of a defined strategy and goals. They can also use
+digital technologies for prevention, take advantage of the PATH Act to improve
+the economics of recovery, and utilize new tools and the outputs of recycling.
+Additionally, retailers should educate consumers about how to reduce food
+waste in the home, provide clear guidance on the appropriate storage of food
+items, and advocate for strong food waste policies by engaging with relevant
+ministries and agencies [CHK_25612a07b6d5ffdcb172a4f5].
+Latency: 3,118 giây. Token: 841 + 178 = 1.019.
+
+CASE 8
+Query: Show a convenience-store campaign that rewards members with double
+loyalty points on sponsored products.
+Answer: A convenience-store campaign that rewards members with double loyalty
+points on sponsored products is described in the text from GS25 Vietnam's
+"Nhân Đôi Điểm Thành Viên" [CHK_568f624cfb96418779f5d364]. The campaign
+states that for every 1.000 VND spent on products from the sponsor's category
+in GS25 stores, members earn 02 loyalty points.
+Latency: 2,435 giây. Token: 491 + 144 = 635.
+
+File artifacts/marketing-generation-benchmark.txt giữ report máy sinh đầy đủ:
+top-3 evidence, score, URL, excerpt và citation đã xác thực cho từng case.
+
+======================================================================
+5. ĐÁNH GIÁ THỦ CÔNG
+======================================================================
+
+- Case 2, 3, 6 và 8: tốt cho MVP. Câu trả lời trực tiếp, song ngữ ổn, citation
+  khớp case thực tế được retrieve.
+- Case 4: khá. Nội dung chính bám ReFED, nhưng lời khuyên mang tính tổng quát;
+  cần corpus/checklist chi tiết hơn nếu dùng như quy trình vận hành.
+- Case 1 và 5: chỉ đạt mức một phần. Evidence chứng minh markdown/dynamic
+  pricing có thể giảm waste, nhưng không cung cấp ngưỡng giảm giá hay phép tính
+  margin. Cụm "bảo vệ lợi nhuận" không được coi là bằng chứng định lượng.
+- Case 7: chỉ đạt mức một phần về citation coverage. Đoạn đầu bám ReFED; phần
+  giáo dục người tiêu dùng/chính sách có dấu hiệu tổng hợp từ evidence khác
+  nhưng answer chỉ đặt một citation cuối. Cần validator theo claim hoặc yêu cầu
+  citation sát từng đoạn trước khi production.
+
+Kết luận chất lượng: model đủ để demo chatbot grounded và tìm lại case
+marketing, nhưng chưa được phép tự quyết định discount, margin hay hành động.
+Khi evidence không có con số, câu trả lời phải nói rõ không đủ dữ liệu thay vì
+suy diễn một mức giảm giá.
+
+======================================================================
+6. CƠ CHẾ AN TOÀN ĐÃ TRIỂN KHAI
+======================================================================
+
+- Chỉ cho phép endpoint localhost/127.0.0.1/::1; từ chối external host, HTTPS,
+  userinfo, query và path không mong đợi.
+- Prompt đánh dấu retrieved text là dữ liệu không tin cậy, không phải instruction.
+- Model bắt buộc trả JSON đúng schema answer + cited_chunk_ids.
+- Từ chối field thừa, citation trùng, citation không thuộc top-k, citation không
+  xuất hiện trong answer hoặc answer không có citation.
+- URL, publisher và title được dựng lại từ trusted retrieval object; không tin
+  metadata do model tự sinh.
+- Một case benchmark lỗi không làm mất report của các case độc lập.
+- Không có API key, Supabase, token thật hoặc network trong unit tests.
+
+======================================================================
+7. CÁCH TÁI TẠO
+======================================================================
+
+1. Khởi động llama-server local:
+
+   LD_LIBRARY_PATH=/path/to/llama.cpp/lib /path/to/llama-server \
+     --model retail-ai/models/Qwen3-4B-Q5_K_M.gguf \
+     --host 127.0.0.1 --port 18080 --ctx-size 8192 \
+     --gpu-layers 99 --flash-attn on --parallel 1 --metrics --no-webui
+
+2. Chạy benchmark:
+
+   PYTHONPATH=retail-ai/src .venv/bin/python -m retail_ai generation-eval \
+     --queries retail-ai/config/marketing_retrieval_queries.json \
+     --knowledge retail-ai/data/knowledge-bge-m3 \
+     --embedding bge-m3 --limit 3 \
+     --base-url http://127.0.0.1:18080 \
+     --model-label Qwen3-4B-Q5_K_M --timeout 180 \
+     --hardware 'NVIDIA GeForce RTX 4060 8 GB' \
+     --runtime-label 'llama.cpp b13129 CUDA 12.8; context 8192; GPU layers 99; flash attention on' \
+     --report artifacts/marketing-generation-benchmark.txt
+
+3. Chạy test và compile check:
+
+   PYTHONPATH=retail-ai/src .venv/bin/python -m unittest discover \
+     -s retail-ai/tests -v
+
+   PYTHONPATH=retail-ai/src .venv/bin/python -m compileall -q \
+     retail-ai/src retail-ai/tests
+
+======================================================================
+8. GIỚI HẠN VÀ BƯỚC TIẾP THEO
+======================================================================
+
+- Chỉ 8 query/11 nguồn; đây là smoke benchmark, không đại diện production.
+- Chưa có human-labeled faithfulness score theo từng claim.
+- Chưa benchmark adversarial prompt injection end-to-end với model thật, dù
+  unit tests đã kiểm tra prompt boundary và citation gate.
+- Chưa đo nhiều context length, concurrent users, p95 latency hoặc memory peak.
+- Dataset/corpus chưa có conversion, sales uplift và margin thật.
+- Cần thêm câu hỏi không có evidence để đo khả năng từ chối trả lời.
+- Nên thêm claim-level citation coverage, reranker/hybrid retrieval và bộ 50-100
+  câu hỏi do thành viên khác gán expected evidence độc lập.
+- Với policy giảm giá sau này, Qwen chỉ nên giải thích/soạn nội dung. Mức giảm,
+  margin floor, eligibility, approval và execution phải vẫn do tool kiểm soát.
+
+======================================================================
+9. KẾT LUẬN
+======================================================================
+
+Qwen3-4B Q5_K_M là lựa chọn khả thi cho demo local trên RTX 4060 8 GB: chạy
+được cùng BGE-M3, trả lời Việt/Anh, 8/8 case hoàn tất và 8/8 case trích ít nhất
+một expected source. Kiến trúc đã tách rõ retrieval khỏi generation và có
+citation gate. Kết quả đủ chứng minh hướng chatbot/agent grounded hoạt động,
+nhưng chưa đủ để trao quyền tự động quyết định marketing hoặc giá bán.

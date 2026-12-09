@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from typing import Any, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
@@ -135,7 +136,13 @@ class QwenRagAnswerProvider:
         unknown = set(cited_chunk_ids) - allowed_ids
         if unknown:
             raise ValueError(f"generation citation was not supplied by retrieval: {sorted(unknown)}")
-        missing_markers = [item for item in cited_chunk_ids if f"[{item}]" not in answer]
+        visible_citations = {
+            item.strip()
+            for group in re.findall(r"\[([^\[\]]+)\]", answer)
+            for item in group.split(",")
+            if item.strip()
+        }
+        missing_markers = [item for item in cited_chunk_ids if item not in visible_citations]
         if missing_markers:
             raise ValueError(
                 "generation citation IDs must appear inline in the answer: "

@@ -155,7 +155,7 @@ def write_generation_report(
             )
         lines.extend(["", "EVIDENCE ĐÃ RETRIEVE"])
         for evidence in answer.evidence:
-            excerpt = " ".join(evidence.chunk.text.split())[:800]
+            excerpt = " ".join(evidence.chunk.text.split())[:800].rstrip()
             lines.extend([
                 (
                     f"- Hạng {evidence.rank}; score={evidence.score:.4f}; "
