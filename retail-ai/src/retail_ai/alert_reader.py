@@ -73,6 +73,8 @@ def read_alert_source(input_dir: str | Path) -> AlertSourceDataset:
             raise ValueError("product_id must not be blank")
         if product_id in products:
             raise ValueError(f"duplicate product_id: {product_id}")
+        if row["data_origin"] != "SYNTHETIC":
+            raise ValueError(f"product {product_id} data_origin must be SYNTHETIC")
         products[product_id] = SourceProduct(
             product_id=product_id,
             brand=row["brand"],
@@ -103,6 +105,8 @@ def read_alert_source(input_dir: str | Path) -> AlertSourceDataset:
         status = row["status"]
         if status not in LOT_STATUSES:
             raise ValueError(f"lot {lot_id} has unsupported status {status!r}")
+        if row["data_origin"] != "SYNTHETIC":
+            raise ValueError(f"lot {lot_id} data_origin must be SYNTHETIC")
         received_at = _iso_date(row["received_at"], f"received_at for lot {lot_id}")
         expiry_date = _iso_date(
             row["expiry_date"], f"expiry_date for lot {lot_id}", allow_blank=True

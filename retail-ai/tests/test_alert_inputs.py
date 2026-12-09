@@ -138,6 +138,15 @@ class AlertSourceReaderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported status"):
             read_alert_source(source)
 
+    def test_rejects_non_synthetic_source_rows(self) -> None:
+        source = self._copied_source()
+        fields, rows = self._inventory_rows(source)
+        rows[0]["data_origin"] = "LIVE_POS"
+        self._write_inventory(source, fields, rows)
+
+        with self.assertRaisesRegex(ValueError, "data_origin.*SYNTHETIC"):
+            read_alert_source(source)
+
     def test_rejects_missing_required_column(self) -> None:
         source = self._copied_source()
         fields, rows = self._inventory_rows(source)
