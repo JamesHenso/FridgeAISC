@@ -137,8 +137,8 @@ PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-build \
 ```
 
 The crawler sends an identifiable research user agent, uses HTTPS, a 30-second
-timeout, a 25 MB response limit, and bounded exponential retries for `429` and
-transient `5xx` responses. A permanent `4xx`, empty response, malformed HTML/PDF,
+timeout, a 25 MB response limit, rejection of redirects to unreviewed hosts,
+and bounded exponential retries for `429` and transient `5xx` responses. A permanent `4xx`, empty response, malformed HTML/PDF,
 or missing parser fails the whole staged build and preserves the last valid
 output. Each successful build stores:
 

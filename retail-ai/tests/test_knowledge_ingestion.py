@@ -172,6 +172,26 @@ class KnowledgeIngestionTests(unittest.TestCase):
 
 
 class HttpsKnowledgeFetcherTests(unittest.TestCase):
+    def test_rejects_redirect_to_unreviewed_host(self) -> None:
+        source = load_source_registry(self._registry())[0]
+
+        class RedirectedResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback):
+                return False
+
+            def geturl(self):
+                return "https://unreviewed.example/capture"
+
+            def read(self, _maximum):
+                return b"<main><p>unexpected content</p></main>"
+
+        fetcher = HttpsKnowledgeFetcher(open_url=lambda *_args, **_kwargs: RedirectedResponse())
+        with self.assertRaisesRegex(ValueError, "redirected to unreviewed host"):
+            fetcher.fetch(source)
+
     def test_retries_throttled_source_and_reports_source_id_after_exhaustion(self) -> None:
         source = load_source_registry(self._registry())[0]
         attempts = []

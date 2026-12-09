@@ -117,4 +117,3 @@ acceptance remains controlled by local deterministic policy.
 - Agent can only select strategies and discounts returned by tools.
 - Proposal always starts `PENDING_APPROVAL` and has citation evidence.
 - Existing Idea 1 and generator tests remain green.
-

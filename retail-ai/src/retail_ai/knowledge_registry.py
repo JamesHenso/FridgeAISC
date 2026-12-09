@@ -92,4 +92,3 @@ def load_source_registry(path: str | Path) -> tuple[KnowledgeSource, ...]:
             published_at=published_at,
         ))
     return tuple(sorted(sources, key=lambda source: source.source_id))
-

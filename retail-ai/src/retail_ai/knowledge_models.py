@@ -52,4 +52,3 @@ class KnowledgeManifest:
     chunk_count: int
     source_ids: tuple[str, ...] = field(default_factory=tuple)
     files: dict[str, str] = field(default_factory=dict)
-

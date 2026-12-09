@@ -69,9 +69,9 @@ Observed proposal:
 PYTHONPATH=retail-ai/src python3 -m unittest discover -s retail-ai/tests -v
 ```
 
-Result: **66 tests passed**. The suite includes generator/Idea 1 regression
+Result: **67 tests passed**. The suite includes generator/Idea 1 regression
 coverage plus allowlist validation, HTML/PDF parsing, atomic crawl failure,
-bounded retry behaviour, stable chunks, normalized retrieval, metadata
+bounded retry behaviour, cross-host redirect rejection, stable chunks, normalized retrieval, metadata
 round-trip, margin gates, invalid LLM selection rejection, citations, CLI
 integration, and mandatory pending status.
 

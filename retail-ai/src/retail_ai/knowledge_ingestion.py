@@ -16,6 +16,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Mapping, Protocol, Sequence
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from .knowledge_models import (
@@ -68,6 +69,17 @@ class HttpsKnowledgeFetcher:
         for attempt in range(1, self.retry_attempts + 1):
             try:
                 with self.open_url(request, timeout=self.timeout_seconds) as response:
+                    final_url = response.geturl() if hasattr(response, "geturl") else source.url
+                    requested = urlparse(source.url)
+                    resolved = urlparse(final_url)
+                    if (
+                        resolved.scheme != "https"
+                        or resolved.hostname != requested.hostname
+                    ):
+                        raise ValueError(
+                            f"source {source.source_id} redirected to unreviewed host: "
+                            f"{final_url}"
+                        )
                     content = response.read(self.maximum_bytes + 1)
                 break
             except HTTPError as exc:

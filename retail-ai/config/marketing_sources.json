@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
   "allowed_hosts": [
-    "doi.org",
+    "assets.refed.org",
     "eu-cap-network.ec.europa.eu",
     "gs25.com.vn",
     "impulse-foundation.com",
     "refed.org",
+    "www.socialscienceregistry.org",
     "www.circlek.com.vn",
     "www.carrefour.com",
     "www.ebrd.com"
@@ -25,7 +26,7 @@
       "source_id": "REFED_RETAIL_ACTION_GUIDE",
       "title": "Retail Food Waste Action Guide",
       "publisher": "ReFED",
-      "url": "https://refed.org/downloads/Retail_Guide_Web.pdf",
+      "url": "https://assets.refed.org/files/downloads/retail-guide-web.pdf",
       "format": "pdf",
       "language": "en",
       "source_type": "GUIDANCE",
@@ -75,7 +76,7 @@
       "source_id": "RESEARCH_PRICING_SALIENCE_WASTE",
       "title": "Pricing, Salience, and Waste: A Field Experiment on About-to-Expire Goods",
       "publisher": "AEA RCT Registry",
-      "url": "https://doi.org/10.1257/rct.17591",
+      "url": "https://www.socialscienceregistry.org/trials/17591",
       "format": "html",
       "language": "en",
       "source_type": "RESEARCH",

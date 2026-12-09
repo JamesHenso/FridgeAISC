@@ -120,4 +120,3 @@
 - [ ] Implement commands, demo output, setup documentation, source/license notes, and reproducible report command.
 - [ ] Run the full retail suite, generator, alerts, offline demo, and optional dependency smoke checks.
 - [ ] Commit `docs: publish marketing rag agent demo`.
-
