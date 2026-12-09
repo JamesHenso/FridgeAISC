@@ -99,6 +99,18 @@ PyTorch reported CUDA available on an NVIDIA GeForce RTX 4060 8 GB. The live
 11-source, 357-chunk corpus was embedded with `BAAI/bge-m3` and persisted in a
 FAISS exact inner-product index.
 
+```bash
+.venv/bin/python -m retail_ai knowledge-build \
+  --sources retail-ai/config/marketing_sources.json \
+  --output retail-ai/data/knowledge-bge-m3 \
+  --embedding bge-m3
+.venv/bin/python -m retail_ai retrieval-eval \
+  --queries retail-ai/config/marketing_retrieval_queries.json \
+  --knowledge retail-ai/data/knowledge-bge-m3 \
+  --embedding bge-m3 --limit 5 \
+  --report artifacts/marketing-retrieval-evaluation.md
+```
+
 Eight reviewed queries were executed verbatim: four Vietnamese and four
 English. BGE-M3 returned an expected source in the top five for **8/8** cases;
 the dependency-free hash baseline reached **4/8**. Representative rank-one

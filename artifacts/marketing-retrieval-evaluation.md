@@ -2,20 +2,7 @@
 
 - Embedding: `bge-m3`
 - Model: `BAAI/bge-m3`
-- Runtime: Python 3.13.7, PyTorch 2.15.0+cu132, FAISS 1.16.1
-- Hardware: NVIDIA GeForce RTX 4060 8 GB
-- Corpus: 11 reviewed sources, 357 cited chunks
-- Evaluation date: 2026-12-10
 - Hit@5: **8/8 (100.0%)**
-
-## Baseline comparison
-
-The same eight exact queries were also run against the dependency-free hash
-index. Hash reached **4/8 Hit@5 (50.0%)**; BGE-M3 reached **8/8 Hit@5
-(100.0%)**. The hash adapter missed three Vietnamese semantic queries and the
-English double-points query. This is an eight-case smoke test, not a claim of
-production search accuracy. Similarity scores from different embedding methods
-are not directly comparable.
 
 ## VI_NEAR_EXPIRY_MARKDOWN
 
