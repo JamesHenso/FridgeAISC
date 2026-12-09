@@ -123,6 +123,36 @@ class MarketingCliIntegrationTests(unittest.TestCase):
         self.assertIn("SYNTHETIC", report_text)
         self.assertIn("https://example.org/case.html", report_text)
 
+    def test_failed_embedding_does_not_replace_previous_complete_build(self) -> None:
+        self._build_fixture_knowledge()
+        before = {
+            path.relative_to(self.knowledge): path.read_bytes()
+            for path in self.knowledge.rglob("*") if path.is_file()
+        }
+
+        class FailingEmbedding:
+            def embed(self, _texts):
+                raise RuntimeError("fixture embedding failed")
+
+        with patch("retail_ai.cli._embedding_provider", return_value=FailingEmbedding()):
+            with patch(
+                "retail_ai.knowledge_ingestion.urlopen",
+                return_value=FakeHttpResponse((FIXTURES / "retailer_case.html").read_bytes()),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "fixture embedding failed"):
+                    main([
+                        "knowledge-build",
+                        "--sources", str(self.registry),
+                        "--output", str(self.knowledge),
+                        "--embedding", "bge-m3",
+                    ])
+
+        after = {
+            path.relative_to(self.knowledge): path.read_bytes()
+            for path in self.knowledge.rglob("*") if path.is_file()
+        }
+        self.assertEqual(after, before)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -95,6 +95,14 @@ class KnowledgeRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "allowlist"):
             load_source_registry(self._write_registry(unreviewed))
 
+    def test_rejects_source_id_that_is_not_filesystem_safe(self) -> None:
+        for unsafe in ("../escape", "/tmp/escape", "CASE 001", "case-001"):
+            payload = source_payload()
+            payload["sources"][0]["source_id"] = unsafe
+            with self.subTest(source_id=unsafe):
+                with self.assertRaisesRegex(ValueError, "source_id"):
+                    load_source_registry(self._write_registry(payload))
+
 
 class KnowledgeIngestionTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -191,6 +199,43 @@ class HttpsKnowledgeFetcherTests(unittest.TestCase):
         fetcher = HttpsKnowledgeFetcher(open_url=lambda *_args, **_kwargs: RedirectedResponse())
         with self.assertRaisesRegex(ValueError, "redirected to unreviewed host"):
             fetcher.fetch(source)
+
+    def test_rejects_same_host_redirect_to_homepage(self) -> None:
+        source = load_source_registry(self._registry())[0]
+
+        class HomepageResponse:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, exc_type, exc, traceback):
+                return False
+
+            def geturl(self):
+                return "https://example.org/"
+
+            def read(self, _maximum):
+                return b"<main><p>homepage</p></main>"
+
+        fetcher = HttpsKnowledgeFetcher(open_url=lambda *_args, **_kwargs: HomepageResponse())
+        with self.assertRaisesRegex(ValueError, "redirected away from reviewed path"):
+            fetcher.fetch(source)
+
+    def test_html_parser_prefers_main_content_over_div_based_page_chrome(self) -> None:
+        content = b"""
+        <html><body>
+          <div><p>Homepage</p><p>My Favourites</p><p>Contact</p></div>
+          <main><h1>Markdown case</h1><p>Near-expiry items received a visible discount.</p></main>
+          <div><p>Terms and conditions</p></div>
+        </body></html>
+        """
+
+        sections = HtmlKnowledgeParser().parse(content)
+        combined = " ".join(section.text for section in sections)
+
+        self.assertIn("Near-expiry items", combined)
+        self.assertNotIn("Homepage", combined)
+        self.assertNotIn("My Favourites", combined)
+        self.assertNotIn("Terms and conditions", combined)
 
     def test_retries_throttled_source_and_reports_source_id_after_exhaustion(self) -> None:
         source = load_source_registry(self._registry())[0]

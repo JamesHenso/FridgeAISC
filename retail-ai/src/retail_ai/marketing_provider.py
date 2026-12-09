@@ -29,14 +29,13 @@ class DeterministicMarketingPlannerProvider:
         return PlannerDecision(
             strategy_chunk_id=chunk.chunk_id,
             discount_percent=discount.discount_percent,
-            headline=f"Ưu đãi gần hạn cho {product_name}",
+            headline=f"Bữa ngon hôm nay cùng {product_name}",
             body=(
-                f"Giảm {discount.discount_percent}% cho {product_name}. "
-                "Đề xuất này cần quản lý phê duyệt trước khi sử dụng."
+                f"Thưởng thức {product_name} và cùng cửa hàng hạn chế "
+                "lãng phí thực phẩm."
             ),
             rationale=(
-                f"Chọn chiến lược {chunk.chunk_id} từ retrieval và mức giảm giá "
-                "cao nhất vẫn đạt ngưỡng biên lợi nhuận."
+                "Chọn case gần nhất từ retrieval cho nhóm sản phẩm này."
             ),
         )
 
@@ -86,7 +85,9 @@ class QwenLlamaCppPlannerProvider:
                     "role": "system",
                     "content": (
                         "Return JSON only. Select exactly one supplied chunk_id and one "
-                        "supplied discount_percent. Write headline, body, and rationale in Vietnamese."
+                        "supplied discount_percent. Write headline, body, and rationale in Vietnamese. "
+                        "Do not put digits, prices, quantities, discount claims, approval state, "
+                        "publishing state, or execution claims in those three text fields."
                     ),
                 },
                 {"role": "user", "content": prompt},

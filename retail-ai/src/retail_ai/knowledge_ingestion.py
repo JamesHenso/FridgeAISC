@@ -80,6 +80,11 @@ class HttpsKnowledgeFetcher:
                             f"source {source.source_id} redirected to unreviewed host: "
                             f"{final_url}"
                         )
+                    if resolved.path.rstrip("/") != requested.path.rstrip("/"):
+                        raise ValueError(
+                            f"source {source.source_id} redirected away from reviewed path: "
+                            f"{final_url}"
+                        )
                     content = response.read(self.maximum_bytes + 1)
                 break
             except HTTPError as exc:
@@ -116,12 +121,15 @@ class _ReadableHtmlExtractor(HTMLParser):
         self.active_tag: str | None = None
         self.buffer: list[str] = []
         self.heading = "Overview"
-        self.sections: list[ParsedSection] = []
+        self.primary_depth = 0
+        self.sections: list[tuple[bool, ParsedSection]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in self.IGNORED:
             self.ignored_depth += 1
             return
+        if self.ignored_depth == 0 and tag in {"main", "article"}:
+            self.primary_depth += 1
         if self.ignored_depth == 0 and tag in self.BLOCKS:
             self.active_tag = tag
             self.buffer = []
@@ -130,6 +138,9 @@ class _ReadableHtmlExtractor(HTMLParser):
         if tag in self.IGNORED and self.ignored_depth:
             self.ignored_depth -= 1
             return
+        if self.ignored_depth == 0 and tag in {"main", "article"}:
+            self.primary_depth = max(0, self.primary_depth - 1)
+            return
         if self.ignored_depth or tag != self.active_tag:
             return
         text = _normalize_text(" ".join(self.buffer))
@@ -137,7 +148,10 @@ class _ReadableHtmlExtractor(HTMLParser):
             if tag.startswith("h"):
                 self.heading = text
             else:
-                self.sections.append(ParsedSection(self.heading, text))
+                self.sections.append((
+                    self.primary_depth > 0,
+                    ParsedSection(self.heading, text),
+                ))
         self.active_tag = None
         self.buffer = []
 
@@ -150,9 +164,11 @@ class HtmlKnowledgeParser:
     def parse(self, content: bytes) -> list[ParsedSection]:
         extractor = _ReadableHtmlExtractor()
         extractor.feed(content.decode("utf-8", errors="replace"))
-        if not extractor.sections:
+        primary = [section for is_primary, section in extractor.sections if is_primary]
+        sections = primary or [section for _is_primary, section in extractor.sections]
+        if not sections:
             raise ValueError("HTML source contains no readable sections")
-        return extractor.sections
+        return sections
 
 
 class PdfKnowledgeParser:
@@ -293,7 +309,7 @@ class CuratedKnowledgeIngestor:
                 encoding="utf-8",
                 newline="\n",
             )
-            _publish_directory(stage, output)
+            publish_directory(stage, output)
             return manifest
         finally:
             if stage.exists():
@@ -331,7 +347,7 @@ class CuratedKnowledgeIngestor:
         return chunks
 
 
-def _publish_directory(stage: Path, output: Path) -> None:
+def publish_directory(stage: Path, output: Path) -> None:
     if output.exists() and not output.is_dir():
         raise ValueError(f"knowledge output exists and is not a directory: {output}")
     backup: Path | None = None
@@ -352,5 +368,5 @@ def _publish_directory(stage: Path, output: Path) -> None:
 
 __all__ = [
     "CuratedKnowledgeIngestor", "FetchedResource", "HtmlKnowledgeParser",
-    "HttpsKnowledgeFetcher", "PdfKnowledgeParser",
+    "HttpsKnowledgeFetcher", "PdfKnowledgeParser", "publish_directory",
 ]

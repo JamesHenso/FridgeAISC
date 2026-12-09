@@ -140,12 +140,14 @@ The crawler sends an identifiable research user agent, uses HTTPS, a 30-second
 timeout, a 25 MB response limit, rejection of redirects to unreviewed hosts,
 and bounded exponential retries for `429` and transient `5xx` responses. A permanent `4xx`, empty response, malformed HTML/PDF,
 or missing parser fails the whole staged build and preserves the last valid
-output. Each successful build stores:
+output. Crawling, parsing, embedding, indexing, and manifest creation are
+published as one atomic directory replacement. Each successful build stores:
 
 - `raw/`: exact source snapshots for audit and re-parsing;
 - `chunks.jsonl`: heading-aware chunks with URL, publisher, retrieval time,
   language, source type, publication date, and SHA-256 content hash;
-- `manifest.json`: source/chunk counts and hashes;
+- `manifest.json`: source/chunk counts, embedding provider, and hashes for raw,
+  chunks, and index artifacts;
 - `index.json` or `faiss-index/`: the selected local vector index.
 
 Raw third-party snapshots and indexes are local generated artifacts and are

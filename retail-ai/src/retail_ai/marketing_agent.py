@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 
 from .alert_models import ExpiryAlert, SourceProduct
 from .marketing_models import (
@@ -71,6 +72,7 @@ class NearExpiryMarketingAgent:
         }
         if decision.discount_percent not in candidate_by_percentage:
             raise ValueError("planner selected a value outside the discount candidate tool output")
+        self._validate_planner_copy(decision.headline, decision.body, decision.rationale)
         selected_chunk = selected_chunks[decision.strategy_chunk_id]
         selected_discount = candidate_by_percentage[decision.discount_percent]
         identity = "\0".join((
@@ -98,9 +100,19 @@ class NearExpiryMarketingAgent:
             product_id=alert.product_id,
             strategy_chunk_id=selected_chunk.chunk_id,
             selected_discount=selected_discount,
-            headline=decision.headline.strip(),
-            body=decision.body.strip(),
-            rationale=decision.rationale.strip(),
+            headline=(
+                f"Giảm {selected_discount.discount_percent}%: "
+                f"{decision.headline.strip()}"
+            ),
+            body=(
+                f"{decision.body.strip()} Phạm vi đề xuất: "
+                f"{alert.quantity_on_hand} sản phẩm {alert.product_name}. "
+                "Nội dung chỉ được sử dụng sau khi quản lý phê duyệt."
+            ),
+            rationale=(
+                f"Chiến lược được truy xuất từ {selected_chunk.chunk_id}. "
+                f"{decision.rationale.strip()}"
+            ),
             citations=(citation,),
             policy_version=policy.policy_version,
             alert_evidence=alert.evidence,
@@ -116,6 +128,22 @@ class NearExpiryMarketingAgent:
             f"quantity_on_hand={alert.quantity_on_hand}; "
             f"alert_type={alert.alert_type}"
         )
+
+    @staticmethod
+    def _validate_planner_copy(*values: str) -> None:
+        combined = " ".join(values)
+        lowered = combined.casefold()
+        forbidden = (
+            "%", "discount", "giảm", "price", "giá", "cost", "chi phí",
+            "margin", "biên lợi nhuận", "quantity", "số lượng", "tồn kho",
+            "approved", "rejected", "executed", "pending_approval", "publish",
+            "phê duyệt", "đăng bài", "thực thi",
+        )
+        if re.search(r"\d", combined) or any(term in lowered for term in forbidden):
+            raise ValueError(
+                "planner copy must not contain numeric, pricing, inventory, "
+                "approval, publishing, or execution claims"
+            )
 
 
 __all__ = ["NearExpiryMarketingAgent"]

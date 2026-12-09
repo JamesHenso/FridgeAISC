@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -52,6 +53,10 @@ def load_source_registry(path: str | Path) -> tuple[KnowledgeSource, ...]:
         if not isinstance(raw, dict) or set(raw) != SOURCE_FIELDS:
             raise ValueError(f"source[{index}] has an invalid schema")
         source_id = _non_blank(raw["source_id"], f"source[{index}].source_id")
+        if re.fullmatch(r"[A-Z][A-Z0-9_]*", source_id) is None:
+            raise ValueError(
+                f"source[{index}].source_id must match [A-Z][A-Z0-9_]*"
+            )
         if source_id in ids:
             raise ValueError(f"duplicate source_id: {source_id}")
         ids.add(source_id)

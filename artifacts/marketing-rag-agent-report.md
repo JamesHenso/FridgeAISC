@@ -31,7 +31,7 @@ PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-build \
   --embedding hash
 ```
 
-Result: 12 reviewed public sources were fetched and parsed into 484 cited
+Result: 12 reviewed public sources were fetched and parsed into 476 cited
 chunks. The initial audit found and removed/replaced three invalid inputs rather
 than silently accepting bad data: an EU endpoint returning `429`, a publisher
 landing page returning `403`, and a Circle K campaign URL redirecting to the
@@ -69,7 +69,7 @@ Observed proposal:
 PYTHONPATH=retail-ai/src python3 -m unittest discover -s retail-ai/tests -v
 ```
 
-Result: **67 tests passed**. The suite includes generator/Idea 1 regression
+Result: **72 tests passed**. The suite includes generator/Idea 1 regression
 coverage plus allowlist validation, HTML/PDF parsing, atomic crawl failure,
 bounded retry behaviour, cross-host redirect rejection, stable chunks, normalized retrieval, metadata
 round-trip, margin gates, invalid LLM selection rejection, citations, CLI
@@ -87,6 +87,12 @@ PYTHONPATH=retail-ai/src python3 -m compileall -q retail-ai/src retail-ai/tests
 Observed totals: 600 synthetic lots, 237 expiry alerts, and 190 pending label
 tasks. BGE-M3, FAISS and Qwen provider objects were also instantiated without
 loading optional packages, proving their imports remain lazy.
+
+The final review added regression coverage proving that a failed embedding
+phase cannot replace a complete previous build, unsafe `source_id` values are
+rejected before filesystem access, same-host redirects to a homepage fail, and
+planner prose cannot inject numbers or approval/execution claims. The final
+manifest hashes the selected local index and records its embedding provider.
 
 ## Safety and data boundaries
 

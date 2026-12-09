@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import json
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Sequence
 
@@ -18,6 +21,7 @@ from .knowledge_ingestion import (
     HtmlKnowledgeParser,
     HttpsKnowledgeFetcher,
     PdfKnowledgeParser,
+    publish_directory,
 )
 from .knowledge_registry import load_source_registry
 from .marketing_agent import NearExpiryMarketingAgent
@@ -117,6 +121,23 @@ def _build_retrieval_tool(knowledge: Path, embedding: str) -> MarketingRetrieval
     return MarketingRetrievalTool(provider, index)
 
 
+def _finalize_knowledge_manifest(knowledge: Path, embedding: str) -> None:
+    manifest_path = knowledge / "manifest.json"
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files = {
+        str(path.relative_to(knowledge)): sha256_file(path)
+        for path in sorted(knowledge.rglob("*"))
+        if path.is_file() and path != manifest_path
+    }
+    payload["embedding_provider"] = embedding
+    payload["files"] = files
+    manifest_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
 def _write_demo_report(path: Path, proposal) -> None:
     citation = proposal.citations[0]
     discount = proposal.selected_discount
@@ -200,21 +221,33 @@ def main(argv: Sequence[str] | None = None) -> int:
     if arguments.command == "knowledge-build":
         sources = load_source_registry(arguments.sources)
         output_path = arguments.output.resolve()
-        ingestor = CuratedKnowledgeIngestor(
-            HttpsKnowledgeFetcher(),
-            {"html": HtmlKnowledgeParser(), "pdf": PdfKnowledgeParser()},
-        )
-        manifest = ingestor.build(sources, output_path)
-        chunks = load_knowledge_chunks(output_path / "chunks.jsonl")
-        provider = _embedding_provider(arguments.embedding)
-        if arguments.embedding == "hash":
-            index = InMemoryVectorIndex()
-            index.build(chunks, provider.embed([chunk.text for chunk in chunks]))
-            index.save(output_path / "index.json")
-        else:
-            index = FaissVectorIndex()
-            index.build(chunks, provider.embed([chunk.text for chunk in chunks]))
-            index.save(output_path / "faiss-index")
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        workspace = Path(tempfile.mkdtemp(
+            prefix=f".{output_path.name}.complete-build-",
+            dir=output_path.parent,
+        ))
+        staged_output = workspace / "knowledge"
+        try:
+            ingestor = CuratedKnowledgeIngestor(
+                HttpsKnowledgeFetcher(),
+                {"html": HtmlKnowledgeParser(), "pdf": PdfKnowledgeParser()},
+            )
+            manifest = ingestor.build(sources, staged_output)
+            chunks = load_knowledge_chunks(staged_output / "chunks.jsonl")
+            provider = _embedding_provider(arguments.embedding)
+            if arguments.embedding == "hash":
+                index = InMemoryVectorIndex()
+                index.build(chunks, provider.embed([chunk.text for chunk in chunks]))
+                index.save(staged_output / "index.json")
+            else:
+                index = FaissVectorIndex()
+                index.build(chunks, provider.embed([chunk.text for chunk in chunks]))
+                index.save(staged_output / "faiss-index")
+            _finalize_knowledge_manifest(staged_output, arguments.embedding)
+            publish_directory(staged_output, output_path)
+        finally:
+            if workspace.exists():
+                shutil.rmtree(workspace)
         print(
             f"Crawled {manifest.source_count} reviewed sources into "
             f"{manifest.chunk_count} cited chunks in {output_path}"
