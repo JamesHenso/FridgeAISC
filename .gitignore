@@ -57,7 +57,9 @@ env/
 .mypy_cache/
 .ruff_cache/
 retail-ai/data/knowledge/
+retail-ai/data/knowledge-bge-m3/
 retail-ai/data/index/
+retail-ai/src/*.egg-info/
 
 # Local debug / index
 output.json
