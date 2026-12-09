@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "policy_version": "marketing-v1",
+  "currency": "VND",
+  "allowed_alert_types": [
+    "EXPIRES_TODAY",
+    "NEAR_EXPIRY"
+  ],
+  "candidate_discount_percentages": [
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "minimum_margin_rate": 0.1
+}
