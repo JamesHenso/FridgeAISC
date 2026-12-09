@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "allowed_hosts": [
+    "doi.org",
+    "food.ec.europa.eu",
+    "gs25.com.vn",
+    "refed.org",
+    "www.circlek.com.vn",
+    "www.ebrd.com"
+  ],
+  "sources": [
+    {
+      "source_id": "REFED_RETAILER_SOLUTIONS",
+      "title": "Solutions for Food Waste in Grocery Stores for Retailers",
+      "publisher": "ReFED",
+      "url": "https://refed.org/stakeholders/retailers/",
+      "format": "html",
+      "language": "en",
+      "source_type": "GUIDANCE",
+      "published_at": null
+    },
+    {
+      "source_id": "REFED_RETAIL_ACTION_GUIDE",
+      "title": "Retail Food Waste Action Guide",
+      "publisher": "ReFED",
+      "url": "https://refed.org/downloads/Retail_Guide_Web.pdf",
+      "format": "pdf",
+      "language": "en",
+      "source_type": "GUIDANCE",
+      "published_at": null
+    },
+    {
+      "source_id": "EU_FOOD_WASTE_RECOMMENDATIONS",
+      "title": "Recommendations for Action in Food Waste Prevention",
+      "publisher": "European Commission",
+      "url": "https://food.ec.europa.eu/system/files/2021-05/fs_eu-actions_action_platform_key-rcmnd_en.pdf",
+      "format": "pdf",
+      "language": "en",
+      "source_type": "GUIDANCE",
+      "published_at": "2019-12-12"
+    },
+    {
+      "source_id": "EBRD_RETAILER_ROADMAP",
+      "title": "Key Action and Investment Areas for Retailers",
+      "publisher": "European Bank for Reconstruction and Development",
+      "url": "https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/legal-reform/energy-and-climate-change/Roadmap%20for%20retailers%20-%20Final.pdf",
+      "format": "pdf",
+      "language": "en",
+      "source_type": "GUIDANCE",
+      "published_at": null
+    },
+    {
+      "source_id": "RESEARCH_PERISHABLE_CHOICES",
+      "title": "Uninformed Choices in Perishables",
+      "publisher": "Marketing Science",
+      "url": "https://doi.org/10.1287/mksc.2021.0264",
+      "format": "html",
+      "language": "en",
+      "source_type": "RESEARCH",
+      "published_at": "2024-05-21"
+    },
+    {
+      "source_id": "RESEARCH_PRICING_SALIENCE_WASTE",
+      "title": "Pricing, Salience, and Waste: A Field Experiment on About-to-Expire Goods",
+      "publisher": "AEA RCT Registry",
+      "url": "https://doi.org/10.1257/rct.17591",
+      "format": "html",
+      "language": "en",
+      "source_type": "RESEARCH",
+      "published_at": null
+    },
+    {
+      "source_id": "CIRCLEK_SPECIAL_OFFERS",
+      "title": "Circle K Vietnam Special Offers",
+      "publisher": "Circle K Vietnam",
+      "url": "https://www.circlek.com.vn/vi/specials-offers/",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": null
+    },
+    {
+      "source_id": "CIRCLEK_CK_CLUB",
+      "title": "CK Club Loyalty Program",
+      "publisher": "Circle K Vietnam",
+      "url": "https://www.circlek.com.vn/vi/ck-club/",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": null
+    },
+    {
+      "source_id": "CIRCLEK_TEA_CAMPAIGN",
+      "title": "Phiêu Tí Trà Chill - Rinh Quà Cực Đã",
+      "publisher": "Circle K Vietnam",
+      "url": "https://www.circlek.com.vn/vi/news-events/phieu-ti-tra-chill-rinh-qua-cuc-da/",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": null
+    },
+    {
+      "source_id": "GS25_MEMBERSHIP",
+      "title": "GS25 Vietnam Membership Program",
+      "publisher": "GS25 Vietnam",
+      "url": "https://gs25.com.vn/vi/membership",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": null
+    },
+    {
+      "source_id": "GS25_BEAUTY_FAIR_CASE",
+      "title": "Chăm Hoa Khoe Sắc - Chốt Đơn Rinh Quà",
+      "publisher": "GS25 Vietnam",
+      "url": "https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-cham-hoa-khoe-sac-chot-don-rinh-qua",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": "2026-10-14"
+    },
+    {
+      "source_id": "GS25_DOUBLE_POINTS_CASE",
+      "title": "Nhân Đôi Điểm Thành Viên",
+      "publisher": "GS25 Vietnam",
+      "url": "https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tro",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": "2026-06-30"
+    }
+  ]
+}
