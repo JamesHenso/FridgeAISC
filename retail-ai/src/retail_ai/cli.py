@@ -16,6 +16,8 @@ from .alert_tools import RuleBasedExpiryDetectionTool, RuleBasedLabelTaskTool
 from .alert_writer import write_alert_result
 from .config import load_category_economics, load_product_pool, load_settings
 from .generator import generate_dataset
+from .generation_provider import LoopbackOpenAITransport, QwenRagAnswerProvider
+from .generation_service import GroundedAnswerService
 from .knowledge_ingestion import (
     CuratedKnowledgeIngestor,
     HtmlKnowledgeParser,
@@ -101,6 +103,20 @@ def _parser() -> argparse.ArgumentParser:
     retrieval_eval.add_argument("--embedding", choices=("hash", "bge-m3"), default="hash")
     retrieval_eval.add_argument("--limit", type=int, default=5)
     retrieval_eval.add_argument("--report", type=Path, required=True)
+    rag_answer = subcommands.add_parser(
+        "rag-answer", help="answer one marketing question from retrieved evidence"
+    )
+    rag_answer.add_argument(
+        "--knowledge", type=Path, default=PROJECT_ROOT / "data" / "knowledge"
+    )
+    rag_answer.add_argument("--query", required=True)
+    rag_answer.add_argument("--language", required=True)
+    rag_answer.add_argument("--limit", type=int, default=3)
+    rag_answer.add_argument("--embedding", choices=("hash", "bge-m3"), default="bge-m3")
+    rag_answer.add_argument("--base-url", default="http://127.0.0.1:8080")
+    rag_answer.add_argument("--model-label", default="Qwen3-4B-Q5_K_M")
+    rag_answer.add_argument("--timeout", type=float, default=120.0)
+    rag_answer.add_argument("--report", type=Path)
     marketing_demo = subcommands.add_parser(
         "marketing-demo", help="run alert, retrieval, discount, and pending-proposal flow"
     )
@@ -138,6 +154,11 @@ def _build_retrieval_tool(knowledge: Path, embedding: str) -> MarketingRetrieval
     else:
         index = FaissVectorIndex.load(knowledge / "faiss-index")
     return MarketingRetrievalTool(provider, index)
+
+
+def _generation_provider(base_url: str, model_label: str, timeout: float):
+    transport = LoopbackOpenAITransport(base_url, timeout_seconds=timeout)
+    return QwenRagAnswerProvider(transport, model=model_label)
 
 
 def _finalize_knowledge_manifest(knowledge: Path, embedding: str) -> None:
@@ -195,6 +216,53 @@ This command only creates a pending proposal. It does not publish, notify, chang
 """
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def _render_grounded_answer(answer) -> str:
+    citation_lines = [
+        (
+            f"- [{citation.chunk_id}] {citation.source_title} — "
+            f"{citation.publisher}: {citation.source_url}"
+        )
+        for citation in answer.citations
+    ]
+    evidence_lines = [
+        (
+            f"- Hạng {item.rank}; score={item.score:.4f}; "
+            f"chunk={item.chunk.chunk_id}; source={item.chunk.source_url}"
+        )
+        for item in answer.evidence
+    ]
+    usage = answer.usage
+    return "\n".join([
+        "BÁO CÁO TRẢ LỜI RAG",
+        "",
+        "CÂU HỎI",
+        answer.query,
+        "",
+        f"Ngôn ngữ: {answer.language}",
+        f"Model: {answer.model}",
+        "",
+        "CÂU TRẢ LỜI",
+        answer.answer,
+        "",
+        "CITATION ĐÃ XÁC THỰC",
+        *citation_lines,
+        "",
+        "EVIDENCE ĐÃ RETRIEVE",
+        *evidence_lines,
+        "",
+        "TOKEN USAGE",
+        f"Prompt tokens: {usage.prompt_tokens}",
+        f"Completion tokens: {usage.completion_tokens}",
+        f"Total tokens: {usage.total_tokens}",
+        "",
+    ])
+
+
+def _write_grounded_answer(path: Path, answer) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(_render_grounded_answer(answer), encoding="utf-8", newline="\n")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -294,6 +362,31 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"Hit@{result.limit}: {result.hit_count}/{result.case_count}; "
             f"report: {report}"
         )
+        return 0
+    if arguments.command == "rag-answer":
+        retrieval = _build_retrieval_tool(
+            arguments.knowledge.resolve(), arguments.embedding
+        )
+        provider = _generation_provider(
+            arguments.base_url, arguments.model_label, arguments.timeout
+        )
+        answer = GroundedAnswerService(retrieval, provider).answer(
+            arguments.query, arguments.language, limit=arguments.limit
+        )
+        print(answer.answer)
+        for citation in answer.citations:
+            print(
+                f"Citation: {citation.source_url} "
+                f"({citation.publisher}; {citation.chunk_id})"
+            )
+        print(
+            f"Usage: prompt={answer.usage.prompt_tokens}; "
+            f"completion={answer.usage.completion_tokens}; "
+            f"total={answer.usage.total_tokens}"
+        )
+        if arguments.report is not None:
+            _write_grounded_answer(arguments.report.resolve(), answer)
+            print(f"Report: {arguments.report.resolve()}")
         return 0
     if arguments.command == "marketing-demo":
         source = read_alert_source(arguments.input.resolve())

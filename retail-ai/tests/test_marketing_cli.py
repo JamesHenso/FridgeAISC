@@ -13,6 +13,8 @@ FIXTURES = PROJECT_ROOT / "tests" / "fixtures" / "knowledge"
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from retail_ai.cli import main
+from retail_ai.generation_models import GeneratedAnswerDraft, GenerationUsage
+from retail_ai.retrieval import load_knowledge_chunks
 
 
 class FakeHttpResponse:
@@ -154,6 +156,52 @@ class MarketingCliIntegrationTests(unittest.TestCase):
         self.assertIn("PENDING_APPROVAL", report_text)
         self.assertIn("SYNTHETIC", report_text)
         self.assertIn("https://example.org/case.html", report_text)
+
+    def test_rag_answer_uses_shared_retrieval_and_writes_trusted_plain_text_report(self) -> None:
+        self._build_fixture_knowledge()
+        chunk = load_knowledge_chunks(self.knowledge / "chunks.jsonl")[0]
+
+        class FixtureProvider:
+            def __init__(self):
+                self.requests = []
+
+            def generate(self, request):
+                self.requests.append(request)
+                return GeneratedAnswerDraft(
+                    answer=f"Có thể dùng combo tiết kiệm [{request.chunks[0].chunk_id}].",
+                    cited_chunk_ids=(request.chunks[0].chunk_id,),
+                    model="fixture-qwen",
+                    usage=GenerationUsage(80, 12, 92),
+                )
+
+        report = self.root / "answer.txt"
+        output = io.StringIO()
+        provider = FixtureProvider()
+        with patch("retail_ai.cli._generation_provider", return_value=provider):
+            with contextlib.redirect_stdout(output):
+                result = main([
+                    "rag-answer",
+                    "--knowledge", str(self.knowledge),
+                    "--embedding", "hash",
+                    "--query", "Có campaign combo nào phù hợp?",
+                    "--language", "vi",
+                    "--limit", "2",
+                    "--base-url", "http://127.0.0.1:8080",
+                    "--model-label", "fixture-qwen",
+                    "--report", str(report),
+                ])
+
+        self.assertEqual(result, 0)
+        rendered = output.getvalue()
+        self.assertIn("Có thể dùng combo tiết kiệm", rendered)
+        self.assertIn(chunk.source_url, rendered)
+        self.assertIn(provider.requests[0].chunks[0].chunk_id, rendered)
+        report_text = report.read_text(encoding="utf-8")
+        self.assertIn("CÂU HỎI", report_text)
+        self.assertIn("Có campaign combo nào phù hợp?", report_text)
+        self.assertIn("CÂU TRẢ LỜI", report_text)
+        self.assertIn("fixture-qwen", report_text)
+        self.assertIn("92", report_text)
 
     def test_failed_embedding_does_not_replace_previous_complete_build(self) -> None:
         self._build_fixture_knowledge()
