@@ -1,0 +1,113 @@
+# Marketing RAG Agent Implementation Evidence
+
+## Scope
+
+This report covers the standalone Python `retail-ai` marketing knowledge and
+pending-proposal vertical slice on branch `feat/agent`. It does not modify the
+TypeScript backend, household/OCR flows, Supabase, or live data.
+
+## Implemented pipeline
+
+1. Generate explicitly synthetic products, inventory lots, expiry dates, and
+   deterministic product economics.
+2. Detect near-expiry alerts with Idea 1's deterministic tool.
+3. Crawl exactly the reviewed HTTPS source registry into raw audit snapshots.
+4. Parse HTML/PDF and create stable, provenance-rich chunks.
+5. Embed/index with a dependency-free verification adapter or optional local
+   BGE-M3 plus FAISS.
+6. Retrieve cited strategies, then calculate margin-safe discount candidates
+   with a deterministic tool.
+7. Allow a planner to select only returned tool outputs and create a marketing
+   draft with status `PENDING_APPROVAL`.
+
+## Live crawl evidence
+
+Command run on 2026-12-10:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-build \
+  --sources retail-ai/config/marketing_sources.json \
+  --output /tmp/fridgeaisc-marketing-knowledge \
+  --embedding hash
+```
+
+Result: 12 reviewed public sources were fetched and parsed into 484 cited
+chunks. The initial audit found and removed/replaced three invalid inputs rather
+than silently accepting bad data: an EU endpoint returning `429`, a publisher
+landing page returning `403`, and a Circle K campaign URL redirecting to the
+home page. The final registry includes accessible international guidance and
+cases from ReFED, EBRD, Carrefour, EU CAP Network, Edeka/Wasteless and a pricing
+study, plus GS25 and Circle K campaign mechanisms.
+
+## Demo evidence
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai marketing-demo \
+  --input retail-ai/data/generated \
+  --expiry-policy retail-ai/config/expiry_policy.json \
+  --marketing-policy retail-ai/config/marketing_policy.json \
+  --knowledge /tmp/fridgeaisc-marketing-knowledge \
+  --embedding hash \
+  --planner deterministic \
+  --report /tmp/marketing-demo-report.md
+```
+
+Observed proposal:
+
+- synthetic input product: `Sữa đậu nành canxi`;
+- selected discount: 30%;
+- discounted unit price: 19,950 VND;
+- unit margin: 6,950 VND;
+- margin rate: 0.3484;
+- citation: Carrefour's public food-waste report;
+- final status: `PENDING_APPROVAL`;
+- executed/published actions: none.
+
+## Verification evidence
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m unittest discover -s retail-ai/tests -v
+```
+
+Result: **66 tests passed**. The suite includes generator/Idea 1 regression
+coverage plus allowlist validation, HTML/PDF parsing, atomic crawl failure,
+bounded retry behaviour, stable chunks, normalized retrieval, metadata
+round-trip, margin gates, invalid LLM selection rejection, citations, CLI
+integration, and mandatory pending status.
+
+Additional successful checks:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai generate ...
+PYTHONPATH=retail-ai/src python3 -m retail_ai alerts ...
+PYTHONPATH=retail-ai/src python3 -m retail_ai marketing-demo ...
+PYTHONPATH=retail-ai/src python3 -m compileall -q retail-ai/src retail-ai/tests
+```
+
+Observed totals: 600 synthetic lots, 237 expiry alerts, and 190 pending label
+tasks. BGE-M3, FAISS and Qwen provider objects were also instantiated without
+loading optional packages, proving their imports remain lazy.
+
+## Safety and data boundaries
+
+- Operational product and inventory data is marked `SYNTHETIC`.
+- Third-party knowledge retains publisher, source URL, content hash and
+  retrieval time and is not labelled synthetic.
+- Failed fetch or parse does not replace the last valid corpus.
+- The LLM cannot create numeric discounts or cite chunks absent from tool
+  output.
+- No API key, network, GPU, Supabase or model download is required by tests.
+- Generated raw pages and local indexes are gitignored and should not be
+  redistributed without a licensing review.
+
+## Known limitations
+
+- The hash embedding is a pipeline-test adapter, not semantic retrieval;
+  production-quality bilingual search requires the optional BGE-M3/FAISS path.
+- Source pages can change or introduce anti-bot controls; the allowlist needs
+  periodic human review.
+- HTML extraction is intentionally generic and may retain some page chrome.
+- There is no sales-history forecast, audience targeting, approval UI,
+  publishing integration, or action execution in this increment.
+- A real local Qwen GGUF model was not committed or downloaded; the lazy
+  llama.cpp adapter must be smoke-tested after the team selects a model file.

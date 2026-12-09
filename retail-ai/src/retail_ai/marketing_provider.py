@@ -14,6 +14,33 @@ class MarketingPlannerProvider(Protocol):
     def plan(self, context: PlannerContext) -> PlannerDecision: ...
 
 
+class DeterministicMarketingPlannerProvider:
+    """Offline planner used to verify orchestration without claiming LLM output."""
+
+    def plan(self, context: PlannerContext) -> PlannerDecision:
+        if not context.retrieved_chunks or not context.discount_candidates:
+            raise ValueError("deterministic planner requires retrieval and discount tool outputs")
+        chunk = context.retrieved_chunks[0]
+        discount = max(
+            context.discount_candidates,
+            key=lambda candidate: candidate.discount_percent,
+        )
+        product_name = str(context.alert_facts["product_name"])
+        return PlannerDecision(
+            strategy_chunk_id=chunk.chunk_id,
+            discount_percent=discount.discount_percent,
+            headline=f"Ưu đãi gần hạn cho {product_name}",
+            body=(
+                f"Giảm {discount.discount_percent}% cho {product_name}. "
+                "Đề xuất này cần quản lý phê duyệt trước khi sử dụng."
+            ),
+            rationale=(
+                f"Chọn chiến lược {chunk.chunk_id} từ retrieval và mức giảm giá "
+                "cao nhất vẫn đạt ngưỡng biên lợi nhuận."
+            ),
+        )
+
+
 class QwenLlamaCppPlannerProvider:
     """Generate structured plans locally; no API key or network call is used."""
 
@@ -111,4 +138,8 @@ class QwenLlamaCppPlannerProvider:
         return PlannerDecision(**values)
 
 
-__all__ = ["MarketingPlannerProvider", "QwenLlamaCppPlannerProvider"]
+__all__ = [
+    "DeterministicMarketingPlannerProvider",
+    "MarketingPlannerProvider",
+    "QwenLlamaCppPlannerProvider",
+]

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import math
+import re
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Protocol, Sequence
@@ -223,6 +225,35 @@ class BgeM3EmbeddingProvider:
         return [[float(value) for value in vector] for vector in dense]
 
 
+class HashEmbeddingProvider:
+    """Deterministic lexical embeddings for tests and dependency-free demos.
+
+    This adapter is useful for pipeline verification only. It is not presented
+    as a replacement for BGE-M3 semantic retrieval.
+    """
+
+    def __init__(self, dimensions: int = 256) -> None:
+        if dimensions < 32:
+            raise ValueError("hash embedding dimensions must be at least 32")
+        self.dimensions = dimensions
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        if not texts or any(not text.strip() for text in texts):
+            raise ValueError("embedding input must contain non-empty text")
+        return [self._embed_one(text) for text in texts]
+
+    def _embed_one(self, text: str) -> list[float]:
+        tokens = re.findall(r"[^\W_]+", text.casefold(), flags=re.UNICODE)
+        vector = [0.0] * self.dimensions
+        for token in tokens:
+            digest = hashlib.sha256(token.encode("utf-8")).digest()
+            bucket = int.from_bytes(digest[:4], "big") % self.dimensions
+            vector[bucket] += 1.0
+        if not any(vector):
+            raise ValueError("embedding input produced no tokens")
+        return vector
+
+
 class FaissVectorIndex:
     """Lazy FAISS exact inner-product index with explicit metadata persistence."""
 
@@ -345,6 +376,7 @@ __all__ = [
     "BgeM3EmbeddingProvider",
     "EmbeddingProvider",
     "FaissVectorIndex",
+    "HashEmbeddingProvider",
     "InMemoryVectorIndex",
     "MarketingRetrievalTool",
     "RetrievalHit",

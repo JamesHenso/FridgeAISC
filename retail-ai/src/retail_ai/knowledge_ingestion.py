@@ -9,11 +9,13 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 from dataclasses import asdict
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Mapping, Protocol, Sequence
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .knowledge_models import (
@@ -34,17 +36,54 @@ class KnowledgeParser(Protocol):
 
 
 class HttpsKnowledgeFetcher:
-    def __init__(self, *, timeout_seconds: int = 30, maximum_bytes: int = 25_000_000) -> None:
+    RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
+
+    def __init__(
+        self,
+        *,
+        timeout_seconds: int = 30,
+        maximum_bytes: int = 25_000_000,
+        retry_attempts: int = 3,
+        retry_backoff_seconds: float = 1.0,
+        open_url=None,
+        sleep=None,
+    ) -> None:
+        if timeout_seconds <= 0 or maximum_bytes <= 0:
+            raise ValueError("timeout_seconds and maximum_bytes must be positive")
+        if retry_attempts <= 0 or retry_backoff_seconds < 0:
+            raise ValueError("retry configuration is invalid")
         self.timeout_seconds = timeout_seconds
         self.maximum_bytes = maximum_bytes
+        self.retry_attempts = retry_attempts
+        self.retry_backoff_seconds = retry_backoff_seconds
+        self.open_url = open_url or urlopen
+        self.sleep = sleep or time.sleep
 
     def fetch(self, source: KnowledgeSource) -> FetchedResource:
         request = Request(
             source.url,
             headers={"User-Agent": "FridgeAISC-ResearchBot/1.0 (+local academic RAG)"},
         )
-        with urlopen(request, timeout=self.timeout_seconds) as response:
-            content = response.read(self.maximum_bytes + 1)
+        content: bytes | None = None
+        for attempt in range(1, self.retry_attempts + 1):
+            try:
+                with self.open_url(request, timeout=self.timeout_seconds) as response:
+                    content = response.read(self.maximum_bytes + 1)
+                break
+            except HTTPError as exc:
+                retryable = exc.code in self.RETRYABLE_HTTP_CODES
+                if not retryable or attempt == self.retry_attempts:
+                    raise ValueError(
+                        f"source {source.source_id} fetch failed with HTTP {exc.code}"
+                    ) from exc
+            except (URLError, TimeoutError) as exc:
+                if attempt == self.retry_attempts:
+                    raise ValueError(
+                        f"source {source.source_id} fetch failed after "
+                        f"{self.retry_attempts} attempts: {exc}"
+                    ) from exc
+            self.sleep(self.retry_backoff_seconds * (2 ** (attempt - 1)))
+        assert content is not None
         if not content:
             raise ValueError(f"source {source.source_id} returned empty content")
         if len(content) > self.maximum_bytes:
@@ -303,4 +342,3 @@ __all__ = [
     "CuratedKnowledgeIngestor", "FetchedResource", "HtmlKnowledgeParser",
     "HttpsKnowledgeFetcher", "PdfKnowledgeParser",
 ]
-

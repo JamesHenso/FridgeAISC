@@ -120,3 +120,87 @@ The suite checks configuration validation, exact percentage allocation, determin
 ## Boundary with the future agent
 
 The completed Idea 1 agent stops at alerts and proposed label tasks. A later discount-policy agent can consume `expiry_alerts.csv` and use alert type, days remaining, quantity, category, and store context without changing expiry detection. Discount selection, marketing drafts, user targeting, publishing, and action execution remain out of scope.
+
+## Build the reviewed marketing knowledge corpus
+
+The marketing increment crawls a finite, reviewed allowlist; it does not crawl
+links discovered on a page. The default registry includes public ReFED and EBRD
+guidance, a Carrefour report, a European near-expiry awareness case, an
+Edeka/Wasteless case, a registered pricing study, and published Circle K/GS25
+campaign pages. Dunnhumby is not used.
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-build \
+  --sources retail-ai/config/marketing_sources.json \
+  --output retail-ai/data/knowledge \
+  --embedding hash
+```
+
+The crawler sends an identifiable research user agent, uses HTTPS, a 30-second
+timeout, a 25 MB response limit, and bounded exponential retries for `429` and
+transient `5xx` responses. A permanent `4xx`, empty response, malformed HTML/PDF,
+or missing parser fails the whole staged build and preserves the last valid
+output. Each successful build stores:
+
+- `raw/`: exact source snapshots for audit and re-parsing;
+- `chunks.jsonl`: heading-aware chunks with URL, publisher, retrieval time,
+  language, source type, publication date, and SHA-256 content hash;
+- `manifest.json`: source/chunk counts and hashes;
+- `index.json` or `faiss-index/`: the selected local vector index.
+
+Raw third-party snapshots and indexes are local generated artifacts and are
+gitignored. Review each site's terms and licensing before redistributing its
+content. The committed source registry stores URLs and metadata, not copied
+third-party articles.
+
+The dependency-free `hash` embedding verifies the pipeline but provides only
+lexical retrieval. For Vietnamese/English semantic retrieval, install the
+optional local stack and rebuild:
+
+```bash
+python3 -m pip install -e 'retail-ai[rag]'
+PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-build \
+  --output retail-ai/data/knowledge --embedding bge-m3
+```
+
+`BAAI/bge-m3` is loaded lazily and the resulting normalized vectors are stored
+in a local FAISS inner-product index. Tests do not install or download either
+model or FAISS.
+
+Query either index with a Vietnamese or English question:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-query \
+  --knowledge retail-ai/data/knowledge \
+  --embedding hash \
+  --query 'chiến lược cho thực phẩm còn hai ngày sử dụng' \
+  --limit 5
+```
+
+Every result prints its score, stable chunk ID, original URL, and text. Source
+material is strategy evidence; it never overrides the local margin policy.
+
+## Run the pending-approval marketing agent
+
+The offline demo reuses the same alert, retrieval, discount, and proposal
+services as the local-model path:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai marketing-demo \
+  --input retail-ai/data/generated \
+  --knowledge retail-ai/data/knowledge \
+  --embedding hash \
+  --planner deterministic \
+  --report artifacts/marketing-rag-demo.md
+```
+
+The deterministic planner is solely a reproducible orchestration demo. To use a
+local Qwen GGUF file, install `llama-cpp-python` with the appropriate CUDA build
+for the machine and run `--planner qwen --model /absolute/path/model.gguf`.
+Nothing in this repository downloads a model or asks for an API key.
+
+The LLM receives only alert facts, retrieved chunks, and safe discount
+candidates. The coordinator rejects a response that names an unreturned chunk
+or discount. Pricing and margin calculations never come from the LLM. Every
+proposal is created as `PENDING_APPROVAL`; this increment contains no execution,
+publishing, notification, or inventory-mutation path.

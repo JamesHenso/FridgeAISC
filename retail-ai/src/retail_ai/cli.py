@@ -13,6 +13,28 @@ from .alert_tools import RuleBasedExpiryDetectionTool, RuleBasedLabelTaskTool
 from .alert_writer import write_alert_result
 from .config import load_category_economics, load_product_pool, load_settings
 from .generator import generate_dataset
+from .knowledge_ingestion import (
+    CuratedKnowledgeIngestor,
+    HtmlKnowledgeParser,
+    HttpsKnowledgeFetcher,
+    PdfKnowledgeParser,
+)
+from .knowledge_registry import load_source_registry
+from .marketing_agent import NearExpiryMarketingAgent
+from .marketing_policy import load_marketing_policy
+from .marketing_provider import (
+    DeterministicMarketingPlannerProvider,
+    QwenLlamaCppPlannerProvider,
+)
+from .marketing_tools import DiscountSimulationTool
+from .retrieval import (
+    BgeM3EmbeddingProvider,
+    FaissVectorIndex,
+    HashEmbeddingProvider,
+    InMemoryVectorIndex,
+    MarketingRetrievalTool,
+    load_knowledge_chunks,
+)
 from .writers import sha256_file, write_dataset
 
 
@@ -37,7 +59,102 @@ def _parser() -> argparse.ArgumentParser:
     alerts.add_argument("--input", type=Path, default=PROJECT_ROOT / "data" / "generated")
     alerts.add_argument("--policy", type=Path, default=PROJECT_ROOT / "config" / "expiry_policy.json")
     alerts.add_argument("--output", type=Path, default=PROJECT_ROOT / "data" / "alerts")
+    knowledge_build = subcommands.add_parser(
+        "knowledge-build", help="crawl the reviewed marketing allowlist and build a local index"
+    )
+    knowledge_build.add_argument(
+        "--sources", type=Path, default=PROJECT_ROOT / "config" / "marketing_sources.json"
+    )
+    knowledge_build.add_argument(
+        "--output", type=Path, default=PROJECT_ROOT / "data" / "knowledge"
+    )
+    knowledge_build.add_argument("--embedding", choices=("hash", "bge-m3"), default="hash")
+    knowledge_query = subcommands.add_parser(
+        "knowledge-query", help="query the built marketing knowledge with citations"
+    )
+    knowledge_query.add_argument(
+        "--knowledge", type=Path, default=PROJECT_ROOT / "data" / "knowledge"
+    )
+    knowledge_query.add_argument("--query", required=True)
+    knowledge_query.add_argument("--limit", type=int, default=5)
+    knowledge_query.add_argument("--embedding", choices=("hash", "bge-m3"), default="hash")
+    marketing_demo = subcommands.add_parser(
+        "marketing-demo", help="run alert, retrieval, discount, and pending-proposal flow"
+    )
+    marketing_demo.add_argument("--input", type=Path, default=PROJECT_ROOT / "data" / "generated")
+    marketing_demo.add_argument(
+        "--expiry-policy", type=Path, default=PROJECT_ROOT / "config" / "expiry_policy.json"
+    )
+    marketing_demo.add_argument(
+        "--marketing-policy", type=Path, default=PROJECT_ROOT / "config" / "marketing_policy.json"
+    )
+    marketing_demo.add_argument(
+        "--knowledge", type=Path, default=PROJECT_ROOT / "data" / "knowledge"
+    )
+    marketing_demo.add_argument("--embedding", choices=("hash", "bge-m3"), default="hash")
+    marketing_demo.add_argument(
+        "--planner", choices=("deterministic", "qwen"), default="deterministic"
+    )
+    marketing_demo.add_argument("--model", type=Path)
+    marketing_demo.add_argument("--report", type=Path)
     return parser
+
+
+def _embedding_provider(name: str):
+    if name == "hash":
+        return HashEmbeddingProvider()
+    if name == "bge-m3":
+        return BgeM3EmbeddingProvider()
+    raise ValueError(f"unsupported embedding provider: {name}")
+
+
+def _build_retrieval_tool(knowledge: Path, embedding: str) -> MarketingRetrievalTool:
+    provider = _embedding_provider(embedding)
+    if embedding == "hash":
+        index = InMemoryVectorIndex.load(knowledge / "index.json")
+    else:
+        index = FaissVectorIndex.load(knowledge / "faiss-index")
+    return MarketingRetrievalTool(provider, index)
+
+
+def _write_demo_report(path: Path, proposal) -> None:
+    citation = proposal.citations[0]
+    discount = proposal.selected_discount
+    content = f"""# Near-Expiry Marketing Agent Demo
+
+- Data origin: `{proposal.data_origin}`
+- Proposal: `{proposal.proposal_id}`
+- Status: `{proposal.status}`
+- Alert: `{proposal.alert_id}`
+- Product: `{proposal.product_id}`
+- Lot: `{proposal.lot_id}`
+- Store: `{proposal.store_id}`
+
+## Recommendation
+
+**{proposal.headline}**
+
+{proposal.body}
+
+{proposal.rationale}
+
+## Discount evidence
+
+- Discount: {discount.discount_percent}%
+- Original unit price: {discount.original_unit_price} {discount.currency}
+- Discounted unit price: {discount.discounted_unit_price} {discount.currency}
+- Unit cost: {discount.unit_cost} {discount.currency}
+- Unit margin: {discount.unit_margin} {discount.currency}
+- Margin rate: {discount.margin_rate:.4f}
+
+## Citation
+
+[{citation.source_title}]({citation.source_url}) — {citation.publisher}, chunk `{citation.chunk_id}`.
+
+This command only creates a pending proposal. It does not publish, notify, change inventory, or execute a promotion.
+"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8", newline="\n")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -79,5 +196,78 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"Created {len(result.alerts)} expiry alerts and "
             f"{len(result.label_tasks)} pending label tasks in {output}"
         )
+        return 0
+    if arguments.command == "knowledge-build":
+        sources = load_source_registry(arguments.sources)
+        output_path = arguments.output.resolve()
+        ingestor = CuratedKnowledgeIngestor(
+            HttpsKnowledgeFetcher(),
+            {"html": HtmlKnowledgeParser(), "pdf": PdfKnowledgeParser()},
+        )
+        manifest = ingestor.build(sources, output_path)
+        chunks = load_knowledge_chunks(output_path / "chunks.jsonl")
+        provider = _embedding_provider(arguments.embedding)
+        if arguments.embedding == "hash":
+            index = InMemoryVectorIndex()
+            index.build(chunks, provider.embed([chunk.text for chunk in chunks]))
+            index.save(output_path / "index.json")
+        else:
+            index = FaissVectorIndex()
+            index.build(chunks, provider.embed([chunk.text for chunk in chunks]))
+            index.save(output_path / "faiss-index")
+        print(
+            f"Crawled {manifest.source_count} reviewed sources into "
+            f"{manifest.chunk_count} cited chunks in {output_path}"
+        )
+        return 0
+    if arguments.command == "knowledge-query":
+        tool = _build_retrieval_tool(arguments.knowledge.resolve(), arguments.embedding)
+        for position, hit in enumerate(tool.search(arguments.query, arguments.limit), start=1):
+            print(
+                f"[{position}] score={hit.score:.4f} chunk={hit.chunk.chunk_id} "
+                f"source={hit.chunk.source_url}\n{hit.chunk.text}\n"
+            )
+        return 0
+    if arguments.command == "marketing-demo":
+        source = read_alert_source(arguments.input.resolve())
+        expiry_policy = load_expiry_policy(arguments.expiry_policy)
+        marketing_policy = load_marketing_policy(arguments.marketing_policy)
+        alerts = RuleBasedExpiryDetectionTool().detect(source, expiry_policy)
+        discount_tool = DiscountSimulationTool()
+        eligible = []
+        for alert in alerts:
+            if alert.alert_type not in marketing_policy.allowed_alert_types:
+                continue
+            product = source.products[alert.product_id]
+            if discount_tool.simulate(alert, product, marketing_policy).candidates:
+                eligible.append((alert, product))
+        if not eligible:
+            raise ValueError("generated source contains no marketing-eligible alert")
+        retrieval = _build_retrieval_tool(arguments.knowledge.resolve(), arguments.embedding)
+        if arguments.planner == "deterministic":
+            planner = DeterministicMarketingPlannerProvider()
+        else:
+            if arguments.model is None:
+                raise ValueError("--model is required when --planner=qwen")
+            planner = QwenLlamaCppPlannerProvider(arguments.model)
+        agent = NearExpiryMarketingAgent(retrieval, discount_tool, planner)
+        alert, product = eligible[0]
+        proposal = agent.recommend(alert, product, marketing_policy)
+        discount = proposal.selected_discount
+        citation = proposal.citations[0]
+        print(f"Proposal: {proposal.proposal_id}")
+        print(f"Status: {proposal.status}")
+        print(f"Synthetic input: {proposal.data_origin}")
+        print(f"Draft: {proposal.headline} — {proposal.body}")
+        print(
+            "Discount evidence: "
+            f"{discount.discount_percent}% => {discount.discounted_unit_price} {discount.currency}; "
+            f"unit margin={discount.unit_margin}; margin rate={discount.margin_rate:.4f}"
+        )
+        print(f"Citation: {citation.source_url} ({citation.chunk_id})")
+        print("No action was executed or published; manager approval is still required.")
+        if arguments.report is not None:
+            _write_demo_report(arguments.report.resolve(), proposal)
+            print(f"Report: {arguments.report.resolve()}")
         return 0
     raise AssertionError(f"unhandled command: {arguments.command}")

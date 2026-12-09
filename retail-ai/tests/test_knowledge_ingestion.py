@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.error import HTTPError
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +16,7 @@ from retail_ai.knowledge_ingestion import (
     FetchedResource,
     HtmlKnowledgeParser,
     PdfKnowledgeParser,
+    HttpsKnowledgeFetcher,
 )
 from retail_ai.knowledge_registry import load_source_registry
 
@@ -167,6 +169,55 @@ class KnowledgeIngestionTests(unittest.TestCase):
 
         self.assertEqual(sentinel.read_text(encoding="utf-8"), "valid previous build\n")
         self.assertEqual({path.name for path in output.iterdir()}, {"keep.txt"})
+
+
+class HttpsKnowledgeFetcherTests(unittest.TestCase):
+    def test_retries_throttled_source_and_reports_source_id_after_exhaustion(self) -> None:
+        source = load_source_registry(self._registry())[0]
+        attempts = []
+        sleeps = []
+
+        def always_throttled(request, timeout):
+            attempts.append((request.full_url, timeout))
+            raise HTTPError(request.full_url, 429, "Too Many Requests", {}, None)
+
+        fetcher = HttpsKnowledgeFetcher(
+            retry_attempts=3,
+            retry_backoff_seconds=0.25,
+            open_url=always_throttled,
+            sleep=sleeps.append,
+        )
+
+        with self.assertRaisesRegex(ValueError, "CASE_001.*HTTP 429"):
+            fetcher.fetch(source)
+        self.assertEqual(len(attempts), 3)
+        self.assertEqual(sleeps, [0.25, 0.5])
+
+    def test_does_not_retry_permanent_client_error(self) -> None:
+        source = load_source_registry(self._registry())[0]
+        attempts = []
+
+        def missing(request, timeout):
+            attempts.append(request.full_url)
+            raise HTTPError(request.full_url, 404, "Not Found", {}, None)
+
+        fetcher = HttpsKnowledgeFetcher(
+            retry_attempts=3,
+            open_url=missing,
+            sleep=lambda _seconds: None,
+        )
+        with self.assertRaisesRegex(ValueError, "CASE_001.*HTTP 404"):
+            fetcher.fetch(source)
+        self.assertEqual(len(attempts), 1)
+
+    def _registry(self) -> Path:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        path = Path(temporary.name) / "sources.json"
+        payload = source_payload()
+        payload["sources"] = [payload["sources"][1]]
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return path
 
 
 if __name__ == "__main__":

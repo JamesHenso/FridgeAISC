@@ -1,0 +1,128 @@
+import contextlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = PROJECT_ROOT / "tests" / "fixtures" / "knowledge"
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from retail_ai.cli import main
+
+
+class FakeHttpResponse:
+    def __init__(self, content: bytes) -> None:
+        self.content = content
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        return False
+
+    def read(self, _maximum: int) -> bytes:
+        return self.content
+
+
+class MarketingCliIntegrationTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.knowledge = self.root / "knowledge"
+        self.registry = self.root / "sources.json"
+        self.registry.write_text(json.dumps({
+            "schema_version": 1,
+            "allowed_hosts": ["example.org"],
+            "sources": [{
+                "source_id": "CASE_001",
+                "title": "Reviewed convenience campaign",
+                "publisher": "Example Retailer",
+                "url": "https://example.org/case.html",
+                "format": "html",
+                "language": "vi",
+                "source_type": "RETAILER_CASE",
+                "published_at": "2025-01-02",
+            }],
+        }), encoding="utf-8")
+
+    def _build_fixture_knowledge(self) -> str:
+        html = (FIXTURES / "retailer_case.html").read_bytes()
+        output = io.StringIO()
+        with patch("retail_ai.knowledge_ingestion.urlopen", return_value=FakeHttpResponse(html)):
+            with contextlib.redirect_stdout(output):
+                result = main([
+                    "knowledge-build",
+                    "--sources", str(self.registry),
+                    "--output", str(self.knowledge),
+                    "--embedding", "hash",
+                ])
+        self.assertEqual(result, 0)
+        return output.getvalue()
+
+    def test_knowledge_build_crawls_allowlist_and_query_returns_citation(self) -> None:
+        build_output = self._build_fixture_knowledge()
+
+        self.assertIn("Crawled 1 reviewed sources", build_output)
+        self.assertTrue((self.knowledge / "raw" / "CASE_001.html").is_file())
+        self.assertTrue((self.knowledge / "chunks.jsonl").is_file())
+        self.assertTrue((self.knowledge / "index.json").is_file())
+
+        query_output = io.StringIO()
+        with contextlib.redirect_stdout(query_output):
+            result = main([
+                "knowledge-query",
+                "--knowledge", str(self.knowledge),
+                "--query", "combo tiết kiệm cửa hàng tiện lợi",
+                "--limit", "2",
+                "--embedding", "hash",
+            ])
+        self.assertEqual(result, 0)
+        rendered = query_output.getvalue()
+        self.assertIn("https://example.org/case.html", rendered)
+        self.assertIn("CHK_", rendered)
+
+    def test_offline_marketing_demo_uses_same_services_and_stays_pending(self) -> None:
+        self._build_fixture_knowledge()
+        generated = self.root / "generated"
+        with contextlib.redirect_stdout(io.StringIO()):
+            main([
+                "generate",
+                "--config", str(PROJECT_ROOT / "config" / "settings.json"),
+                "--product-pool", str(PROJECT_ROOT / "config" / "product_pool.json"),
+                "--category-economics", str(PROJECT_ROOT / "config" / "category_economics.json"),
+                "--output", str(generated),
+            ])
+        report = self.root / "demo-report.md"
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            result = main([
+                "marketing-demo",
+                "--input", str(generated),
+                "--expiry-policy", str(PROJECT_ROOT / "config" / "expiry_policy.json"),
+                "--marketing-policy", str(PROJECT_ROOT / "config" / "marketing_policy.json"),
+                "--knowledge", str(self.knowledge),
+                "--embedding", "hash",
+                "--planner", "deterministic",
+                "--report", str(report),
+            ])
+
+        self.assertEqual(result, 0)
+        rendered = output.getvalue()
+        self.assertIn("PENDING_APPROVAL", rendered)
+        self.assertIn("Discount evidence:", rendered)
+        self.assertIn("Citation: https://example.org/case.html", rendered)
+        self.assertNotIn("EXECUTED", rendered)
+        report_text = report.read_text(encoding="utf-8")
+        self.assertIn("PENDING_APPROVAL", report_text)
+        self.assertIn("SYNTHETIC", report_text)
+        self.assertIn("https://example.org/case.html", report_text)
+
+
+if __name__ == "__main__":
+    unittest.main()

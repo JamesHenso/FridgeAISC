@@ -2,10 +2,12 @@
   "schema_version": 1,
   "allowed_hosts": [
     "doi.org",
-    "food.ec.europa.eu",
+    "eu-cap-network.ec.europa.eu",
     "gs25.com.vn",
+    "impulse-foundation.com",
     "refed.org",
     "www.circlek.com.vn",
+    "www.carrefour.com",
     "www.ebrd.com"
   ],
   "sources": [
@@ -30,14 +32,14 @@
       "published_at": null
     },
     {
-      "source_id": "EU_FOOD_WASTE_RECOMMENDATIONS",
-      "title": "Recommendations for Action in Food Waste Prevention",
-      "publisher": "European Commission",
-      "url": "https://food.ec.europa.eu/system/files/2021-05/fs_eu-actions_action_platform_key-rcmnd_en.pdf",
-      "format": "pdf",
+      "source_id": "EU_CAP_NEAR_EXPIRY_CAMPAIGN",
+      "title": "Encouraging Shoppers to Choose Near-Expiry Dairy Products",
+      "publisher": "EU CAP Network",
+      "url": "https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en",
+      "format": "html",
       "language": "en",
-      "source_type": "GUIDANCE",
-      "published_at": "2019-12-12"
+      "source_type": "RETAILER_CASE",
+      "published_at": null
     },
     {
       "source_id": "EBRD_RETAILER_ROADMAP",
@@ -50,14 +52,24 @@
       "published_at": null
     },
     {
-      "source_id": "RESEARCH_PERISHABLE_CHOICES",
-      "title": "Uninformed Choices in Perishables",
-      "publisher": "Marketing Science",
-      "url": "https://doi.org/10.1287/mksc.2021.0264",
+      "source_id": "CARREFOUR_FOOD_WASTE_ACTIONS",
+      "title": "Tackling Food Waste - Carrefour 2022",
+      "publisher": "Carrefour Group",
+      "url": "https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf",
+      "format": "pdf",
+      "language": "en",
+      "source_type": "RETAILER_CASE",
+      "published_at": "2023-06-01"
+    },
+    {
+      "source_id": "EDEKA_WASTELESS_CASE",
+      "title": "Wasteless Adopted by Edeka for Reducing Food Waste and Boosting Margins",
+      "publisher": "Impulse Foundation",
+      "url": "https://impulse-foundation.com/solutions/solutions-explorer/portfolio/use-cases/wasteless-adopted-by-edeka-in-hamburg-for-reducing-food-waste-and-boosting-margins",
       "format": "html",
       "language": "en",
-      "source_type": "RESEARCH",
-      "published_at": "2024-05-21"
+      "source_type": "RETAILER_CASE",
+      "published_at": "2021-05-01"
     },
     {
       "source_id": "RESEARCH_PRICING_SALIENCE_WASTE",
@@ -90,16 +102,6 @@
       "published_at": null
     },
     {
-      "source_id": "CIRCLEK_TEA_CAMPAIGN",
-      "title": "Phiêu Tí Trà Chill - Rinh Quà Cực Đã",
-      "publisher": "Circle K Vietnam",
-      "url": "https://www.circlek.com.vn/vi/news-events/phieu-ti-tra-chill-rinh-qua-cuc-da/",
-      "format": "html",
-      "language": "vi",
-      "source_type": "RETAILER_CASE",
-      "published_at": null
-    },
-    {
       "source_id": "GS25_MEMBERSHIP",
       "title": "GS25 Vietnam Membership Program",
       "publisher": "GS25 Vietnam",
@@ -123,7 +125,7 @@
       "source_id": "GS25_DOUBLE_POINTS_CASE",
       "title": "Nhân Đôi Điểm Thành Viên",
       "publisher": "GS25 Vietnam",
-      "url": "https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tro",
+      "url": "https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tai-tro",
       "format": "html",
       "language": "vi",
       "source_type": "RETAILER_CASE",

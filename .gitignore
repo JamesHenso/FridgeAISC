@@ -56,6 +56,8 @@ env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+retail-ai/data/knowledge/
+retail-ai/data/index/
 
 # Local debug / index
 output.json
