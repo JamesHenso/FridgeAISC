@@ -1,0 +1,4 @@
+store_id,name,timezone,data_origin
+STORE_0001,Synthetic Store 0001,Asia/Ho_Chi_Minh,SYNTHETIC
+STORE_0002,Synthetic Store 0002,Asia/Ho_Chi_Minh,SYNTHETIC
+STORE_0003,Synthetic Store 0003,Asia/Ho_Chi_Minh,SYNTHETIC

@@ -168,6 +168,28 @@ class GeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown store"):
             validate_dataset(broken, settings)
 
+    def test_zero_weight_scenarios_do_not_require_phantom_rows(self) -> None:
+        settings = make_settings()
+        settings["scale"] = {
+            "store_count": 1,
+            "staff_per_store": 1,
+            "product_count": 1,
+            "lots_per_store": 10,
+        }
+        settings["expiry_distribution"] = {
+            "missing_expiry": 0.1,
+            "expired": 0.1,
+            "expires_today": 0.2,
+            "near_expiry": 0.6,
+            "safe": 0.0,
+        }
+        settings["near_expiry_days"] = {"1": 1.0, "2": 0.0}
+
+        dataset = generate_dataset(settings, [make_product_pool()[0]])
+
+        self.assertEqual(len(dataset.inventory_lots), 10)
+        validate_dataset(dataset, settings)
+
 
 if __name__ == "__main__":
     unittest.main()

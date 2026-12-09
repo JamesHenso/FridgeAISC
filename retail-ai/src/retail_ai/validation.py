@@ -98,11 +98,13 @@ def validate_dataset(dataset: RetailDataset, settings: dict[str, Any]) -> None:
     ):
         raise ValueError("inventory lot allocation per store does not match settings")
     expected_scenarios = allocate_counts(expected_lots, settings["expiry_distribution"])
-    if dict(scenario_counts) != expected_scenarios:
-        raise ValueError(f"expiry scenario counts {dict(scenario_counts)} do not match {expected_scenarios}")
+    observed_scenarios = {key: scenario_counts[key] for key in expected_scenarios}
+    if observed_scenarios != expected_scenarios:
+        raise ValueError(f"expiry scenario counts {observed_scenarios} do not match {expected_scenarios}")
     expected_near = allocate_counts(expected_scenarios["near_expiry"], settings["near_expiry_days"])
-    if dict(near_counts) != expected_near:
-        raise ValueError(f"near-expiry day counts {dict(near_counts)} do not match {expected_near}")
+    observed_near = {key: near_counts[key] for key in expected_near}
+    if observed_near != expected_near:
+        raise ValueError(f"near-expiry day counts {observed_near} do not match {expected_near}")
 
     for product in dataset.products:
         if product.data_origin != "SYNTHETIC":

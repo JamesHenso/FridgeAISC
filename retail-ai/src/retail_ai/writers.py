@@ -73,17 +73,25 @@ def _manifest(
     input_hashes: dict[str, str],
 ) -> dict[str, Any]:
     near_threshold = max(int(day) for day in settings["near_expiry_days"])
-    scenarios = Counter(
+    observed_scenarios = Counter(
         classify_expiry(lot.expiry_date, settings["as_of"], near_expiry_days=near_threshold)
         for lot in dataset.inventory_lots
     )
+    scenarios = {
+        key: observed_scenarios[key]
+        for key in settings["expiry_distribution"]
+    }
     as_of = date.fromisoformat(settings["as_of"])
-    near_days = Counter(
+    observed_near_days = Counter(
         str((date.fromisoformat(lot.expiry_date or "") - as_of).days)
         for lot in dataset.inventory_lots
         if classify_expiry(lot.expiry_date, settings["as_of"], near_expiry_days=near_threshold)
         == "near_expiry"
     )
+    near_days = {
+        day: observed_near_days[day]
+        for day in settings["near_expiry_days"]
+    }
     return {
         "schema_version": settings.get("schema_version", 1),
         "dataset_version": settings.get("dataset_version", "retail-expiry-v1"),
@@ -150,4 +158,3 @@ def write_dataset(
         if stage.exists():
             shutil.rmtree(stage)
     return output
-
