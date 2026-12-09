@@ -122,3 +122,13 @@ acceptance remains controlled by local deterministic policy.
 - Agent can only select strategies and discounts returned by tools.
 - Proposal always starts `PENDING_APPROVAL` and has citation evidence.
 - Existing Idea 1 and generator tests remain green.
+
+### Semantic retrieval evaluation
+
+The repository keeps a small reviewed Vietnamese/English query set with
+expected relevant source IDs. A reproducible CLI runs each query against an
+already-built index and writes a Markdown report containing the exact query,
+ranked chunk citations and scores, plus hit-at-k totals. Tests use fixture
+retrieval and never require a model or network; the implementation report also
+records one real local BGE-M3/FAISS run and a hash baseline. The query set is an
+MVP relevance smoke test, not a statistical claim about production quality.
