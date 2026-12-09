@@ -1,0 +1,31 @@
+{
+  "alert_type_counts": {
+    "EXPIRED": 30,
+    "EXPIRES_TODAY": 42,
+    "MISSING_EXPIRY": 17,
+    "NEAR_EXPIRY": 148
+  },
+  "as_of": "2026-12-10",
+  "data_origin": "SYNTHETIC",
+  "files": {
+    "expiry_alerts.csv": {
+      "sha256": "7156b0c39adc33ce87c01c8f32238063734716d928431cea077cd585fbcb5f71"
+    },
+    "label_tasks.csv": {
+      "sha256": "e1f84597bb522fcc96013662f1bf348cff8685785e6c81ea435a9878e0e2b8c8"
+    }
+  },
+  "near_expiry_days": 3,
+  "policy_sha256": "d8f76410d03aeb9715ce6cc45ffd00784d62819f18140de18821289c73d08c5c",
+  "policy_version": "expiry-alert-v1",
+  "row_counts": {
+    "expiry_alerts": 237,
+    "label_tasks": 190
+  },
+  "schema_version": 1,
+  "source_sha256": {
+    "inventory_lots.csv": "a803b90bd2e69ef69118f8ff08592b18251a44ee4d49d78a8c20c9aff7888757",
+    "manifest.json": "1603a038c5b8b1efc997e7ab97e437ea8958283cbc1942611a584eee977026c5",
+    "products.csv": "7709899b02d9690f113c8648c7e052ff81bd312e8b5307eccc4c2781b5872a29"
+  }
+}

@@ -33,6 +33,44 @@ PYTHONPATH=retail-ai/src python3 -m retail_ai generate \
 
 The command validates all inputs and the completed in-memory dataset before replacing the output directory. Running it again with the same settings, product pool, and seed produces byte-identical files and removes stale files from the previous output.
 
+## Run Idea 1: expiry alert agent
+
+Generate the source dataset first, then run:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai alerts
+```
+
+Equivalent explicit command:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai alerts \
+  --input retail-ai/data/generated \
+  --policy retail-ai/config/expiry_policy.json \
+  --output retail-ai/data/alerts
+```
+
+The agent reads the source files without modifying them and writes:
+
+- `expiry_alerts.csv`: actionable alerts with source facts and calculation evidence;
+- `label_tasks.csv`: proposed staff tasks for lots expiring today or within the near-expiry window;
+- `manifest.json`: policy/source hashes, totals, and output hashes.
+
+The initial policy is:
+
+| Alert | Condition | Staff action |
+|---|---|---|
+| `MISSING_EXPIRY` | Expiry date is blank | Verify and record expiry |
+| `EXPIRED` | Expiry is before `as_of` | Remove from shelf |
+| `EXPIRES_TODAY` | Expiry equals `as_of` | Label and inspect immediately |
+| `NEAR_EXPIRY` | 1–3 days remain | Apply a near-expiry label |
+
+Lots with zero quantity or `DEPLETED` status are ignored. Change `near_expiry_days` in `config/expiry_policy.json` to adjust the window. Policy alert and label mappings are validated before any output is replaced.
+
+The `evidence` column is deterministic JSON. It contains `as_of`, `expiry_date`, `days_to_expiry`, `quantity_on_hand`, and the calculation used. A blank expiry stays blank and uses the explanation `expiry_date is missing`.
+
+Every label task starts as `PENDING`. It is a proposal for `INVENTORY_STAFF`, not proof that a label was printed or attached. The agent never updates source inventory, marks work complete, sends a notification, chooses a discount, or creates marketing content.
+
 ## Configuration
 
 Edit `config/settings.json` to change:
@@ -81,4 +119,4 @@ The suite checks configuration validation, exact percentage allocation, determin
 
 ## Boundary with the future agent
 
-This package only creates source tables. It does not emit `expiry_alerts`, choose discounts, draft posts, or execute actions. A later expiry agent can read `inventory_lots.csv` and `products.csv`, derive alerts from `as_of`, and keep its recommendations separate from the synthetic source data.
+The completed Idea 1 agent stops at alerts and proposed label tasks. A later discount-policy agent can consume `expiry_alerts.csv` and use alert type, days remaining, quantity, category, and store context without changing expiry detection. Discount selection, marketing drafts, user targeting, publishing, and action execution remain out of scope.
