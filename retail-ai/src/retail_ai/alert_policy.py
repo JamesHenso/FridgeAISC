@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +32,8 @@ def _read_json(path: str | Path) -> dict[str, Any]:
 
 
 def load_expiry_policy(path: str | Path) -> ExpiryPolicy:
-    payload = _read_json(path)
+    resolved = Path(path)
+    payload = _read_json(resolved)
     schema_version = payload.get("schema_version")
     if not isinstance(schema_version, int) or isinstance(schema_version, bool) or schema_version <= 0:
         raise ValueError("schema_version must be a positive integer")
@@ -76,5 +78,5 @@ def load_expiry_policy(path: str | Path) -> ExpiryPolicy:
         assigned_role=assigned_role,
         alerts=alerts,
         labels=labels,
+        source_hash=hashlib.sha256(resolved.read_bytes()).hexdigest(),
     )
-

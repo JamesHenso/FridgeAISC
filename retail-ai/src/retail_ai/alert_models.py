@@ -25,6 +25,7 @@ class ExpiryPolicy:
     assigned_role: str
     alerts: dict[str, AlertRule]
     labels: dict[str, LabelRule]
+    source_hash: str
 
 
 @dataclass(frozen=True)
@@ -101,4 +102,3 @@ class LabelTask:
 class ExpiryAgentResult:
     alerts: tuple[ExpiryAlert, ...] = field(default_factory=tuple)
     label_tasks: tuple[LabelTask, ...] = field(default_factory=tuple)
-
