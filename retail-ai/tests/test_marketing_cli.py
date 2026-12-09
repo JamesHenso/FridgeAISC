@@ -203,6 +203,55 @@ class MarketingCliIntegrationTests(unittest.TestCase):
         self.assertIn("fixture-qwen", report_text)
         self.assertIn("92", report_text)
 
+    def test_generation_eval_records_exact_model_answers_in_plain_text(self) -> None:
+        self._build_fixture_knowledge()
+        queries = self.root / "generation-queries.json"
+        queries.write_text(json.dumps({
+            "schema_version": 1,
+            "cases": [{
+                "case_id": "VI_COMBO",
+                "language": "vi",
+                "query": "Có campaign combo nào phù hợp?",
+                "expected_source_ids": ["CASE_001"],
+            }],
+        }), encoding="utf-8")
+
+        class FixtureProvider:
+            def generate(self, request):
+                chunk_id = request.chunks[0].chunk_id
+                return GeneratedAnswerDraft(
+                    answer=f"Model đề xuất combo dựa trên case [{chunk_id}].",
+                    cited_chunk_ids=(chunk_id,),
+                    model="fixture-qwen",
+                    usage=GenerationUsage(90, 15, 105),
+                )
+
+        report = self.root / "generation-benchmark.txt"
+        output = io.StringIO()
+        with patch("retail_ai.cli._generation_provider", return_value=FixtureProvider()):
+            with contextlib.redirect_stdout(output):
+                result = main([
+                    "generation-eval",
+                    "--queries", str(queries),
+                    "--knowledge", str(self.knowledge),
+                    "--embedding", "hash",
+                    "--limit", "2",
+                    "--base-url", "http://127.0.0.1:8080",
+                    "--model-label", "fixture-qwen",
+                    "--hardware", "fixture-gpu",
+                    "--runtime-label", "fixture-runtime",
+                    "--report", str(report),
+                ])
+
+        self.assertEqual(result, 0)
+        self.assertIn("Expected-source citation: 1/1", output.getvalue())
+        content = report.read_text(encoding="utf-8")
+        self.assertIn("Có campaign combo nào phù hợp?", content)
+        self.assertIn("Model đề xuất combo dựa trên case", content)
+        self.assertIn("fixture-qwen", content)
+        self.assertIn("fixture-gpu", content)
+        self.assertIn("fixture-runtime", content)
+
     def test_failed_embedding_does_not_replace_previous_complete_build(self) -> None:
         self._build_fixture_knowledge()
         before = {

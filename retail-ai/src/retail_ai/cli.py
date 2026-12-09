@@ -16,6 +16,7 @@ from .alert_tools import RuleBasedExpiryDetectionTool, RuleBasedLabelTaskTool
 from .alert_writer import write_alert_result
 from .config import load_category_economics, load_product_pool, load_settings
 from .generator import generate_dataset
+from .generation_evaluation import evaluate_generation, write_generation_report
 from .generation_provider import LoopbackOpenAITransport, QwenRagAnswerProvider
 from .generation_service import GroundedAnswerService
 from .knowledge_ingestion import (
@@ -117,6 +118,27 @@ def _parser() -> argparse.ArgumentParser:
     rag_answer.add_argument("--model-label", default="Qwen3-4B-Q5_K_M")
     rag_answer.add_argument("--timeout", type=float, default=120.0)
     rag_answer.add_argument("--report", type=Path)
+    generation_eval = subcommands.add_parser(
+        "generation-eval", help="benchmark grounded answers on reviewed queries"
+    )
+    generation_eval.add_argument(
+        "--queries",
+        type=Path,
+        default=PROJECT_ROOT / "config" / "marketing_retrieval_queries.json",
+    )
+    generation_eval.add_argument(
+        "--knowledge", type=Path, default=PROJECT_ROOT / "data" / "knowledge-bge-m3"
+    )
+    generation_eval.add_argument(
+        "--embedding", choices=("hash", "bge-m3"), default="bge-m3"
+    )
+    generation_eval.add_argument("--limit", type=int, default=3)
+    generation_eval.add_argument("--base-url", default="http://127.0.0.1:8080")
+    generation_eval.add_argument("--model-label", default="Qwen3-4B-Q5_K_M")
+    generation_eval.add_argument("--timeout", type=float, default=120.0)
+    generation_eval.add_argument("--hardware", default="unknown")
+    generation_eval.add_argument("--runtime-label", default="llama.cpp")
+    generation_eval.add_argument("--report", type=Path, required=True)
     marketing_demo = subcommands.add_parser(
         "marketing-demo", help="run alert, retrieval, discount, and pending-proposal flow"
     )
@@ -387,6 +409,33 @@ def main(argv: Sequence[str] | None = None) -> int:
         if arguments.report is not None:
             _write_grounded_answer(arguments.report.resolve(), answer)
             print(f"Report: {arguments.report.resolve()}")
+        return 0
+    if arguments.command == "generation-eval":
+        cases = load_evaluation_cases(arguments.queries)
+        retrieval = _build_retrieval_tool(
+            arguments.knowledge.resolve(), arguments.embedding
+        )
+        provider = _generation_provider(
+            arguments.base_url, arguments.model_label, arguments.timeout
+        )
+        service = GroundedAnswerService(retrieval, provider)
+        result = evaluate_generation(cases, service, limit=arguments.limit)
+        report = write_generation_report(
+            result,
+            arguments.report.resolve(),
+            metadata={
+                "embedding": arguments.embedding,
+                "generation_model": arguments.model_label,
+                "hardware": arguments.hardware,
+                "runtime": arguments.runtime_label,
+            },
+        )
+        print(f"Generation success: {result.success_count}/{result.case_count}")
+        print(
+            "Expected-source citation: "
+            f"{result.expected_source_citation_count}/{result.case_count}"
+        )
+        print(f"Report: {report}")
         return 0
     if arguments.command == "marketing-demo":
         source = read_alert_source(arguments.input.resolve())
