@@ -87,6 +87,38 @@ class MarketingCliIntegrationTests(unittest.TestCase):
         self.assertIn("https://example.org/case.html", rendered)
         self.assertIn("CHK_", rendered)
 
+    def test_retrieval_eval_writes_exact_query_results_and_hit_summary(self) -> None:
+        self._build_fixture_knowledge()
+        queries = self.root / "queries.json"
+        queries.write_text(json.dumps({
+            "schema_version": 1,
+            "cases": [{
+                "case_id": "VI_COMBO",
+                "language": "vi",
+                "query": "combo tiết kiệm cửa hàng tiện lợi",
+                "expected_source_ids": ["CASE_001"],
+            }],
+        }), encoding="utf-8")
+        report = self.root / "evaluation.md"
+        output = io.StringIO()
+
+        with contextlib.redirect_stdout(output):
+            result = main([
+                "retrieval-eval",
+                "--queries", str(queries),
+                "--knowledge", str(self.knowledge),
+                "--embedding", "hash",
+                "--limit", "2",
+                "--report", str(report),
+            ])
+
+        self.assertEqual(result, 0)
+        self.assertIn("Hit@2: 1/1", output.getvalue())
+        content = report.read_text(encoding="utf-8")
+        self.assertIn("combo tiết kiệm cửa hàng tiện lợi", content)
+        self.assertIn("https://example.org/case.html", content)
+        self.assertIn("Result: HIT", content)
+
     def test_offline_marketing_demo_uses_same_services_and_stays_pending(self) -> None:
         self._build_fixture_knowledge()
         generated = self.root / "generated"

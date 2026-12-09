@@ -184,6 +184,22 @@ PYTHONPATH=retail-ai/src python3 -m retail_ai knowledge-query \
 Every result prints its score, stable chunk ID, original URL, and text. Source
 material is strategy evidence; it never overrides the local margin policy.
 
+Run the reviewed Vietnamese/English retrieval smoke test and preserve every
+query, ranked citation, score, and hit/miss result in a report:
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai retrieval-eval \
+  --queries retail-ai/config/marketing_retrieval_queries.json \
+  --knowledge retail-ai/data/knowledge \
+  --embedding hash \
+  --limit 5 \
+  --report artifacts/marketing-retrieval-evaluation.md
+```
+
+Use `--embedding bge-m3` with a corpus built by the same embedding adapter for
+the semantic evaluation. The reviewed query set is a reproducible MVP smoke
+test, not a statistically representative production benchmark.
+
 ## Run the pending-approval marketing agent
 
 The offline demo reuses the same alert, retrieval, discount, and proposal

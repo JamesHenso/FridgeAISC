@@ -39,6 +39,11 @@ from .retrieval import (
     MarketingRetrievalTool,
     load_knowledge_chunks,
 )
+from .retrieval_evaluation import (
+    evaluate_retrieval,
+    load_evaluation_cases,
+    write_evaluation_report,
+)
 from .writers import sha256_file, write_dataset
 
 
@@ -82,6 +87,20 @@ def _parser() -> argparse.ArgumentParser:
     knowledge_query.add_argument("--query", required=True)
     knowledge_query.add_argument("--limit", type=int, default=5)
     knowledge_query.add_argument("--embedding", choices=("hash", "bge-m3"), default="hash")
+    retrieval_eval = subcommands.add_parser(
+        "retrieval-eval", help="run the reviewed bilingual retrieval query set"
+    )
+    retrieval_eval.add_argument(
+        "--queries",
+        type=Path,
+        default=PROJECT_ROOT / "config" / "marketing_retrieval_queries.json",
+    )
+    retrieval_eval.add_argument(
+        "--knowledge", type=Path, default=PROJECT_ROOT / "data" / "knowledge"
+    )
+    retrieval_eval.add_argument("--embedding", choices=("hash", "bge-m3"), default="hash")
+    retrieval_eval.add_argument("--limit", type=int, default=5)
+    retrieval_eval.add_argument("--report", type=Path, required=True)
     marketing_demo = subcommands.add_parser(
         "marketing-demo", help="run alert, retrieval, discount, and pending-proposal flow"
     )
@@ -260,6 +279,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"[{position}] score={hit.score:.4f} chunk={hit.chunk.chunk_id} "
                 f"source={hit.chunk.source_url}\n{hit.chunk.text}\n"
             )
+        return 0
+    if arguments.command == "retrieval-eval":
+        cases = load_evaluation_cases(arguments.queries)
+        tool = _build_retrieval_tool(arguments.knowledge.resolve(), arguments.embedding)
+        result = evaluate_retrieval(cases, tool, limit=arguments.limit)
+        model = "BAAI/bge-m3" if arguments.embedding == "bge-m3" else "hash-lexical-baseline"
+        report = write_evaluation_report(
+            result,
+            arguments.report.resolve(),
+            metadata={"embedding": arguments.embedding, "model": model},
+        )
+        print(
+            f"Hit@{result.limit}: {result.hit_count}/{result.case_count}; "
+            f"report: {report}"
+        )
         return 0
     if arguments.command == "marketing-demo":
         source = read_alert_source(arguments.input.resolve())
