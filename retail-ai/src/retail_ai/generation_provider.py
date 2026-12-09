@@ -7,7 +7,7 @@ import re
 from typing import Any, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from .generation_models import (
     AnswerGenerationRequest,
@@ -22,6 +22,11 @@ class RagAnswerProvider(Protocol):
 
 class ChatCompletionTransport(Protocol):
     def complete(self, payload: dict[str, Any]) -> dict[str, Any]: ...
+
+
+class _RejectRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 class LoopbackOpenAITransport:
@@ -49,6 +54,7 @@ class LoopbackOpenAITransport:
             prefix += "/v1"
         self.endpoint = prefix + "/chat/completions"
         self.timeout_seconds = timeout_seconds
+        self._opener = build_opener(ProxyHandler({}), _RejectRedirectHandler())
 
     def complete(self, payload: dict[str, Any]) -> dict[str, Any]:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -59,7 +65,7 @@ class LoopbackOpenAITransport:
             method="POST",
         )
         try:
-            with urlopen(request, timeout=self.timeout_seconds) as response:
+            with self._opener.open(request, timeout=self.timeout_seconds) as response:
                 content = response.read(self._MAX_RESPONSE_BYTES + 1)
         except (HTTPError, URLError, TimeoutError, OSError) as exc:
             raise RuntimeError(f"local generation request failed: {exc}") from exc
@@ -140,8 +146,14 @@ class QwenRagAnswerProvider:
             item.strip()
             for group in re.findall(r"\[([^\[\]]+)\]", answer)
             for item in group.split(",")
-            if item.strip()
+            if item.strip().startswith("CHK_")
         }
+        undeclared_markers = visible_citations - set(cited_chunk_ids)
+        if undeclared_markers:
+            raise ValueError(
+                "generation answer contains undeclared citation IDs: "
+                f"{sorted(undeclared_markers)}"
+            )
         missing_markers = [item for item in cited_chunk_ids if item not in visible_citations]
         if missing_markers:
             raise ValueError(

@@ -7,7 +7,7 @@ Runtime: llama.cpp b13129 CUDA 12.8; context 8192; GPU layers 99; flash attentio
 Top-k evidence: 3
 Số case thành công: 8/8
 Expected-source citation: 8/8
-Tổng thời gian: 28.943 giây
+Tổng thời gian toàn pipeline RAG: 28.943 giây
 
 Lưu ý: expected-source citation chỉ đo việc model trích dẫn ít nhất một nguồn đã được review cho query. Đây không phải điểm chất lượng ngôn ngữ hoặc bằng chứng production.
 
@@ -17,7 +17,7 @@ CASE 1: VI_NEAR_EXPIRY_MARKDOWN
 Ngôn ngữ: vi
 Câu hỏi: Cửa hàng nên giảm giá thực phẩm còn hai ngày sử dụng như thế nào để vừa giảm lãng phí vừa bảo vệ lợi nhuận?
 Expected sources: EDEKA_WASTELESS_CASE, RESEARCH_PRICING_SALIENCE_WASTE, REFED_RETAILER_SOLUTIONS, REFED_RETAIL_ACTION_GUIDE, CARREFOUR_FOOD_WASTE_ACTIONS
-Thời gian: 8.544 giây
+Thời gian toàn pipeline RAG: 8.544 giây
 Trạng thái: SUCCESS
 Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
 Cited expected source: YES
@@ -47,7 +47,7 @@ CASE 2: VI_DAIRY_AWARENESS
 Ngôn ngữ: vi
 Câu hỏi: Có case thực tế nào khuyến khích khách mua sản phẩm sữa gần hết hạn không?
 Expected sources: EU_CAP_NEAR_EXPIRY_CAMPAIGN
-Thời gian: 3.119 giây
+Thời gian toàn pipeline RAG: 3.119 giây
 Trạng thái: SUCCESS
 Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
 Cited expected source: YES
@@ -77,7 +77,7 @@ CASE 3: VI_LOYALTY_PROMOTION
 Ngôn ngữ: vi
 Câu hỏi: Cửa hàng tiện lợi có thể dùng thành viên, tích tem hoặc nhân đôi điểm để chạy khuyến mãi như thế nào?
 Expected sources: CIRCLEK_CK_CLUB, GS25_MEMBERSHIP, GS25_DOUBLE_POINTS_CASE
-Thời gian: 4.361 giây
+Thời gian toàn pipeline RAG: 4.361 giây
 Trạng thái: SUCCESS
 Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
 Cited expected source: YES
@@ -108,7 +108,7 @@ CASE 4: VI_RETAIL_FOOD_WASTE_GUIDE
 Ngôn ngữ: vi
 Câu hỏi: Hướng dẫn vận hành nào giúp nhà bán lẻ giảm thực phẩm bị lãng phí tại cửa hàng?
 Expected sources: REFED_RETAILER_SOLUTIONS, REFED_RETAIL_ACTION_GUIDE, EBRD_RETAILER_ROADMAP, CARREFOUR_FOOD_WASTE_ACTIONS
-Thời gian: 2.830 giây
+Thời gian toàn pipeline RAG: 2.830 giây
 Trạng thái: SUCCESS
 Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
 Cited expected source: YES
@@ -138,7 +138,7 @@ CASE 5: EN_DYNAMIC_PRICING
 Ngôn ngữ: en
 Câu hỏi: How can dynamic pricing for about-to-expire groceries reduce waste without destroying retail margins?
 Expected sources: EDEKA_WASTELESS_CASE, RESEARCH_PRICING_SALIENCE_WASTE, REFED_RETAILER_SOLUTIONS, CARREFOUR_FOOD_WASTE_ACTIONS
-Thời gian: 2.752 giây
+Thời gian toàn pipeline RAG: 2.752 giây
 Trạng thái: SUCCESS
 Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
 Cited expected source: YES
@@ -168,7 +168,7 @@ CASE 6: EN_DAIRY_CAMPAIGN
 Ngôn ngữ: en
 Câu hỏi: What real campaign encouraged shoppers to choose near-expiry dairy products?
 Expected sources: EU_CAP_NEAR_EXPIRY_CAMPAIGN
-Thời gian: 1.784 giây
+Thời gian toàn pipeline RAG: 1.784 giây
 Trạng thái: SUCCESS
 Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
 Cited expected source: YES
@@ -198,7 +198,7 @@ CASE 7: EN_RETAIL_ACTION_GUIDE
 Ngôn ngữ: en
 Câu hỏi: What actions should grocery retailers take to prevent and track food waste?
 Expected sources: REFED_RETAILER_SOLUTIONS, REFED_RETAIL_ACTION_GUIDE, EBRD_RETAILER_ROADMAP
-Thời gian: 3.118 giây
+Thời gian toàn pipeline RAG: 3.118 giây
 Trạng thái: SUCCESS
 Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
 Cited expected source: YES
@@ -228,7 +228,7 @@ CASE 8: EN_LOYALTY_POINTS
 Ngôn ngữ: en
 Câu hỏi: Show a convenience-store campaign that rewards members with double loyalty points on sponsored products.
 Expected sources: GS25_DOUBLE_POINTS_CASE, GS25_MEMBERSHIP
-Thời gian: 2.435 giây
+Thời gian toàn pipeline RAG: 2.435 giây
 Trạng thái: SUCCESS
 Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
 Cited expected source: YES

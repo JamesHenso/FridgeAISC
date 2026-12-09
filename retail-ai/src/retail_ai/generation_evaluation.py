@@ -106,7 +106,7 @@ def write_generation_report(
             "Expected-source citation: "
             f"{result.expected_source_citation_count}/{result.case_count}"
         ),
-        f"Tổng thời gian: {result.total_elapsed_seconds:.3f} giây",
+        f"Tổng thời gian toàn pipeline RAG: {result.total_elapsed_seconds:.3f} giây",
         "",
         (
             "Lưu ý: expected-source citation chỉ đo việc model trích dẫn ít nhất "
@@ -124,7 +124,7 @@ def write_generation_report(
             f"Ngôn ngữ: {case.language}",
             f"Câu hỏi: {case.query}",
             f"Expected sources: {', '.join(case.expected_source_ids)}",
-            f"Thời gian: {item.elapsed_seconds:.3f} giây",
+            f"Thời gian toàn pipeline RAG: {item.elapsed_seconds:.3f} giây",
         ])
         if item.answer is None:
             lines.extend([

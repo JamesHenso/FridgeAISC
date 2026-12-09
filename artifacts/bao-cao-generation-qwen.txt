@@ -43,7 +43,7 @@ Model weights, FAISS index, raw web snapshots và cache đều là local artifac
 
 - Generation thành công: 8/8.
 - Ít nhất một citation thuộc expected-source đã review: 8/8.
-- Tổng thời gian generation: 28,943 giây.
+- Tổng thời gian toàn pipeline RAG (retrieval + generation): 28,943 giây.
 - Trung bình: 3,618 giây/câu.
 - Tổng token: 7.793 (6.474 prompt + 1.319 completion).
 - Model và BGE-M3 chạy đồng thời trên RTX 4060; llama-server dùng khoảng
@@ -66,7 +66,7 @@ thông trong cửa hàng và mạng xã hội để khuyến khích người mua
 này. Điều này giúp giảm lãng phí thực phẩm mà vẫn bảo vệ lợi nhuận do việc bán
 sản phẩm với giá thấp hơn nhưng vẫn có thể bán được
 [CHK_ca28e19eb173b3e4fffc7dfc].
-Latency: 8,544 giây. Token: 861 prompt + 151 completion = 1.012.
+Latency toàn pipeline RAG: 8,544 giây. Token: 861 prompt + 151 completion = 1.012.
 
 CASE 2
 Query: Có case thực tế nào khuyến khích khách mua sản phẩm sữa gần hết hạn không?
@@ -76,7 +76,7 @@ dụng truyền thông trong cửa hàng và mạng xã hội để tạo sự c
 phẩm sữa có thời hạn sử dụng ngắn. Mục tiêu là giảm thiểu lãng phí thực phẩm
 bằng cách khuyến khích người mua chọn các sản phẩm sữa gần hết hạn, đồng thời
 cung cấp các ý tưởng thực tế về cách sử dụng chúng tại nhà.
-Latency: 3,119 giây. Token: 1.031 + 173 = 1.204.
+Latency toàn pipeline RAG: 3,119 giây. Token: 1.031 + 173 = 1.204.
 
 CASE 3
 Query: Cửa hàng tiện lợi có thể dùng thành viên, tích tem hoặc nhân đôi điểm để
@@ -89,7 +89,7 @@ hàng của nhà tài trợ được quy đổi thành 02 điểm tích lũy. Ng
 còn bao gồm các hình thức tặng thưởng dựa trên số lượng hoặc trị giá mua hàng
 hóa, dịch vụ của khách hàng
 [CHK_412314d5da29245528313559, CHK_568f624cfb96418779f5d364].
-Latency: 4,361 giây. Token: 978 + 254 = 1.232.
+Latency toàn pipeline RAG: 4,361 giây. Token: 978 + 254 = 1.232.
 
 CASE 4
 Query: Hướng dẫn vận hành nào giúp nhà bán lẻ giảm thực phẩm bị lãng phí tại
@@ -100,7 +100,7 @@ viên, tận dụng công nghệ mới để ngăn ngừa lãng phí, tận dụ
 PATH Act để cải thiện kinh tế của việc thu hồi thực phẩm, và sử dụng các công
 cụ mới từ việc tái chế để tạo ra lợi thế cạnh tranh và tăng doanh thu
 [CHK_25612a07b6d5ffdcb172a4f5].
-Latency: 2,830 giây. Token: 692 + 163 = 855.
+Latency toàn pipeline RAG: 2,830 giây. Token: 692 + 163 = 855.
 
 CASE 5
 Query: How can dynamic pricing for about-to-expire groceries reduce waste
@@ -112,13 +112,13 @@ This approach can be implemented in a way that does not destroy retail margins
 by focusing on promoting products that are still in good condition but have a
 short shelf life, as seen in the case of Wasteless, a dynamic pricing engine
 designed to reduce food waste in retail [CHK_93c5507fa2bb5ca94079044d].
-Latency: 2,752 giây. Token: 565 + 162 = 727.
+Latency toàn pipeline RAG: 2,752 giây. Token: 565 + 162 = 727.
 
 CASE 6
 Query: What real campaign encouraged shoppers to choose near-expiry dairy products?
 Answer: The campaign is called 'Encouraging Shoppers to Choose Near-Expiry
 Dairy Products: A Danish Awareness Campaign' [CHK_9af709fa7e2f0b0150360be2].
-Latency: 1,784 giây. Token: 1.015 + 94 = 1.109.
+Latency toàn pipeline RAG: 1,784 giây. Token: 1.015 + 94 = 1.109.
 
 CASE 7
 Query: What actions should grocery retailers take to prevent and track food waste?
@@ -131,7 +131,7 @@ Additionally, retailers should educate consumers about how to reduce food
 waste in the home, provide clear guidance on the appropriate storage of food
 items, and advocate for strong food waste policies by engaging with relevant
 ministries and agencies [CHK_25612a07b6d5ffdcb172a4f5].
-Latency: 3,118 giây. Token: 841 + 178 = 1.019.
+Latency toàn pipeline RAG: 3,118 giây. Token: 841 + 178 = 1.019.
 
 CASE 8
 Query: Show a convenience-store campaign that rewards members with double
@@ -141,7 +141,7 @@ points on sponsored products is described in the text from GS25 Vietnam's
 "Nhân Đôi Điểm Thành Viên" [CHK_568f624cfb96418779f5d364]. The campaign
 states that for every 1.000 VND spent on products from the sponsor's category
 in GS25 stores, members earn 02 loyalty points.
-Latency: 2,435 giây. Token: 491 + 144 = 635.
+Latency toàn pipeline RAG: 2,435 giây. Token: 491 + 144 = 635.
 
 File artifacts/marketing-generation-benchmark.txt giữ report máy sinh đầy đủ:
 top-3 evidence, score, URL, excerpt và citation đã xác thực cho từng case.
@@ -172,7 +172,8 @@ suy diễn một mức giảm giá.
 ======================================================================
 
 - Chỉ cho phép endpoint localhost/127.0.0.1/::1; từ chối external host, HTTPS,
-  userinfo, query và path không mong đợi.
+  userinfo, query và path không mong đợi. HTTP client tắt environment proxy và
+  không theo redirect, nên request đã validate không thể bị chuyển ra ngoài.
 - Prompt đánh dấu retrieved text là dữ liệu không tin cậy, không phải instruction.
 - Model bắt buộc trả JSON đúng schema answer + cited_chunk_ids.
 - Từ chối field thừa, citation trùng, citation không thuộc top-k, citation không

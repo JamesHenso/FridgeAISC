@@ -131,7 +131,7 @@ class GenerationEvaluationTests(unittest.TestCase):
         self.assertIn("score=0.9123", content)
         self.assertIn("Prompt tokens: 200", content)
         self.assertIn("Completion tokens: 30", content)
-        self.assertIn("Thời gian: 1.250 giây", content)
+        self.assertIn("Thời gian toàn pipeline RAG: 1.250 giây", content)
         self.assertIn("Expected-source citation: 1/1", content)
         self.assertNotIn("# ", content)
 

@@ -2,6 +2,8 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
+from urllib.request import HTTPRedirectHandler, ProxyHandler
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -143,6 +145,21 @@ class QwenRagAnswerProviderTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "citation"):
                     provider.generate(request_with(make_chunk()))
 
+    def test_rejects_undeclared_inline_chunk_reference(self) -> None:
+        provider = QwenRagAnswerProvider(
+            FixtureTransport(json.dumps({
+                "answer": (
+                    "Nhận định có nguồn [CHK_ALLOWED]. "
+                    "Nhận định bịa đặt [CHK_NOT_RETRIEVED]."
+                ),
+                "cited_chunk_ids": ["CHK_ALLOWED"],
+            })),
+            model="Qwen3-4B-Q5_K_M",
+        )
+
+        with self.assertRaisesRegex(ValueError, "citation"):
+            provider.generate(request_with(make_chunk()))
+
     def test_rejects_non_json_extra_fields_and_malformed_server_payload(self) -> None:
         bad_contents = [
             "not json",
@@ -204,6 +221,41 @@ class LoopbackOpenAITransportTests(unittest.TestCase):
             with self.subTest(base_url=base_url):
                 with self.assertRaisesRegex(ValueError, "loopback"):
                     LoopbackOpenAITransport(base_url)
+
+    def test_uses_proxy_free_non_redirecting_opener_without_network(self) -> None:
+        fake_response = MagicMock()
+        fake_response.read.return_value = b'{"choices": []}'
+        fake_context = MagicMock()
+        fake_context.__enter__.return_value = fake_response
+        fake_opener = MagicMock()
+        fake_opener.open.return_value = fake_context
+        with patch.dict(
+            "os.environ",
+            {
+                "http_proxy": "http://external-proxy.example:3128",
+                "HTTP_PROXY": "http://external-proxy.example:3128",
+                "no_proxy": "",
+            },
+            clear=False,
+        ), patch(
+            "retail_ai.generation_provider.build_opener", return_value=fake_opener
+        ) as opener_builder:
+            transport = LoopbackOpenAITransport("http://127.0.0.1:8080")
+
+        handlers = opener_builder.call_args.args
+        proxy_handlers = [item for item in handlers if isinstance(item, ProxyHandler)]
+        redirect_handlers = [
+            item for item in handlers if isinstance(item, HTTPRedirectHandler)
+        ]
+        self.assertEqual(len(proxy_handlers), 1)
+        self.assertEqual(proxy_handlers[0].proxies, {})
+        self.assertEqual(len(redirect_handlers), 1)
+        self.assertIsNone(
+            redirect_handlers[0].redirect_request(None, None, 302, "Found", {}, "http://external.example")
+        )
+
+        self.assertEqual(transport.complete({"messages": []}), {"choices": []})
+        fake_opener.open.assert_called_once()
 
 
 if __name__ == "__main__":
