@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viết bài hàng cận hạn</title>
+<style>
+  :root { --bg:#f5f6f4; --card:#fff; --line:#dde0da; --text:#1d231c; --muted:#697066; --accent:#1f7a45; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, sans-serif; }
+  header { padding:14px 16px; border-bottom:1px solid var(--line); background:var(--card); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  h1 { font-size:18px; margin:0; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  h2.next { margin-top:14px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:16px; padding:16px; max-width:1150px; margin:0 auto; }
+  @media (max-width:760px) { main { grid-template-columns:minmax(0,1fr); } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .muted { color:var(--muted); font-size:13px; }
+  #lots { max-height:330px; overflow:auto; display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+  .lot { text-align:left; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 10px; cursor:pointer; font:inherit; color:inherit; }
+  .lot.selected { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  textarea, input { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  button.main, button.plain { font:inherit; border-radius:8px; padding:8px 14px; cursor:pointer; border:1px solid var(--accent); }
+  button.main { background:var(--accent); color:#fff; }
+  button.plain { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+  #post { white-space:pre-wrap; border:1px solid var(--line); border-radius:8px; padding:14px; background:#fcfcfb; overflow-wrap:anywhere; }
+  ul { list-style:none; padding:0; margin:10px 0; }
+  li.fail { color:var(--bad); }
+  #note { background:#fff6dd; border-radius:8px; padding:8px 10px; margin-top:10px; }
+  #error { color:var(--bad); margin:8px 0; }
+  form { display:flex; gap:8px; margin:10px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Viết bài cho hàng sắp hết hạn</h1>
+  <span class="muted" id="writer"></span>
+</header>
+<main>
+  <section>
+    <h2>1. Chọn lô hàng</h2>
+    <div class="muted" id="count"></div>
+    <div id="lots"></div>
+    <h2>2. Chọn kiểu viết</h2>
+    <div class="muted">Mượn giọng văn của một chuỗi hoặc tự mô tả. Bài vẫn ghi tên cửa hàng của bạn</div>
+    <div class="row" id="formats" role="group" aria-label="Kiểu viết"></div>
+    <div class="muted" id="format-summary"></div>
+    <h2 class="next" id="style-title"></h2>
+    <textarea id="style" rows="3" aria-labelledby="style-title"></textarea>
+    <div class="row" id="presets"></div>
+    <button class="main" id="create" disabled>Viết bài</button>
+  </section>
+
+  <section>
+    <h2>4. Xem, sửa và duyệt</h2>
+    <div class="muted" id="empty">Chọn một lô hàng rồi bấm “Viết bài”.</div>
+    <div id="draft" hidden>
+      <div class="row" id="versions"></div>
+      <div id="post"></div>
+      <div id="note" hidden></div>
+      <ul id="checks"></ul>
+      <form id="chat">
+        <input id="message" placeholder="Cần sửa gì? Ví dụ: ngắn lại, vui hơn" autocomplete="off">
+        <button class="plain" id="send">Sửa</button>
+      </form>
+      <div class="row">
+        <button class="main" id="approve">Duyệt bài</button>
+        <button class="plain" id="copy">Sao chép</button>
+      </div>
+      <div class="muted" id="status"></div>
+    </div>
+    <div id="error" role="alert"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let selected = null, draft = null, viewing = null, busy = false;
+let format = "";  // "" is the default layout
+const CUSTOM = "custom";  // staff describe the style; no chain voice is sent
+// The box holds either a style description or an extra request. This keeps the
+// one not on screen, so "few icons" never silently applies to a chain's voice.
+let otherText = "";
+
+// The version on screen; edit and approve act on this one.
+function shown() {
+  return draft && draft.versions.find((version) => version.number === viewing);
+}
+
+function show(result) {
+  draft = result;
+  viewing = draft.approved_version || draft.versions[draft.versions.length - 1].number;
+}
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+async function api(path, body) {
+  const response = await fetch(path, body === undefined ? {} : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Có lỗi xảy ra");
+  return data;
+}
+
+async function run(action) {
+  if (busy) return;
+  busy = true; $("error").textContent = ""; refreshButtons();
+  $("status").textContent = "Đang xử lý…";
+  try { await action(); }
+  catch (error) { $("error").textContent = error.message; }
+  finally { busy = false; render(); }
+}
+
+function refreshButtons() {
+  const done = draft && draft.status === "APPROVED";
+  const current = shown();
+  $("create").disabled = busy || !selected || (format === CUSTOM && !$("style").value.trim());
+  $("send").disabled = busy || done;
+  $("message").disabled = done;
+  $("approve").disabled = busy || done || !current || !current.passed;
+}
+
+function render() {
+  refreshButtons();
+  $("empty").hidden = !!draft;
+  $("draft").hidden = !draft;
+  if (!draft) return;
+  const current = shown();
+  const done = draft.status === "APPROVED";
+  $("post").textContent = current.text;
+  $("note").hidden = !current.note;
+  $("note").textContent = current.note;
+  $("checks").replaceChildren(...current.checks.map((check) => {
+    const icon = check.passed === null ? "➖" : check.passed ? "✅" : "❌";
+    const suffix = check.passed === null ? " (chưa chạy)" : "";
+    const detail = check.problems.length ? ": " + check.problems.join("; ") : "";
+    return el("li", `${icon} ${check.name}${suffix}${detail}`, check.passed === false ? "fail" : "");
+  }));
+  $("versions").replaceChildren(...draft.versions.map((version) => {
+    const button = el("button", `Bản ${version.number}`, version === current ? "main" : "plain");
+    button.title = version.requests[version.requests.length - 1] || "Bản đầu tiên";
+    button.disabled = busy || done;
+    button.onclick = () => {
+      viewing = version.number;
+      $("error").textContent = "";
+      render();
+    };
+    return button;
+  }));
+  const voice = draft.format_name !== "Mặc định" ? `giọng ${draft.format_name}`
+    : draft.style ? "kiểu bạn mô tả" : "kiểu mặc định";
+  $("status").textContent = done
+    ? `Đã duyệt bản ${current.number}. Bài chưa được đăng đi đâu, hãy sao chép để đăng.`
+    : `Đang xem bản ${current.number} (${voice}), chờ duyệt.`;
+}
+
+function showFormats(formats) {
+  $("formats").replaceChildren(...formats.map((item) => {
+    const button = el("button", item.name, item.id === format ? "main" : "plain");
+    button.setAttribute("aria-pressed", item.id === format);
+    button.onclick = () => {
+      if ((item.id === CUSTOM) !== (format === CUSTOM)) {
+        [$("style").value, otherText] = [otherText, $("style").value];
+      }
+      format = item.id;
+      showFormats(formats);
+      if (format === CUSTOM) $("style").focus();
+    };
+    return button;
+  }));
+  $("format-summary").textContent = formats.find((item) => item.id === format).summary;
+  const custom = format === CUSTOM;
+  $("style-title").textContent = custom ? "3. Tả kiểu viết của bạn" : "3. Yêu cầu thêm (không bắt buộc)";
+  $("style").placeholder = custom
+    ? "Ví dụ: viết như đang rủ bạn cùng phòng đi mua, ngắn thôi, ít biểu tượng"
+    : "Ví dụ: viết cho sinh viên. Để trống nếu không cần";
+  refreshButtons();
+}
+
+async function loadLots() {
+  const data = await api("/api/lots");
+  $("writer").textContent = "Người viết: " + data.writer;
+  $("count").textContent = `${data.total} lô còn hàng và sắp hết hạn, gấp nhất ở trên`;
+  $("lots").replaceChildren(...data.lots.map((lot) => {
+    const button = el("button", "", "lot");
+    button.append(
+      el("div", lot.display.ten),
+      el("div", `Còn ${lot.days_left} ngày · ${lot.quantity} sản phẩm · ${lot.display.gia_goc} → ${lot.display.gia_giam} · ${lot.store_name}`, "muted"),
+    );
+    button.onclick = () => {
+      document.querySelectorAll(".lot").forEach((node) => node.classList.remove("selected"));
+      button.classList.add("selected");
+      selected = lot.lot_id;
+      refreshButtons();
+    };
+    return button;
+  }));
+  showFormats([
+    { id: "", name: "Mặc định", summary: "Bố cục chung: tiêu đề, giá, hạn dùng, địa chỉ" },
+    ...data.formats,
+    { id: CUSTOM, name: "Tự mô tả", summary: "Viết theo đúng kiểu bạn tả ở ô bên dưới" },
+  ]);
+  $("presets").replaceChildren(...Object.entries(data.presets).map(([name, text]) => {
+    const button = el("button", name, "plain");
+    button.onclick = () => { $("style").value = text; refreshButtons(); };
+    return button;
+  }));
+}
+
+$("style").oninput = refreshButtons;
+$("create").onclick = () => run(async () => {
+  const body = { lot_id: selected, style: $("style").value, format: format === CUSTOM ? "" : format };
+  show(await api("/api/drafts", body));
+});
+$("chat").onsubmit = (event) => {
+  event.preventDefault();
+  const message = $("message").value.trim();
+  if (!message) return;
+  run(async () => {
+    show(await api(`/api/drafts/${draft.draft_id}/revise`, { message, version: viewing }));
+    $("message").value = "";
+  });
+};
+$("approve").onclick = () => run(async () => {
+  show(await api(`/api/drafts/${draft.draft_id}/approve`, { version: viewing }));
+});
+$("copy").onclick = async () => {
+  await navigator.clipboard.writeText(shown().text);
+  $("status").textContent = "Đã sao chép.";
+};
+
+loadLots().catch((error) => { $("error").textContent = error.message; });
+</script>
+</body>
+</html>

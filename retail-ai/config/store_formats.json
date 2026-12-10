@@ -1,0 +1,127 @@
+[
+  {
+    "id": "winmart",
+    "name": "WinMart",
+    "summary": "Tiêu đề in hoa rộn ràng, gọi khách là “cả nhà”",
+    "guide": "Mở đầu bằng tiêu đề IN HOA thật rộn ràng, kiểu rao loa, có mức giảm. Gọi khách là “cả nhà”, câu cuối kéo dài vui miệng (“nhaaa”, “ơiii”). Sau tiêu đề là một câu báo tin vui, rồi các dòng giá, hạn dùng, số lượng, giờ mở cửa, địa chỉ, mỗi dòng một biểu tượng. Mời “nhanh chân” ghé cửa hàng. Kết bằng vài hashtag.",
+    "chain_names": ["Win Mart"],
+    "template": [
+      "📣 LOA LOA LOA!! {ten_in_hoa} GIẢM {giam} CẢ NHÀ ƠIII!!",
+      "",
+      "Tin vui cho cả nhà đây: giá siêu tiết kiệm đã lên kệ, tranh thủ ghé lựa ngay nhé!",
+      "",
+      "🔥 Chỉ còn {gia_giam} (giá cũ {gia_goc})",
+      "⏰ Hạn sử dụng: {hsd}",
+      "📦 Số lượng có hạn: còn {so_luong} sản phẩm",
+      "🕘 Giờ mở cửa: {gio_mo_cua}",
+      "📍 {dia_chi}",
+      "",
+      "👉 Nhanh chân ghé {cua_hang} để săn ưu đãi nhaaa!",
+      "",
+      "#GiáSiêuTiếtKiệm #CảNhàCùngMua"
+    ]
+  },
+  {
+    "id": "gs25",
+    "name": "GS25",
+    "summary": "Gọi khách là “hội mê ăn”, nêu rõ số tiền tiết kiệm",
+    "guide": "Dòng đầu là tên cửa hàng trong ngoặc vuông rồi đến tiêu đề IN HOA ngắn. Gọi khách là “hội mê ăn”. Mở bài bằng một câu hỏi gần gũi như “Hôm nay ăn gì?” rồi cửa hàng gợi ý món. Phần ưu đãi viết dạng gạch đầu dòng: tên món, “Chỉ còn” giá mới, “tiết kiệm ngay” số tiền; dòng “Áp dụng đến hết” ngày. Câu cuối mời ghé cửa hàng. Không dùng hashtag.",
+    "chain_names": ["GS 25", "Hội 25"],
+    "template": [
+      "[{cua_hang}] 🎉 {ten_in_hoa} - GIÁ HỜI CHO HỘI MÊ ĂN",
+      "",
+      "Hôm nay ăn gì? Để tiệm gợi ý cho hội mê ăn một món đang có giá siêu mềm:",
+      "",
+      "- {ten}: Chỉ còn {gia_giam}, tiết kiệm ngay {tiet_kiem}.",
+      "📅 Áp dụng đến hết {hsd}, cũng là hạn sử dụng của sản phẩm.",
+      "📦 Còn {so_luong} sản phẩm.",
+      "📍 {dia_chi}",
+      "",
+      "Deal xịn đang chờ, ghé {cua_hang} chốt ngay thôi!"
+    ]
+  },
+  {
+    "id": "bach_hoa_xanh",
+    "name": "Bách Hóa Xanh",
+    "summary": "Rất ngắn, thân mật, gọi “khách iu”",
+    "guide": "Bài rất ngắn. Dòng đầu là một câu thường (không in hoa hết) báo giá mới và số tiền tiết kiệm. Giọng thân mật như người quen, gọi khách là “khách iu”, hay dùng “nè”, “nha”, “nhen”. Một hai câu rủ mua, sau đó vài dòng hạn dùng, số lượng, tên cửa hàng và địa chỉ. Không dùng hashtag.",
+    "chain_names": ["Bách Hóa Xanh", "Bách Hoá Xanh", "Bach Hoa Xanh", "BHX"],
+    "template": [
+      "{ten} đang có deal chỉ {gia_giam}, tiết kiệm đến {tiet_kiem}",
+      "",
+      "Giá này dễ chịu quá trời, khách iu tranh thủ ghé mua cho lợi nè!",
+      "",
+      "⏰ Hạn sử dụng: {hsd}",
+      "📦 Còn {so_luong} sản phẩm thôi nha",
+      "📍 {cua_hang}: {dia_chi}",
+      "",
+      "Khách iu ghé sớm kẻo hết nhen 💚"
+    ]
+  },
+  {
+    "id": "kingfoodmart",
+    "name": "Kingfoodmart",
+    "summary": "Ấm áp, gắn với bữa cơm gia đình",
+    "guide": "Giọng ấm áp, lịch sự, gọi khách là “Bạn”. Tiêu đề IN HOA gắn với bữa ăn gia đình. Mở bài bằng một hai câu gợi chuyện đi chợ, nấu ăn cho cả nhà, hợp với loại sản phẩm. Dòng ưu đãi: tên sản phẩm – giá mới, tiết kiệm bao nhiêu, kèm một gợi ý dùng đơn giản nếu hiển nhiên đúng. Rồi thời gian áp dụng, địa chỉ, lời mời ghé cửa hàng. Cuối bài có dòng “--” rồi hashtag.",
+    "chain_names": ["King Food Mart"],
+    "template": [
+      "🍽️ ĐỔI MÓN HÔM NAY - CẢ NHÀ ĂN NGON!",
+      "",
+      "Thêm một món vào giỏ đi chợ để bữa cơm nhà thêm phong phú, lại còn tiết kiệm Bạn nhé.",
+      "",
+      "🛒 {ten} – {gia_giam}, tiết kiệm {tiet_kiem} (giá cũ {gia_goc}).",
+      "",
+      "📅 Ưu đãi áp dụng đến hết {hsd}, cũng là hạn sử dụng của sản phẩm.",
+      "📦 Còn {so_luong} sản phẩm.",
+      "📍 {dia_chi}",
+      "",
+      "Ghé {cua_hang} chọn món yêu thích cho cả nhà nhé!",
+      "",
+      "--",
+      "#BữaCơmNhà #GiáHời"
+    ]
+  },
+  {
+    "id": "circle_k",
+    "name": "Circle K",
+    "summary": "Giọng Gen Z, rủ bạn bè đi săn deal",
+    "guide": "Giọng Gen Z thật hào hứng, kéo dài chữ (“ớiiii”, “thui nàooo”), nhiều biểu tượng. Tiêu đề IN HOA nói về cơn lốc deal. Mở bài gọi một “team” hợp với món (team mê đồ ngọt, team săn deal...). Các dòng giá cũ → giá mới, hạn dùng, số lượng, địa chỉ thật gọn. Rủ “bestie” cùng ghé cửa hàng. Kết bằng một hai hashtag vui.",
+    "chain_names": ["Circle K"],
+    "template": [
+      "⚡ CƠN LỐC DEAL ĐỔ BỘ ⚡",
+      "",
+      "Team săn deal ớiiii!!! {ten} đang giảm {giam} luônnn 🥳",
+      "",
+      "🔥 {gia_goc} ➡️ {gia_giam}",
+      "⏰ Hạn sử dụng: {hsd}",
+      "📦 Còn {so_luong} sản phẩm, nhanh tay kẻo lỡ",
+      "📍 {dia_chi}",
+      "",
+      "Rủ ngay bestie cùng ghé {cua_hang} thui nàooo 🏃💨",
+      "",
+      "#SănDeal #RủBestie"
+    ]
+  },
+  {
+    "id": "seven_eleven",
+    "name": "7-Eleven",
+    "summary": "Xưng là “nhà mình”, tả món ăn trước",
+    "guide": "Tiêu đề IN HOA gồm tên sản phẩm, dấu gạch ngang và một cụm khen ngắn. Cửa hàng tự xưng là “nhà mình”. Một hai đoạn ngắn nói món này hợp lúc nào, tiện ra sao, rồi mời “ghé nhà mình ... ngay nha” kèm 💛. Sau đó hạn dùng, số lượng, một dòng gạch ngang dài, tên cửa hàng, địa chỉ và giờ mở cửa. Kết bằng hai hashtag về món ngon.",
+    "chain_names": ["7 Eleven", "nhà Bảy"],
+    "template": [
+      "🎉 {ten_in_hoa} – GIÁ MỀM, GHÉ LÀ CÓ!",
+      "",
+      "Thêm một lựa chọn cho hôm nay: {ten} nhà mình giờ chỉ còn {gia_giam}, giảm {giam}.",
+      "",
+      "Tiện mua, tiện mang đi mà ví cũng nhẹ nhàng hơn. Ghé nhà mình rinh ngay nha! 💛",
+      "",
+      "⏰ Hạn sử dụng: {hsd}",
+      "📦 Còn {so_luong} sản phẩm",
+      "------------",
+      "📍 {cua_hang}: {dia_chi}",
+      "🕘 Mở cửa: {gio_mo_cua}",
+      "",
+      "#MónNgonGiáMềm #GhéLàCó"
+    ]
+  }
+]

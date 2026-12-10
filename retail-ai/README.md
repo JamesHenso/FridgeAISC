@@ -288,3 +288,57 @@ source. It does not prove semantic correctness, complete citation coverage, or
 business impact. The Vietnamese audit and exact raw answers are in
 `artifacts/bao-cao-generation-qwen.txt` and
 `artifacts/marketing-generation-benchmark.txt`.
+
+## Viết bài quảng cáo cho hàng cận hạn
+
+Trang web chạy trên máy cho nhân viên: chọn lô hàng, mô tả cách viết (hoặc để
+trống), xem bài, chat để sửa, rồi duyệt.
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai.post_server
+```
+
+Mở `http://127.0.0.1:8100`.
+
+| Bước | File |
+|---|---|
+| Chọn lô còn 1-3 ngày, tính mức giảm | `post_facts.py` |
+| AI (hoặc mẫu có sẵn) viết bài | `post_writer.py` |
+| Kiểm tra số liệu, từ cấm | `post_check.py` |
+| Viết lại khi lỗi, chat sửa, duyệt | `post_workflow.py` |
+| Trang web | `post_server.py`, `post_web.html` |
+
+Nhân viên chọn được giọng văn mượn từ: WinMart, GS25, Bách Hóa Xanh,
+Kingfoodmart, Circle K, 7-Eleven. Bài chỉ mượn cách viết, luôn ghi tên cửa hàng
+của mình; bài có tên chuỗi sẽ bị bước kiểm tra chặn. Giọng văn và bài mẫu nằm ở
+`config/store_formats.json`, sửa file này rồi khởi động lại là đổi được format.
+Không muốn theo mẫu thì bấm "Tự mô tả" và tả kiểu viết của mình.
+
+Số ngày còn hạn được tính theo `as_of` của dữ liệu, không theo ngày trên máy.
+Trước khi demo vào ngày khác, đổi `as_of` trong `config/settings.json` thành hôm
+đó rồi chạy `PYTHONPATH=retail-ai/src python3 -m retail_ai generate`.
+
+AI không tự gõ số: nó viết `{gia_giam}`, `{hsd}`... và hệ thống điền từ kho.
+Cấu hình cửa hàng, nhóm khách, từ cấm, mức giảm nằm ở `config/post_writer.json`.
+
+### Bật AI
+
+Key do người quản lý hệ thống đặt một lần trên máy chủ; nhân viên dùng trang
+không cần biết đến key. Chép `retail-ai/.env.example` thành `retail-ai/.env`,
+điền `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`, rồi khởi động lại. File `.env`
+không được đưa lên git.
+
+Không có key thì trang dùng mẫu có sẵn: chỉ hiểu "ngắn gọn", "vui vẻ",
+"mặc định", và bỏ qua bước AI soát bài.
+
+Cũng có thể gọi thẳng Claude:
+
+```bash
+pip install anthropic
+export ANTHROPIC_API_KEY=...
+PYTHONPATH=retail-ai/src python3 -m retail_ai.post_server --writer claude
+```
+
+Hoặc dùng model Qwen chạy local (llama-server như phần trên): `--writer qwen`.
+
+Chưa có: tự đăng lên Facebook. Bài đã duyệt được lưu ở `data/posts/`.

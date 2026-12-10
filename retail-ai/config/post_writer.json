@@ -1,0 +1,32 @@
+{
+  "min_days_left": 1,
+  "max_discount_by_days": { "1": 30, "2": 25, "3": 20 },
+  "max_rewrites": 2,
+  "stores": {
+    "STORE_0001": { "name": "Cửa hàng Demo 1", "address": "123 Nguyễn Trãi, Quận 1 (địa chỉ minh họa)", "hours": "6:00 - 22:00" },
+    "STORE_0002": { "name": "Cửa hàng Demo 2", "address": "45 Lê Văn Sỹ, Quận 3 (địa chỉ minh họa)", "hours": "6:00 - 22:00" },
+    "STORE_0003": { "name": "Cửa hàng Demo 3", "address": "78 Võ Văn Ngân, Thủ Đức (địa chỉ minh họa)", "hours": "6:00 - 23:00" }
+  },
+  "default_audience": "khách ghé cửa hàng sau giờ làm, thích mua nhanh và tiết kiệm",
+  "audiences": {
+    "DAIRY": "dân văn phòng và phụ huynh mua đồ ăn xế",
+    "FRESH_BAKERY": "sinh viên và người đi làm cần bữa sáng nhanh",
+    "READY_MEAL": "người đi làm về muộn, ngại nấu ăn",
+    "HOT_FOOD": "người đi làm về muộn, ngại nấu ăn",
+    "FRESH_PRODUCE": "người nội trợ mua đồ nấu bữa tối",
+    "PROCESSED_MEAT": "người nội trợ mua đồ nấu bữa tối",
+    "SOFT_DRINK": "học sinh, sinh viên cần giải khát",
+    "FUNCTIONAL_DRINK": "dân văn phòng cần đồ uống giữa giờ",
+    "SNACK": "học sinh, sinh viên thích ăn vặt"
+  },
+  "product_notes": {},
+  "banned_phrases": [
+    "tốt nhất", "rẻ nhất", "ngon nhất", "số một", "số 1", "duy nhất",
+    "chữa bệnh", "trị bệnh", "chữa khỏi", "điều trị", "phòng bệnh", "giảm cân",
+    "mới sản xuất", "vừa sản xuất", "hoàn toàn an toàn"
+  ],
+  "style_presets": {
+    "Vui vẻ": "Giọng vui vẻ, trẻ trung, có emoji",
+    "Ngắn gọn": "Thật ngắn gọn, chỉ vài dòng"
+  }
+}
