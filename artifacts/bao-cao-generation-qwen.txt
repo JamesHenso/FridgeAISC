@@ -34,8 +34,10 @@ cho LLM; chúng tiếp tục thuộc deterministic tools/policy.
 - Tập benchmark: 8 câu Việt/Anh trong
   retail-ai/config/marketing_retrieval_queries.json.
 
-Model weights, FAISS index, raw web snapshots và cache đều là local artifacts
-đã gitignore; repository không phân phối lại model hoặc nội dung web thô.
+Repository commit BGE-M3 chunks và 8 HTML snapshots để nhóm tái hiện benchmark.
+Model weights, FAISS index, ba PDF snapshots, manifest build, hash corpus và
+cache vẫn là local artifacts đã gitignore. HTML/chunks là nội dung bên thứ ba;
+cần review license/terms trước khi public hoặc phân phối lại.
 
 ======================================================================
 3. KẾT QUẢ ĐỊNH LƯỢNG

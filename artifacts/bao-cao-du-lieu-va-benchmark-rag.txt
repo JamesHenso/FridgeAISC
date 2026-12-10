@@ -146,11 +146,11 @@ Tổng cộng: 357 chunks, gồm 302 chunks tiếng Anh và 55 chunks tiếng Vi
 Theo publisher: ReFED 221, GS25 49, Carrefour 32, EBRD 29, AEA RCT Registry
 12, EU CAP 7, Circle K 6 và Impulse Foundation 1.
 
-Các file HTML/PDF gốc và vector index không được commit lên Git. Đây là dữ
-liệu tải lại được, dung lượng có thể lớn và cần được xem xét license trước khi
-phân phối. Repository chỉ commit registry nguồn, code ingestion, query đánh
-giá và report có citation. .gitignore đã được cấu hình để bỏ qua corpus cục
-bộ, BGE-M3 index, model GGUF và cache.
+Để thành viên nhóm có thể tái hiện cùng corpus, repository đã commit file
+chunks.jsonl của lần build BGE-M3 và 8 HTML snapshots. Ba PDF gốc, vector
+index, manifest build, hash corpus, model GGUF và cache vẫn không được commit.
+HTML/chunks là nội dung bên thứ ba nên nhóm phải review license/terms trước khi
+phân phối repository ra ngoài phạm vi nghiên cứu.
 
 ======================================================================
 5. SAU KHI THU THẬP, HỆ THỐNG LÀM GÌ VỚI DỮ LIỆU?
@@ -364,8 +364,9 @@ Chi tiết từng query, top 5 chunks, score, URL, excerpt và HIT/MISS nằm t�
   kết luận chất lượng production.
 - Nguồn web có thể thay đổi nội dung, URL hoặc chặn bot. Registry và heading
   filters cần human review định kỳ.
-- Raw pages không được phân phối cùng repository cho đến khi nhóm review
-  license/terms của từng nguồn.
+- 8 HTML snapshots và BGE-M3 chunks đã được commit để nhóm dùng chung. Việc
+  public hoặc phân phối lại vẫn cần review license/terms của từng nguồn; ba
+  nguồn PDF hiện tiếp tục chỉ lưu local.
 - Corpus hiện thiên về tiếng Anh: 302/357 chunks. Cần thêm case tiếng Việt có
   chất lượng nếu hệ thống phục vụ chủ yếu tại Việt Nam.
 - Chưa có reranker, hybrid BM25+dense retrieval hoặc query expansion.

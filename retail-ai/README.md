@@ -152,10 +152,12 @@ published as one atomic directory replacement. Each successful build stores:
   chunks, and index artifacts;
 - `index.json` or `faiss-index/`: the selected local vector index.
 
-Raw third-party snapshots and indexes are local generated artifacts and are
-gitignored. Review each site's terms and licensing before redistributing its
-content. The committed source registry stores URLs and metadata, not copied
-third-party articles.
+For team reproducibility, the reviewed BGE-M3 `chunks.jsonl` and its HTML
+source snapshots are committed. PDF snapshots, vector indexes, manifests,
+model weights, caches, and the separate hash corpus remain local generated
+artifacts and are gitignored. Review each site's terms and licensing before
+redistributing or publishing the committed third-party HTML/content outside
+this research repository.
 
 The dependency-free `hash` embedding verifies the pipeline but provides only
 lexical retrieval. For Vietnamese/English semantic retrieval, install the
