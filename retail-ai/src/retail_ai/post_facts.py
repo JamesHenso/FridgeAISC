@@ -96,6 +96,11 @@ class LotCatalog:
         self.config_dir = Path(config_dir)
         self.config = load_post_config(self.config_dir / "post_writer.json")
 
+    def as_of(self) -> str:
+        """The date the inventory's days-left are counted from."""
+        manifest = json.loads((self.data_dir / "manifest.json").read_text(encoding="utf-8"))
+        return str(manifest["as_of"])
+
     def eligible_lots(self) -> list[PostFacts]:
         """Lots still in stock and near expiry, most urgent and largest first."""
         source = read_alert_source(self.data_dir)

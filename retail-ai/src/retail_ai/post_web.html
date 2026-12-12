@@ -31,6 +31,12 @@
   #note { background:#fff6dd; border-radius:8px; padding:8px 10px; margin-top:10px; }
   #error { color:var(--bad); margin:8px 0; }
   form { display:flex; gap:8px; margin:10px 0; }
+  .wide { grid-column:1 / -1; }
+  #stale { background:#fff1cc; border:1px solid #e2b93b; border-radius:8px; padding:8px 12px; margin:12px 16px 0; max-width:1118px; }
+  #steps { list-style:none; padding:0; margin:10px 0; }
+  #steps li { padding:2px 0; }
+  #queue { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; }
+  .lot.open { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
 </style>
 </head>
 <body>
@@ -38,9 +44,18 @@
   <h1>Viết bài cho hàng sắp hết hạn</h1>
   <span class="muted" id="writer"></span>
 </header>
+<div id="stale" hidden></div>
 <main>
+  <section class="wide">
+    <h2>Agent quét kho</h2>
+    <div class="muted">Tự quét kho, chọn lô đáng quảng cáo nhất, soạn sẵn bài và xếp vào hàng chờ. Bạn chỉ cần xem và duyệt. Bài dùng kiểu viết ở mục 2 và 3 bên dưới.</div>
+    <div class="row"><button class="main" id="scan">Quét kho ngay</button></div>
+    <ul id="steps"></ul>
+    <div id="queue"></div>
+  </section>
+
   <section>
-    <h2>1. Chọn lô hàng</h2>
+    <h2>1. Hoặc tự chọn lô hàng</h2>
     <div class="muted" id="count"></div>
     <div id="lots"></div>
     <h2>2. Chọn kiểu viết</h2>
@@ -76,8 +91,9 @@
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
-let selected = null, draft = null, viewing = null, busy = false;
+let selected = null, draft = null, viewing = null, busy = false, scanning = false;
 let format = "";  // "" is the default layout
+let scanTimer = null;
 const CUSTOM = "custom";  // staff describe the style; no chain voice is sent
 // The box holds either a style description or an extra request. This keeps the
 // one not on screen, so "few icons" never silently applies to a chain's voice.
@@ -115,13 +131,15 @@ async function run(action) {
   $("status").textContent = "Đang xử lý…";
   try { await action(); }
   catch (error) { $("error").textContent = error.message; }
-  finally { busy = false; render(); }
+  finally { busy = false; render(); pollScan(); }
 }
 
 function refreshButtons() {
   const done = draft && draft.status === "APPROVED";
   const current = shown();
-  $("create").disabled = busy || !selected || (format === CUSTOM && !$("style").value.trim());
+  const noStyle = format === CUSTOM && !$("style").value.trim();
+  $("create").disabled = busy || !selected || noStyle;
+  $("scan").disabled = scanning || noStyle;
   $("send").disabled = busy || done;
   $("message").disabled = done;
   $("approve").disabled = busy || done || !current || !current.passed;
@@ -184,9 +202,56 @@ function showFormats(formats) {
   refreshButtons();
 }
 
+const STEP_ICON = { pending: "⚪", running: "⏳", done: "✅", failed: "❌" };
+const RESULT = { passed: "✅ Đạt kiểm tra, chờ duyệt", failed: "❌ Cần sửa trước khi duyệt", approved: "✔ Đã duyệt" };
+
+function renderScan(job) {
+  scanning = !!job && job.status === "RUNNING";
+  refreshButtons();
+  if (!job) return;
+  const steps = job.steps.map((step) =>
+    el("li", `${STEP_ICON[step.state]} ${step.name}${step.detail ? ": " + step.detail : ""}`));
+  if (job.error) steps.push(el("li", "❌ " + job.error, "fail"));
+  $("steps").replaceChildren(...steps);
+  $("queue").replaceChildren(...job.items.map((item) => {
+    const button = el("button", "", "lot" + (draft && draft.draft_id === item.draft_id ? " open" : ""));
+    const state = item.state === "drafting" ? "⏳ Đang soạn…"
+      : item.state === "error" ? "❌ " + item.error : RESULT[item.result];
+    button.append(
+      el("div", item.name),
+      el("div", `${item.store} · còn ${item.days_left} ngày · ${item.quantity} sản phẩm · ${item.price}`, "muted"),
+      el("div", state, item.state === "error" || item.result === "failed" ? "fail" : ""),
+    );
+    button.disabled = !item.draft_id;
+    button.onclick = () => run(async () => show(await api("/api/drafts/" + item.draft_id)));
+    return button;
+  }));
+}
+
+async function pollScan() {
+  clearTimeout(scanTimer);
+  try {
+    const { job } = await api("/api/scan");
+    renderScan(job);
+    if (scanning) scanTimer = setTimeout(pollScan, 1500);
+  } catch (error) { $("error").textContent = error.message; }
+}
+
+$("scan").onclick = async () => {
+  $("error").textContent = "";
+  try {
+    renderScan((await api("/api/scan", { style: $("style").value, format: format === CUSTOM ? "" : format })).job);
+    pollScan();
+  } catch (error) { $("error").textContent = error.message; }
+};
+
 async function loadLots() {
   const data = await api("/api/lots");
   $("writer").textContent = "Người viết: " + data.writer;
+  if (data.as_of !== data.today) {
+    $("stale").hidden = false;
+    $("stale").textContent = `Dữ liệu giả lập tính theo ngày ${data.as_of}, không phải hôm nay (${data.today}), nên hạn dùng trong bài có thể đã qua. Sinh lại dữ liệu theo README.`;
+  }
   $("count").textContent = `${data.total} lô còn hàng và sắp hết hạn, gấp nhất ở trên`;
   $("lots").replaceChildren(...data.lots.map((lot) => {
     const button = el("button", "", "lot");
@@ -237,6 +302,7 @@ $("copy").onclick = async () => {
 };
 
 loadLots().catch((error) => { $("error").textContent = error.message; });
+pollScan();
 </script>
 </body>
 </html>
