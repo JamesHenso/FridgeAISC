@@ -288,3 +288,75 @@ source. It does not prove semantic correctness, complete citation coverage, or
 business impact. The Vietnamese audit and exact raw answers are in
 `artifacts/bao-cao-generation-qwen.txt` and
 `artifacts/marketing-generation-benchmark.txt`.
+
+## Viết bài quảng cáo cho hàng cận hạn
+
+Trang web chạy trên máy cho nhân viên: chọn lô hàng, mô tả cách viết (hoặc để
+trống), xem bài, chat để sửa, rồi duyệt.
+
+```bash
+PYTHONPATH=retail-ai/src python3 -m retail_ai.post_server
+```
+
+Mở `http://127.0.0.1:8100`.
+
+### Agent quét kho
+
+Nút **Quét kho ngay** ở đầu trang chạy cả vòng: quét kho, chọn tối đa
+`scan_batch_size` lô (mặc định 5) gấp và nhiều hàng nhất, soạn và kiểm tra bài
+cho từng lô, rồi xếp vào hàng chờ duyệt. Nhân viên bấm vào bài trong hàng chờ để
+xem, sửa và duyệt. Agent không tự đăng gì. Lô đã có bài nháp thì lần quét sau bỏ
+qua. Bài dùng kiểu viết đang chọn ở mục 2 và 3. Code: `post_agent.py`.
+
+### Dữ liệu theo ngày hôm nay
+
+Số ngày còn hạn tính theo `as_of` của dữ liệu, không theo ngày trên máy; khác
+ngày thì trang hiện cảnh báo vàng. Sinh dữ liệu cho hôm nay vào thư mục
+`data/demo` (không đưa lên git) rồi chạy với dữ liệu đó:
+
+```bash
+sed "s/\"as_of\": \"[0-9-]*\"/\"as_of\": \"$(date +%F)\"/" retail-ai/config/settings.json > /tmp/settings.today.json
+PYTHONPATH=retail-ai/src python3 -m retail_ai generate --config /tmp/settings.today.json --output retail-ai/data/demo
+PYTHONPATH=retail-ai/src python3 -m retail_ai.post_server --input retail-ai/data/demo
+```
+
+| Bước | File |
+|---|---|
+| Chọn lô còn 1-3 ngày, tính mức giảm | `post_facts.py` |
+| AI (hoặc mẫu có sẵn) viết bài | `post_writer.py` |
+| Kiểm tra số liệu, từ cấm | `post_check.py` |
+| Viết lại khi lỗi, chat sửa, duyệt | `post_workflow.py` |
+| Agent quét kho, hàng chờ duyệt | `post_agent.py` |
+| Trang web | `post_server.py`, `post_web.html` |
+
+Nhân viên chọn được giọng văn mượn từ: WinMart, GS25, Bách Hóa Xanh,
+Kingfoodmart, Circle K, 7-Eleven. Bài chỉ mượn cách viết, luôn ghi tên cửa hàng
+của mình; bài có tên chuỗi sẽ bị bước kiểm tra chặn. Giọng văn và bài mẫu nằm ở
+`config/store_formats.json`, sửa file này rồi khởi động lại là đổi được format.
+Không muốn theo mẫu thì bấm "Tự mô tả" và tả kiểu viết của mình.
+
+
+AI không tự gõ số: nó viết `{gia_giam}`, `{hsd}`... và hệ thống điền từ kho.
+Cấu hình cửa hàng, nhóm khách, từ cấm, mức giảm nằm ở `config/post_writer.json`.
+
+### Bật AI
+
+Key do người quản lý hệ thống đặt một lần trên máy chủ; nhân viên dùng trang
+không cần biết đến key. Chép `retail-ai/.env.example` thành `retail-ai/.env`,
+điền `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`, rồi khởi động lại. File `.env`
+không được đưa lên git.
+
+Không có key thì trang dùng mẫu có sẵn: chỉ hiểu "ngắn gọn", "vui vẻ",
+"mặc định", và bỏ qua bước AI soát bài.
+
+Cũng có thể gọi thẳng Claude:
+
+```bash
+pip install anthropic
+export ANTHROPIC_API_KEY=...
+PYTHONPATH=retail-ai/src python3 -m retail_ai.post_server --writer claude
+```
+
+Hoặc dùng model Qwen chạy local (llama-server như phần trên): `--writer qwen`.
+
+Chưa có: tự đăng lên Facebook. Bài đã duyệt được lưu ở `data/posts/`.

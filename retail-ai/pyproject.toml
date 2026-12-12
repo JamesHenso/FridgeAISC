@@ -17,6 +17,12 @@ rag = [
 llm = [
   "llama-cpp-python>=0.3,<1",
 ]
+claude = [
+  "anthropic",
+]
+
+[tool.setuptools.package-data]
+retail_ai = ["post_web.html"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

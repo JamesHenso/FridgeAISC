@@ -71,6 +71,8 @@ retail-ai/models/
 retail-ai/.cache/
 retail-ai/**/*.gguf
 retail-ai/data/index/
+retail-ai/data/posts/
+retail-ai/data/demo/
 retail-ai/src/*.egg-info/
 
 # Local debug / index
