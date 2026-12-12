@@ -1,0 +1,54 @@
+
+> fridgewise-backend@0.1.0 check
+> npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> fridgewise-backend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> fridgewise-backend@0.1.0 lint
+> eslint .
+
+
+> fridgewise-backend@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> fridgewise-backend@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/HCMUS_HK5/Mobile/Project/Code/FridgeWise-F16C/backend[39m
+
+ [32m✓[39m test/unit/config/env.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m test/unit/services/fridge.service.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m test/unit/services/ocrAudit.service.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m test/unit/services/scan.service.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 230[2mms[22m[39m
+ [32m✓[39m test/unit/repositories/supabaseCatalog.repository.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 333[2mms[22m[39m
+ [32m✓[39m test/unit/repositories/fallbackOcr.provider.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m test/unit/repositories/ocrProviders.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m test/unit/repositories/supabaseScan.repository.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 166[2mms[22m[39m
+ [32m✓[39m test/unit/services/ocrCatalogMatcher.service.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 274[2mms[22m[39m
+ [32m✓[39m test/unit/utils/appError.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m test/unit/services/health.service.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m test/unit/repositories/supabaseFridge.repository.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m test/unit/middlewares/validateAndError.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 311[2mms[22m[39m
+ [2m[90m↓[39m[22m test/live/f06.live.test.ts [2m([22m[2m11 tests[22m[2m | [22m[33m11 skipped[39m[2m)[22m
+ [32m✓[39m test/integration/health.integration.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 407[2mms[22m[39m
+ [32m✓[39m test/unit/middlewares/requestIdAndAsync.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 295[2mms[22m[39m
+ [32m✓[39m test/integration/fridge.integration.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 761[2mms[22m[39m
+ [32m✓[39m test/integration/scan.integration.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1408[2mms[22m[39m
+   [33m[2m✓[22m[39m OCR Scans & Ingredients HTTP Integration[2m > [22mreturns 401 UNAUTHORIZED when Bearer token is missing or invalid across all /fridges/:id/scans, /scans/:id/*, and /ingredients routes [33m 534[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m17 passed[39m[22m[2m | [22m[33m1 skipped[39m[90m (18)[39m
+[2m      Tests [22m [1m[32m132 passed[39m[22m[2m | [22m[33m11 skipped[39m[90m (143)[39m
+[2m   Start at [22m 11:22:23
+[2m   Duration [22m 8.41s[2m (transform 21.50s, setup 0ms, collect 39.97s, tests 4.44s, environment 8ms, prepare 8.30s)[22m
+
+
+> fridgewise-backend@0.1.0 build
+> tsc -p tsconfig.build.json
+

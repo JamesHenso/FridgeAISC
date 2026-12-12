@@ -1,0 +1,34 @@
+table,id,field,raw,issue,action
+ingredients,02bcda5e-d670-4f22-9047-eddcaab5c488,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,21ce6b2d-dd25-4a7e-8dd7-aabd76ae008d,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,2d04bd57-f1ae-4163-b59d-aae143263510,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,39365122-4ad5-4f26-98e4-afbca1b88632,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,3dc8b289-50c2-4f91-80b2-be310b865c8d,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,7374a5d9-3284-4440-a204-541167ea5b8c,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,7c1072ba-5730-4659-9ed2-5953ffec2fb4,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,8bfbfa2e-b6a6-4b2e-a195-1e85f2b99f27,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,912217ec-36e6-4089-a9b7-024b61986d60,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,95c22d76-92f6-462b-ac92-53082f67b5a9,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,9a5b8e87-733a-451f-8c0c-3633cd138a6a,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,9d0104a8-70be-441c-833d-f6499b815b3f,image_url,/assets/bap%2C%20chan_gio.webp,Non-canonical asset path,Normalized to /assets/bap_chan_gio.webp
+ingredients,a3f78272-a216-4859-a4c0-24a1fb37a646,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,abe0ee9e-7360-4dea-8c14-629c12761e7d,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,b09ff45f-e4db-4438-bc61-afd319b9529c,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,b277d85d-051e-4b77-9071-7d38a137987d,image_url,/assets/bap%2C%20chan_gio.webp,Non-canonical asset path,Normalized to /assets/bap_chan_gio.webp
+ingredients,c1f98ba8-1e1a-492a-9d7e-a4df9426eff9,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,cfc911c0-88f5-4a47-bc6e-9567ae46f7b4,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,d330eba6-b87b-4686-811d-b2f78db235fb,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,d41a9a4c-0377-4cdc-9810-76596f69f60b,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,d4e91a8c-81f4-49bc-968c-e8a4bb775f68,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,d80d4d4b-4a90-40fb-8881-0226431ad1ce,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+ingredients,d951f972-4e3c-46f3-9768-b7d68c41394d,image_url,/assets/thit-heo.webp,Non-canonical asset path,Normalized to /assets/thit_heo.webp
+recipe_details,2e260336-2301-419c-bb86-0f647ccc9d50,serving_text,"id=""section-howtouse"" class=""flex flex-col gap-4""> Cách Dùng:",HTML attribute junk (Snack salad),Cleared
+recipe_details,2ec26ae5-3050-457a-8849-1de9001062c8,servings,0,servings=0 (Tôm Chiên Xốt Mayo),Set NULL
+recipe_details,318cff9e-5078-486e-885f-bd3f113f159e,servings,0,servings=0 (Sườn nướng xốt gấc),Set NULL
+recipe_details,318cff9e-5078-486e-885f-bd3f113f159e,serving_text,"id=""section-howtouse"" class=""flex flex-col gap-4""> Cách Dùng:",HTML attribute junk (Sườn nướng xốt gấc),Cleared
+recipe_details,97693bae-ea7b-4747-806e-f9babc99ad16,servings,0,servings=0 (Đậu hủ kho nấm rơm),Set NULL
+recipe_details,bc1f1f42-77c3-434e-9ff4-8780a3f881e8,servings,0,servings=0 (Salad bò đậu rồng),Set NULL
+recipe_details,bdb803a1-7420-44be-bd38-c4ba35347c66,serving_text,"id=""section-howtouse"" class=""flex flex-col gap-4""> Cách Dùng:",HTML attribute junk (Cơm chiên tôm bông cải),Cleared
+recipe_details,d40b406f-a95d-4394-887b-a3a526212a88,servings,0,servings=0 (Bò cuộn lá rong biển),Set NULL
+recipe_details,da5f6722-ec0d-484c-b419-1aeb82791ffd,time_minutes,,Missing time (Chả giò chiên),Keep NULL
+recipe_details,fbf28ba6-59d5-49a8-9eec-f0f76fa2c5eb,time_minutes,,Missing time (Miến trộn hải sản),Keep NULL

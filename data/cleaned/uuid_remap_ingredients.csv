@@ -1,0 +1,46 @@
+recipe_ingredient_id,recipe_name,old_ingredient_id,old_ingredient_name,new_ingredient_id,new_ingredient_name,reason
+04d4d751-0e34-4a7d-9865-de03fd6ff1e2,Canh gà tứ quý,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,5490de7c-638a-5841-a1b2-449700108c89,Đậu trắng,Dầu -> Đậu trắng (mới)
+1b258f3b-595e-4636-946b-a637b36755e4,Cơm gạo lứt trộn,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,979918b1-2b99-5614-9424-6e03446598d3,Đậu cô ve,Dầu -> Đậu cô ve (mới)
+2399d5d1-e2b6-4ef2-ad34-6c8eff1b4544,Chả mực bánh xe chiên giòn,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu hà lan,Dầu -> Đậu hà lan
+250c78d9-ba3d-4310-807f-14597b4227d1,Bánh ít trần,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,0462d89f-52ee-5f44-b0ee-b24cab3b4638,Đậu xanh,Dầu -> Đậu xanh (mới)
+2cbd11bb-d24f-4ff5-9372-eb9ae4c5a953,Gỏi gà giòn,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+2f0dcc44-2a0b-4c20-a995-4cfa276b339f,Sườn chay om nấm đùi gà,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu hà lan,Dầu -> Đậu hà lan
+31d66677-7f65-456a-acf1-c30fc56193be,Gà ta kho riềng sả,2df9de60-160f-4a68-899f-dd932b403066,Trang trí: ớt sừng thái sợi,3b9a3557-4568-4a37-8d3d-6a54c329995d,Ớt sừng,Cần rà soát -> valid catalog item
+38e52681-20d7-458d-9ddc-1b22b243090d,Vịt nướng chao,7cca63e1-202c-445a-8334-0c18bf144d9a,Sả,fdd1bd5d-7ce0-4fca-b60e-261249e7efc0,Ớt satế,Sả -> Ớt satế
+39e6a87e-c410-46e6-9482-cb331347c5c9,Súp tomyum hải sản,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+3accd19c-0c07-4cf1-a3a1-d159c843f7b4,Lẩu cá lăng vị Thái,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+3c9729cb-4156-4edb-aab6-d820116f9286,Bắp Bò Nhúng Mắm Ruốc,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,386464ed-abe1-4b54-ad13-3b9378fa401f,Gia vị bún bò huế,Giá -> Gia vị bún bò huế
+3fc01db8-5903-4260-b7fe-913a67fdf2c2,Pancake chocolate trái cây nhiệt đới,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,7edd9563-9efb-5b6c-9b98-f962e7aba17c,Dâu tây,Dầu -> Dâu tây (mới)
+408fa6d5-bbaa-4bea-9252-ee0389af8184,Lẩu bò thảo mộc,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,040366ff-29cf-500f-a958-de15dac03574,Gia vị lẩu bò,Giá -> Gia vị lẩu bò (mới)
+40d56df4-d70a-489b-8385-28be18c5af9f,Cà tím cuộn thịt chiên,f50adee1-d0b3-4f94-a053-2f755f07afb7,Dừa,d815b8e8-4fc1-5c38-b756-2cedc0ea2ee1,Dưa chuột muối chua,Dừa -> Dưa chuột muối chua (mới)
+42dc23db-d190-4510-a869-c11a520f46a0,Bánh rán chocolate mứt tầm bóp,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,7edd9563-9efb-5b6c-9b98-f962e7aba17c,Dâu tây,Dầu -> Dâu tây (mới)
+518bb92d-c1c4-4d0f-9e1b-8586bafe9f08,Mực nhồi chả tôm nướng,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,5687b82e-b392-44a6-afc7-f7bf13c969b2,Hành tím,Dầu -> Hành tím
+53b76c26-2353-4430-8cd9-b35045f48510,Xúc xích dưa cải,f50adee1-d0b3-4f94-a053-2f755f07afb7,Dừa,917d6122-2019-43bc-a8e1-8ccfde1de8fd,Cải chua,Dừa -> Cải chua
+54ac3a4a-4ba8-44c1-be47-e6a8d83120da,Bánh ít trần,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,f474b5a9-07fb-46a8-9dfb-7807a751bc41,Đầu hành lá,Dầu -> Đầu hành lá
+5e09adbb-c6c2-4ea2-a302-10fccbd8a25c,Canh gà tứ quý,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,4e252275-e05d-5626-956a-9901ceebd9d3,Đậu ngự,Dầu -> Đậu ngự (mới)
+6dd1b2ed-973f-4408-ba52-cc50b7dfb428,Salad cá ngừ rau thơm,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,c912e005-1c07-4a90-999b-6fc8bec77ba2,Bột tẩm khô chiên giòn,Giá -> Bột tẩm khô chiên giòn
+740ca116-d2d9-4f7c-909a-8ca41b6bb6ee,Viên xúc xích trứng cút chiên,f50adee1-d0b3-4f94-a053-2f755f07afb7,Dừa,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,Dừa -> Dưa leo
+77fe9681-b41a-4628-9fe6-cdfa54e89793,Súp nấm hải sản chua cay,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+7864255f-a675-46d6-a590-a6291ec0bf24,Lẩu Thái và hoa,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+7ff46785-9ddc-43bd-bf4d-0c28e8cf331e,Cánh gà rim hạt đác,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,49bd6fd4-6cfe-4caa-8b97-d4fe62fb20b9,Gia vị thịt kho,Giá -> Gia vị thịt kho
+8510a74d-ca1b-422a-ab69-50f8cac89e54,Bò kho dưa kiệu,f50adee1-d0b3-4f94-a053-2f755f07afb7,Dừa,af1da403-e586-598a-9a5f-85a72f2d533d,Dưa kiệu,Dừa -> Dưa kiệu (mới)
+8b459fd0-cfc8-4fab-85fe-a99ee92740e7,Bún xào hải sản,84305bba-2c0c-41fd-87de-12e648c141ae,Trang trí: ngò rí,f973aeb5-3ce7-4cab-849a-fdb3a0cf7261,Ngò rí,Cần rà soát -> valid catalog item
+8c8b364f-359f-42ca-8e0c-7d6563ee6998,Lẩu sườn khoai môn,7cca63e1-202c-445a-8334-0c18bf144d9a,Sả,fdd1bd5d-7ce0-4fca-b60e-261249e7efc0,Ớt satế,Sả -> Ớt satế
+986c77dd-b541-44d4-a55b-d0d135ba2f83,Lẩu bò thảo mộc,7cca63e1-202c-445a-8334-0c18bf144d9a,Sả,fdd1bd5d-7ce0-4fca-b60e-261249e7efc0,Ớt satế,Sả -> Ớt satế
+aafb7be5-8096-4704-b0c6-c8247b2bda09,Mì Trộn Vị Thái,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+b80ac59c-1a62-4a71-8796-9d3e6f177c81,Lẩu lươn kèo nèo vị thái,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+bb3e0b59-703e-4bfc-aedf-064434add887,Sò điệp nướng ba màu,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,1d49fea2-8fe8-56b2-84cc-be219e6538e1,Đậu bo,Dầu -> Đậu bo (mới)
+caea7b71-9e93-4aba-ab1c-aff5caef14e2,Lẩu kim chi phô mai,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,6b8063cc-5e92-410c-b836-31963abcca55,Gvns lẩu kim chi,Giá -> Gvns ® lẩu kim chi
+caff95e9-35c3-4ccc-b984-fffdd07273eb,Súp măng vịt chua cay,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,6b8063cc-5e92-410c-b836-31963abcca55,Gvns lẩu kim chi,Giá -> Gvns ® lẩu kim chi
+d5489cae-2cfa-401b-9024-c0e57fee4811,Canh chua bồn bồn vị thái,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+d605e939-3cc1-4624-9d50-0f61e4528ff9,Canh tôm chua cay,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+da761f66-9b5f-40f2-a576-6b22693114f6,Lẩu kim chi chân gà,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,6b8063cc-5e92-410c-b836-31963abcca55,Gvns lẩu kim chi,Giá -> Gvns ® lẩu kim chi
+ddfb302f-c629-466f-ba86-76c245d4f32b,Thịt kho,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,49bd6fd4-6cfe-4caa-8b97-d4fe62fb20b9,Gia vị thịt kho,Giá -> Gia vị thịt kho
+e0b1670e-51e2-4430-ab12-6db255672085,Gỏi bắp bò hoa,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+e9f916e5-0ffd-4d07-99aa-518ebcd2e20b,Miến măng trộn,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,f474b5a9-07fb-46a8-9dfb-7807a751bc41,Đầu hành lá,Dầu -> Đầu hành lá
+ea2f90f7-ace5-455d-8b89-e9b1b7e394ce,Vịt om dưa cải khoai sọ,f50adee1-d0b3-4f94-a053-2f755f07afb7,Dừa,917d6122-2019-43bc-a8e1-8ccfde1de8fd,Cải chua,Dừa -> Cải chua
+ef882265-f34e-4fc8-81fc-c6548605fb60,Salad mực chiên,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu hà lan,Dầu -> Đậu hà lan
+f38b157d-bbec-41ce-b2e2-643756976d9d,Miến gà trộn,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,464cc506-7aaa-4084-a258-9cf99313b758,Gia vị lẩu thái,Giá -> Gia vị lẩu thái
+fda7c6f6-c16e-47dd-b8b2-e7599bc3de42,Gà hấp hành răm,83e4638b-ecc4-46ec-aeda-1d920a0fcfee,Dầu,f474b5a9-07fb-46a8-9dfb-7807a751bc41,Đầu hành lá,Dầu -> Đầu hành lá
+fed254ac-f0c3-4f1b-bd96-6897d3a1a509,Lẩu bò khoai cao,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,040366ff-29cf-500f-a958-de15dac03574,Gia vị lẩu bò,Giá -> Gia vị lẩu bò (mới)
+ff5c080c-2f13-4d6b-8d2f-c8c8de841354,Canh sườn bò Hàn Quốc,b56ef0a1-6a89-47de-b863-90d07b872658,Giá,040366ff-29cf-500f-a958-de15dac03574,Gia vị lẩu bò,Giá -> Gia vị lẩu bò (mới)

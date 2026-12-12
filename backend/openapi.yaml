@@ -1,0 +1,3407 @@
+openapi: 3.1.0
+info:
+  title: FridgeWise API
+  version: 1.0.0
+  description: >-
+    Design-time HTTP contract for the 25 FridgeWise screens documented in
+    docs/DATA_MODEL.md. At this revision only the health endpoints are
+    implemented by backend/src; business operations below are contract-only
+    and map to the Supabase Auth, PostgREST, Storage, or SQL RPC capabilities
+    listed in the x-fridgewise-feature-map extension. They do not claim that
+    Express routes already exist. The contract uses snake_case DTO fields to
+    match the Supabase schema. Do not add business endpoints without an
+    owning user story and a real data operation.
+  license:
+    name: UNLICENSED
+    identifier: UNLICENSED
+servers:
+  - url: /api/v1
+    description: Express API base path (currently health endpoints only)
+tags:
+  - name: Health
+    description: Public process readiness probes
+  - name: Auth
+    description: 'Login, Register, Forgot/Reset password'
+  - name: Profile
+    description: 'Hồ sơ cá nhân & đăng xuất'
+  - name: Fridges
+    description: 'Quản lý & chuyển đổi tủ lạnh'
+  - name: Inventory
+    description: 'Dashboard, thêm thủ công, chi tiết & sửa thực phẩm'
+  - name: Family
+    description: 'Quản lý gia đình & chia sẻ tủ'
+  - name: Scans
+    description: 'OCR quét hoá đơn/nhãn, sửa kết quả, xác nhận & lịch sử'
+  - name: Recipes
+    description: 'Gợi ý, tìm kiếm, chi tiết, reels, danh mục, nấu & trừ kho'
+  - name: Favorites
+    description: 'Danh mục yêu thích'
+  - name: Ingredients
+    description: 'Tìm kiếm nguyên liệu'
+  - name: Reports
+    description: 'Báo cáo chi tiêu & lãng phí'
+  - name: Settings
+    description: 'Quản lý nhắc hạn, Trung tâm cài đặt'
+x-fridgewise-contract-status: design-contract
+x-fridgewise-feature-map:
+  description: >-
+    Coverage follows the 25-screen map in docs/DATA_MODEL.md. Entries marked
+    local use Android/Supabase SDK behavior and intentionally have no custom
+    Express route. Business operations below are contract-only until matching
+    backend handlers are implemented. Existing SQL operations are identified
+    by their migration RPC names; data access remains subject to RLS.
+  screens:
+    - id: 1
+      name: Splash/session restore
+      path: /fridges/default
+      source: Supabase Auth session restore + ensure_default_fridge RPC when no fridge is active
+      status: conditional RPC
+    - id: 2
+      name: Sign in
+      path: /auth/login
+      source: Supabase Auth
+      status: contract-only
+    - id: 3
+      name: Sign up and create first fridge
+      path: /auth/register
+      source: Supabase Auth + profile/settings trigger; fridge is created when fridge_name metadata is supplied
+      status: contract-only
+    - id: 4
+      name: Forgot password
+      path: /auth/forgot-password
+      source: Supabase Auth
+      status: contract-only
+    - id: 5
+      name: Inventory dashboard
+      path: /fridges/{fridge_id}/inventory
+      source: foods + client aggregation
+      status: contract-only
+    - id: 6
+      name: Inventory search
+      path: /fridges/{fridge_id}/inventory
+      source: foods + ingredients + ingredient_aliases
+      status: contract-only
+    - id: 7
+      name: Manage and switch fridges
+      path: /fridges
+      source: fridges + user_settings + create_fridge RPC
+      status: contract-only
+    - id: 8
+      name: Family sharing
+      path: /fridges/{fridge_id}/members
+      source: fridge_members + family RPCs
+      status: contract-only
+    - id: 9
+      name: Add food manually
+      path: /fridges/{fridge_id}/inventory
+      source: add_manual_food RPC
+      status: contract-only
+    - id: 10
+      name: Food details and stock changes
+      path: /fridges/{fridge_id}/inventory/{item_id}
+      source: foods + update_food_details/mutate_food_stock RPCs
+      status: contract-only
+    - id: 11
+      name: Receipt scan
+      path: /fridges/{fridge_id}/scans
+      source: scans + receipts Storage bucket + Azure OCR (/scans/{scan_id}/process)
+      status: phase-1 contract
+    - id: 12
+      name: Product or expiry label scan
+      path: /fridges/{fridge_id}/scans
+      source: scans + scan_items + Azure OCR (/scans/{scan_id}/process)
+      status: phase-1 contract
+    - id: 13
+      name: Review OCR draft
+      path: /scans/{scan_id}
+      source: scans + scan_items + /ingredients
+      status: phase-1 contract
+    - id: 14
+      name: Confirm scan into inventory
+      path: /scans/{scan_id}/confirm
+      source: confirm_scan RPC
+      status: contract-only
+    - id: 15
+      name: Scan history
+      path: /fridges/{fridge_id}/scans
+      source: scans + scan_items
+      status: contract-only
+    - id: 16
+      name: Browse recipes
+      path: /recipes
+      source: recipes + recipe_details
+      status: contract-only
+    - id: 17
+      name: Search recipes and match ingredients
+      path: /recipes
+      source: recipes + recipe_ingredients + foods
+      status: matching logic not present
+    - id: 18
+      name: Recipe details
+      path: /recipes/{recipe_id}
+      source: recipes + recipe_details + recipe_ingredients
+      status: contract-only
+    - id: 19
+      name: Recipe reels
+      path: /reels
+      source: recipes.video_id
+      status: contract-only
+    - id: 20
+      name: Favorites
+      path: /favorites
+      source: favorites + recipes
+      status: contract-only
+    - id: 21
+      name: Recipe categories
+      path: /recipe-categories
+      source: recipes.category
+      status: contract-only
+    - id: 22
+      name: Confirm cooking
+      path: /recipes/{recipe_id}/cook
+      source: confirm_cooking RPC
+      status: contract-only
+    - id: 23
+      name: Spending and waste report
+      path: /fridges/{fridge_id}/reports
+      source: get_fridge_analytics RPC
+      status: contract-only
+    - id: 24
+      name: Expiry reminders
+      path: /settings/reminders
+      source: Android WorkManager + user_settings
+      status: local notification; preference sync contract
+    - id: 25
+      name: Settings and profile
+      path: /settings
+      source: profiles + user_settings
+      status: contract-only
+x-fridgewise-idempotency:
+  header: Idempotency-Key
+  format: Opaque string, 1-128 characters; Android should generate a UUID for each new command.
+  scope: The SQL RPC scope is user_id for create_fridge and fridge_id for fridge-scoped mutations.
+  replay: Same scope, operation, key, and normalized payload returns the stored response_payload.
+  conflict: Same key with a different payload maps to HTTP 409 / CONFLICT with reason IDEMPOTENCY_KEY_CONFLICT.
+  transaction: Idempotency record and stock/fridge side effect are committed in the same RPC transaction.
+  retention: private.idempotency_records has created_at but no expiry/cleanup policy in current migrations; retention is not yet implemented.
+  required_rpc_operations:
+    [create_fridge, add_manual_food, confirm_scan, confirm_cooking, mutate_food_stock]
+  optional_rpc_operations: []
+x-fridgewise-error-mapping:
+  description: Backend contract normalizes domain and database failures into the shared ErrorEnvelope. Raw PostgREST error bodies must not escape a future backend adapter.
+  mappings:
+    400: [VALIDATION_ERROR]
+    401: [UNAUTHORIZED]
+    403: [FORBIDDEN]
+    404: [NOT_FOUND]
+    409: [CONFLICT]
+    413: [PAYLOAD_TOO_LARGE]
+    415: [UNSUPPORTED_MEDIA_TYPE]
+    429: [RATE_LIMITED]
+    503: [SERVICE_UNAVAILABLE]
+  request_id: Generate or validate x-request-id once per request, echo it on every response, and repeat it as error.requestId.
+  direct_supabase: Android repository adapters also translate Auth, Storage, and PostgREST errors into the same app-level code/message/details model; their native HTTP response bodies are not the Express ErrorEnvelope.
+x-fridgewise-auth:
+  bearer: Supabase user access token (JWT)
+  verification: >-
+    Verify signature against Supabase project JWKS and validate issuer,
+    audience, expiry, and subject before using the user id. Never accept a
+    client-supplied user_id as identity. Enforce fridge membership/role in
+    business logic and keep PostgreSQL RLS enabled as a second boundary.
+  client_secret: The Android app may contain only the public anon/publishable key; never ship the service-role key.
+paths:
+  /health:
+    get:
+      servers:
+        - url: /
+          description: Express root liveness route
+      tags: [Health]
+      operationId: getRootLiveness
+      summary: Root liveness probe (process is up, no dependency checks)
+      security: []
+      responses:
+        '200':
+          description: Process is alive
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+              example:
+                success: true
+                data:
+                  status: ok
+                  service: fridgewise-backend
+                  timestamp: '2026-11-18T04:00:00.000Z'
+  /api/v1/health:
+    get:
+      servers: [{ url: / }]
+      tags: [Health]
+      operationId: getReadiness
+      summary: Versioned readiness probe (checks dependencies)
+      security: []
+      responses:
+        '200':
+          description: All dependencies healthy
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+              example:
+                success: true
+                data:
+                  status: ok
+                  service: fridgewise-backend
+                  version: 0.1.0
+                  environment: development
+                  uptimeSeconds: 12.34
+                  timestamp: '2026-11-18T04:00:00.000Z'
+                  checks: []
+        '503':
+          description: Readiness check failed — one or more dependencies are down
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+              example:
+                success: true
+                data:
+                  status: down
+                  service: fridgewise-backend
+                  version: 0.1.0
+                  environment: development
+                  uptimeSeconds: 12.34
+                  timestamp: '2026-11-18T04:00:00.000Z'
+                  checks:
+                    - name: database
+                      status: down
+  /health/live:
+    get:
+      tags: [Health]
+      operationId: getApiLiveness
+      summary: API liveness probe
+      security: []
+      responses:
+        '200':
+          description: Process is alive
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessEnvelope'
+              example:
+                success: true
+                data:
+                  status: ok
+                  service: fridgewise-backend
+                  timestamp: '2026-11-18T04:00:00.000Z'
+  # ---------- Auth ----------
+  /auth/login:
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: 'Đăng nhập bằng email/mật khẩu'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              email: nam@example.com
+              password: hunter2pass
+              remember_me: true
+      responses:
+        '200':
+          description: Đăng nhập thành công
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/AuthTokenResult'
+              example:
+                success: true
+                data:
+                  access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.mock
+                  refresh_token: v1.mock-refresh-token
+                  expires_in: 3600
+                  user:
+                    id: 250d2171-efb9-47c3-bbe5-54ac37ff0ad1
+                    name: Nguyễn Hoàng Nam
+                    email: nam@example.com
+                    active_fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Sai email hoặc mật khẩu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              example:
+                success: false
+                error:
+                  code: UNAUTHORIZED
+                  message: Email hoặc mật khẩu không đúng
+                  requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+  /auth/oauth/{provider}:
+    post:
+      tags: [Auth]
+      operationId: loginWithOAuth
+      summary: 'Đăng nhập bằng Google (Supabase OAuth PKCE; Facebook chưa được chốt)'
+      security: []
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [google]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [auth_code, code_verifier]
+              properties:
+                auth_code: { type: string }
+                code_verifier: { type: string }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Đăng nhập OAuth thành công (cùng shape với /auth/login)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/AuthTokenResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/register:
+    post:
+      tags: [Auth]
+      operationId: register
+      summary: 'Đăng ký tài khoản mới'
+      description: >-
+        The backend passes name and fridge_name as Supabase Auth user metadata.
+        The on_auth_user_created trigger creates the profile/settings and the
+        first OWNER fridge when fridge_name is present.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+            example:
+              fridge_name: MyFridge
+              name: Nguyễn Hoàng Nam
+              email: nam@example.com
+              password: hunter2pass
+              confirm_password: hunter2pass
+              accept_terms: true
+      responses:
+        '201':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Tạo tài khoản và tủ đầu tiên thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/RegisterResult'
+              example:
+                success: true
+                data:
+                  user:
+                    id: 250d2171-efb9-47c3-bbe5-54ac37ff0ad1
+                    name: Nguyễn Hoàng Nam
+                    email: nam@example.com
+                  active_fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Email đã được sử dụng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              example:
+                success: false
+                error:
+                  code: CONFLICT
+                  message: Email đã được sử dụng
+                  requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+  /auth/forgot-password:
+    post:
+      tags: [Auth]
+      operationId: forgotPassword
+      summary: 'Gửi liên kết đặt lại mật khẩu'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Luôn trả 200 nếu email hợp lệ về mặt định dạng (không tiết lộ email có tồn tại hay không)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/MessageResult'
+              example:
+                success: true
+                data: { message: 'Nếu email tồn tại, liên kết đặt lại đã được gửi' }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /auth/reset-password:
+    post:
+      tags: [Auth]
+      operationId: resetPassword
+      summary: 'Đặt lại mật khẩu bằng token từ liên kết'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, new_password, confirm_password]
+              properties:
+                token: { type: string }
+                new_password: { type: string, minLength: 8 }
+                confirm_password: { type: string, minLength: 8 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Đặt lại mật khẩu thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/MessageResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  # ---------- Profile ----------
+  /users/me:
+    get:
+      tags: [Profile]
+      operationId: getMyProfile
+      summary: Lấy hồ sơ của người dùng đang đăng nhập
+      x-supabase-table: profiles
+      security: [{ SupabaseBearer: [] }]
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Thông tin hồ sơ
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/Profile'
+              example:
+                success: true
+                data:
+                  id: 250d2171-efb9-47c3-bbe5-54ac37ff0ad1
+                  name: Nguyễn Hoàng Nam
+                  email: nam@example.com
+                  avatar_url: https://cdn.fridgewise.app/avatars/250d2171-efb9-47c3-bbe5-54ac37ff0ad1.jpg
+                  fridge_count: 2
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags: [Profile]
+      operationId: updateMyProfile
+      summary: Cập nhật name/avatar_url; mật khẩu thuộc Supabase Auth
+      x-supabase-table: profiles
+      security: [{ SupabaseBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              properties:
+                name: { type: string, minLength: 1, maxLength: 100 }
+                avatar_url: { type: [string, 'null'], format: uri }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Cập nhật thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/Profile'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/logout:
+    post:
+      tags: [Profile]
+      operationId: logout
+      summary: Đăng xuất qua Supabase Auth SDK
+      x-supabase-service: Supabase Auth
+      security: [{ SupabaseBearer: [] }]
+      responses:
+        '204':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Đăng xuất thành công, không có nội dung trả về
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # ---------- Fridges ----------
+  /fridges:
+    get:
+      tags: [Fridges]
+      operationId: listMyFridges
+      summary: Liệt kê tủ theo membership của user
+      x-supabase-table: fridges + fridge_members
+      security: [{ SupabaseBearer: [] }]
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách tủ kèm vai trò
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/FridgeSummary'
+              example:
+                success: true
+                data:
+                  - id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+                    name: Tủ nhà
+                    role: OWNER
+                  - id: 50d46032-15a3-40f3-a6f9-f4c11110bdc7
+                    name: Tủ công ty
+                    role: EDITOR
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [Fridges]
+      operationId: createFridge
+      summary: Tạo tủ mới qua public.create_fridge
+      x-supabase-rpc: create_fridge
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 100 }
+      responses:
+        '201':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Tạo tủ thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/CreateFridgeResult'
+              example:
+                success: true
+                data:
+                  fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+                  name: Tủ nhà
+                  role: OWNER
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /fridges/default:
+    post:
+      tags: [Fridges]
+      operationId: ensureDefaultFridge
+      summary: Ensure an authenticated user has an active default fridge
+      x-supabase-rpc: ensure_default_fridge
+      security: [{ SupabaseBearer: [] }]
+      responses:
+        '200':
+          description: Existing or newly created default fridge
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/EnsureDefaultFridgeResult'
+              example:
+                success: true
+                data:
+                  created: false
+                  fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /fridges/{fridge_id}:
+    patch:
+      tags: [Fridges]
+      operationId: renameFridge
+      summary: Đổi tên tủ; chỉ OWNER được phép
+      x-supabase-table: fridges
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              properties:
+                name: { type: string, minLength: 1, maxLength: 100 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Cập nhật thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/FridgeSummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Fridges]
+      operationId: deleteFridge
+      summary: Xoá tủ; chỉ OWNER được phép
+      x-supabase-table: fridges
+      description: >-
+        Xoá trực tiếp qua PostgREST `.delete()`; RLS policy `fridges_delete_owner`
+        trong 20261118000003_rls_and_storage_policies.sql đảm bảo chỉ OWNER thao
+        tác được. Cascade xoá fridge_members, foods, scans, scan_items,
+        stock_events, cooking_sessions theo FK ON DELETE CASCADE.
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Tủ đã bị xoá
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: 'null'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Không thể xoá khi còn ràng buộc (vd. owner cuối hoặc dữ liệu liên quan)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /object/receipts/{fridge_id}/{scan_id}/{file_name}:
+    post:
+      servers:
+        - url: https://{projectRef}.supabase.co/storage/v1
+          variables:
+            projectRef:
+              default: YOUR_SUPABASE_PROJECT_REF
+              description: Supabase project reference; use the same project as the backend.
+      tags: [Scans]
+      operationId: uploadReceiptImage
+      summary: Upload ảnh vào private receipts bucket
+      description: >-
+        This is the Supabase Storage API, not an Express endpoint. Use it to
+        upload 1..4 receipt or product-label images (JPEG, PNG, or WebP, max 10 MB
+        each) to receipts/{fridge_id}/{scan_id}/... before calling
+        POST /fridges/{fridge_id}/scans and POST /scans/{scan_id}/process. Use
+        the authenticated user's JWT and the public project anon/publishable key.
+        Never send the service-role key from Android.
+      security:
+        - SupabaseBearer: []
+          SupabaseAnonKey: []
+      parameters:
+        - name: fridge_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: scan_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: file_name
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9._-]+$' }
+        - name: x-upsert
+          in: header
+          required: false
+          description: Keep false to avoid replacing an existing scan image.
+          schema: { type: boolean, default: false }
+      requestBody:
+        required: true
+        content:
+          image/jpeg:
+            schema: { type: string, format: binary }
+          image/png:
+            schema: { type: string, format: binary }
+          image/webp:
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: >-
+            Object uploaded; include the uploaded path ({fridge_id}/{scan_id}/{file_name})
+            in scans.bill_storage_paths when creating the scan record
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  Key: { type: string }
+        '400':
+          description: Invalid upload; Supabase Storage returns its native error body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupabaseStorageError'
+        '401':
+          description: Missing or invalid Supabase access token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupabaseStorageError'
+        '403':
+          description: Authenticated user lacks writer membership for this fridge
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupabaseStorageError'
+  # ---------- Inventory ----------
+  /fridges/{fridge_id}/inventory/summary:
+    get:
+      tags: [Inventory]
+      operationId: getInventorySummary
+      summary: Tổng hợp tồn kho theo status và expiry_date
+      x-derived-from: foods; response is computed by the backend contract, not an existing SQL RPC
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Tổng quan tồn kho
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/InventorySummary'
+              example:
+                success: true
+                data:
+                  as_of_date: '2026-11-28'
+                  timezone: Asia/Ho_Chi_Minh
+                  threshold_days: 3
+                  total_items: 42
+                  stock_ok: 32
+                  use_today: 3
+                  expiring_soon: 5
+                  expired: 2
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /fridges/{fridge_id}/inventory:
+    get:
+      tags: [Inventory]
+      operationId: listInventory
+      summary: Danh sách foods của tủ; filter theo status/expiry được áp dụng ở repository/backend
+      x-supabase-table: foods
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: filter
+          in: query
+          schema:
+            type: string
+            enum: [stock_ok, use_today, expiring_soon, expired]
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách thực phẩm (phân trang theo cursor)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/InventoryItem'
+                      meta:
+                        $ref: '#/components/schemas/CursorPageMeta'
+              examples:
+                populated:
+                  $ref: '#/components/examples/InventoryPopulated'
+                empty:
+                  $ref: '#/components/examples/EmptyListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Inventory]
+      operationId: addInventoryItemManually
+      summary: Tạo lô thực phẩm và PURCHASE event cùng transaction
+      x-supabase-rpc: add_manual_food
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryItemInput'
+      responses:
+        '201':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Thêm thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ManualFoodResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /fridges/{fridge_id}/inventory/{item_id}:
+    get:
+      tags: [Inventory]
+      operationId: getInventoryItem
+      summary: Xem chi tiết food lot
+      x-supabase-table: foods
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - $ref: '#/components/parameters/ItemId'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Chi tiết thực phẩm
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/InventoryItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Inventory]
+      operationId: updateInventoryItem
+      summary: Sửa metadata lô; thay đổi số lượng phải dùng /stock
+      x-supabase-rpc: update_food_details
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - $ref: '#/components/parameters/ItemId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryItemUpdate'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Cập nhật thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/FoodMetadataUpdateResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /fridges/{fridge_id}/inventory/{item_id}/stock:
+    post:
+      tags: [Inventory]
+      operationId: mutateInventoryStock
+      summary: Ghi biến động tồn kho; không xoá cứng food hoặc ledger
+      x-supabase-rpc: mutate_food_stock
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - $ref: '#/components/parameters/ItemId'
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, delta_qty_display]
+              properties:
+                action: { type: string, enum: [CONSUME, DISCARD, ADJUSTMENT_IN, ADJUSTMENT_OUT] }
+                delta_qty_display: { type: number, exclusiveMinimum: 0 }
+                reason: { type: [string, 'null'] }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Tồn kho và stock_events đã cập nhật atomically
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/StockMutationResult'
+              example:
+                success: true
+                data:
+                  food_id: 250d2171-efb9-47c3-bbe5-54ac37ff0ad1
+                  qty_display: 0
+                  status: DISCARDED
+                  qty_base: null
+                  stock_event_id: b3ab8432-72e6-43f8-aa67-e2f7243d7c37
+                  delta_value_vnd: 12000
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Vi phạm idempotency key hoặc trạng thái tồn kho không hợp lệ (INSUFFICIENT_STOCK / FOOD_NOT_ACTIVE / CANNOT_ADJUST_DISCARDED_LOT)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  # ---------- Family ----------
+  /fridges/{fridge_id}/members:
+    get:
+      tags: [Family]
+      operationId: listFridgeMembers
+      summary: Danh sách thành viên; email không được trả về
+      x-supabase-rpc: get_fridge_members
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách thành viên
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/FridgeMember'
+              example:
+                success: true
+                data:
+                  - user_id: 250d2171-efb9-47c3-bbe5-54ac37ff0ad1
+                    name: Nguyễn Hoàng Nam
+                    avatar_url: null
+                    role: OWNER
+                    joined_at: '2026-11-18T04:00:00Z'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /fridges/join:
+    post:
+      tags: [Family]
+      operationId: joinFridgeByInviteCode
+      summary: Tham gia tủ qua public.join_fridge_by_invite_code
+      x-supabase-rpc: join_fridge_by_invite_code
+      security: [{ SupabaseBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [invite_code]
+              properties:
+                invite_code: { type: string, minLength: 6, maxLength: 16 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: JOINED or ALREADY_MEMBER result; invalid and rate-limited RPC statuses are normalized by the backend
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/JoinFridgeResult'
+              example:
+                success: true
+                data:
+                  status: JOINED
+                  fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+                  name: Tủ nhà
+                  role: EDITOR
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+            Retry-After:
+              description: Số giây còn lại trong cửa sổ rate-limit (vd. 900 = 15 phút)
+              schema: { type: integer, minimum: 1 }
+          description: Đã vượt ngưỡng thử mã mời sai; thử lại sau thời gian giới hạn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              example:
+                success: false
+                error:
+                  code: RATE_LIMITED
+                  message: Too many invite code attempts
+                  requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+  /fridges/{fridge_id}/members/{user_id}:
+    patch:
+      tags: [Family]
+      operationId: updateFridgeMemberRole
+      summary: Đổi vai trò thành viên; chỉ OWNER được phép
+      x-supabase-rpc: update_fridge_member_role
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - name: user_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role]
+              properties:
+                role: { type: string, enum: [OWNER, EDITOR, VIEWER] }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Vai trò đã cập nhật
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/FridgeMember'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Vi phạm ràng buộc owner — không thể hạ OWNER cuối cùng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+    delete:
+      tags: [Family]
+      operationId: removeOrLeaveFridge
+      summary: OWNER xoá thành viên hoặc người dùng tự rời tủ
+      x-supabase-rpc: remove_or_leave_fridge
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - name: user_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Thành viên đã được gỡ; owner cuối cùng không thể rời tủ
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: 'null'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Owner cuối cùng không thể rời tủ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  # ---------- Scans (OCR) ----------
+  /fridges/{fridge_id}/scans:
+    get:
+      tags: [Scans]
+      operationId: listScanHistory
+      summary: Lịch sử scan theo tủ (created_at DESC, id DESC)
+      description: >-
+        Trả về danh sách scan theo thứ tự created_at DESC, id DESC với cursor
+        pagination và tùy chọn lọc theo trạng thái.
+      x-supabase-table: scans
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [UPLOADED, PROCESSING, NEEDS_REVIEW, CONFIRMED, FAILED, CANCELLED]
+        - name: cursor
+          in: query
+          description: Opaque cursor returned by meta.next_cursor for created_at DESC, id DESC pagination.
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách lần quét
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/ScanRecord'
+                      meta:
+                        $ref: '#/components/schemas/CursorPageMeta'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Scans]
+      operationId: createScan
+      summary: Tạo scan record sau khi upload 1..4 ảnh vào private Storage bucket receipts
+      description: >-
+        Registers a scan draft in UPLOADED status after the client uploads 1..4
+        receipt or label images into private bucket receipts/{fridge_id}/{id}/...
+        using the user's JWT. Client generates the scan id (UUID) before uploading
+        and passes all uploaded paths in bill_storage_paths. Follow up with
+        POST /scans/{scan_id}/process to run OCR extraction, deterministic audit,
+        and catalog matching.
+      x-supabase-table: scans
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, source_type, bill_storage_paths]
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: Client-generated UUID, dùng làm {scan_id} trong Storage path receipts/{fridge_id}/{scan_id}/...
+                source_type:
+                  type: string
+                  enum: [RECEIPT, EXPIRY_LABEL, PRODUCT_LABEL]
+                bill_storage_paths:
+                  type: array
+                  minItems: 1
+                  maxItems: 4
+                  items:
+                    type: string
+                    minLength: 1
+                  description: >-
+                    1..4 Storage object paths ordered by page. Each path must match
+                    ^{fridge_id}/{scan_id}/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$ (case-insensitive).
+                bill_storage_path:
+                  type: [string, 'null']
+                  deprecated: true
+                  description: >-
+                    Optional/deprecated backward-compatible mirror of bill_storage_paths[0].
+                    Server mirrors bill_storage_paths[0] into bill_storage_path automatically.
+      responses:
+        '201':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Scan record created in UPLOADED status; call POST /scans/{scan_id}/process next
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ScanRecord'
+              example:
+                success: true
+                data:
+                  id: 8ec086a0-d4ac-4802-99a1-02ed3d2b51bb
+                  fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+                  status: UPLOADED
+                  source_type: RECEIPT
+                  bill_storage_path: 88ea1fa1-d04d-472b-9138-0600b2ffcae2/8ec086a0-d4ac-4802-99a1-02ed3d2b51bb/page_01.jpg
+                  bill_storage_paths:
+                    - 88ea1fa1-d04d-472b-9138-0600b2ffcae2/8ec086a0-d4ac-4802-99a1-02ed3d2b51bb/page_01.jpg
+                  merchant: null
+                  purchased_at: null
+                  receipt_subtotal_vnd: null
+                  receipt_discount_vnd: null
+                  receipt_line_total_vnd: null
+                  receipt_total_vnd: null
+                  ocr_version: null
+                  error_message: null
+                  confirmed_at: null
+                  created_at: '2026-11-25T15:00:00Z'
+        '400':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: source_type, id hoặc bill_storage_paths không hợp lệ (ví dụ INVALID_STORAGE_PATH)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              example:
+                success: false
+                error:
+                  code: VALIDATION_ERROR
+                  message: Đường dẫn ảnh hóa đơn không hợp lệ
+                  details:
+                    reason: INVALID_STORAGE_PATH
+                  requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /fridges/{fridge_id}/invite-code:
+    get:
+      tags: [Family]
+      operationId: getFridgeInviteCode
+      summary: Lấy mã mời; chỉ OWNER được phép
+      x-supabase-rpc: get_fridge_invite_code
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Mã mời đang hoạt động
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/GetInviteCodeResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Family]
+      operationId: rotateFridgeInviteCode
+      summary: Xoay mã mời; chỉ OWNER được phép
+      x-supabase-rpc: rotate_fridge_invite_code
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ttl_days: { type: integer, minimum: 1, maximum: 30, default: 7 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Mã mời mới đã phát hành
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/RotateInviteCodeResult'
+              example:
+                success: true
+                data:
+                  fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+                  invite_code: ABCD2345
+                  expires_at: '2026-11-26T04:00:00Z'
+                  rotated_at: '2026-11-19T04:00:00Z'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /scans/{scan_id}/process:
+    post:
+      tags: [Scans]
+      operationId: processScan
+      summary: Chạy OCR, kiểm toán deterministic và khớp catalog cho bản nháp scan
+      description: >-
+        Enforces per-fridge 24h OCR quota, atomically transitions scans.status from
+        UPLOADED or FAILED to PROCESSING, downloads 1..4 images from Storage,
+        runs Azure Document Intelligence OCR (ocr-model), applies OcrAuditService and
+        OcrCatalogMatcherService, replaces any prior scan_items on retry, and
+        returns ScanReviewResult (NEEDS_REVIEW, or FAILED with NO_ITEMS_DETECTED
+        when 0 lines are detected).
+      x-supabase-table: scans + scan_items
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ScanId'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Xử lý OCR hoàn tất (NEEDS_REVIEW hoặc FAILED với NO_ITEMS_DETECTED)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ScanReviewResult'
+              examples:
+                needs_review:
+                  $ref: '#/components/examples/ScanReviewDraft'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Scan đang PROCESSING hoặc không ở trạng thái cho phép xử lý (SCAN_ALREADY_PROCESSING / SCAN_INVALID_STATUS)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /scans/{scan_id}:
+    get:
+      tags: [Scans]
+      operationId: getScan
+      summary: Lấy trạng thái scan, tổng hợp 3 tầng và các scan_items cần review
+      x-supabase-table: scans + scan_items
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ScanId'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Chi tiết bản nháp quét
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ScanReviewResult'
+              examples:
+                needs_review:
+                  $ref: '#/components/examples/ScanReviewDraft'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /scans/{scan_id}/items/{item_id}:
+    patch:
+      tags: [Scans]
+      operationId: updateScanItem
+      summary: Sửa scan_item khi scan ở trạng thái NEEDS_REVIEW
+      description: >-
+        Chấp nhận partial patch hoặc full editable snapshot (null xóa rõ ràng
+        ingredient_id, expiry_date hoặc skip_reason). Server tính lại qty_base,
+        base_unit, conversion_status, match_status và cập nhật scans.receipt_line_total_vnd.
+        Khi chuyển sang APPROVED/PENDING tự xóa skip_reason = null.
+      x-supabase-table: scan_items
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ScanId'
+        - name: item_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScanItemReviewInput'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Cập nhật dòng thành công, tổng tiền và quy đổi đơn vị được tính lại
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ScanItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Scan không ở trạng thái NEEDS_REVIEW, không thể sửa item (SCAN_INVALID_STATUS / SCAN_ALREADY_CONFIRMED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /scans/{scan_id}/confirm:
+    post:
+      tags: [Scans]
+      operationId: confirmScan
+      summary: Xác nhận scan và tạo foods/stock_events atomically
+      x-supabase-rpc: confirm_scan
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ScanId'
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/IdempotencyKey'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Lưu thành công, các món xuất hiện trong tồn kho
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ConfirmScanResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Scan đã CONFIRMED, sai trạng thái, còn pending items, hoặc xung đột idempotency key (SCAN_ALREADY_CONFIRMED / SCAN_INVALID_STATUS / SCAN_HAS_PENDING_ITEMS / IDEMPOTENCY_KEY_CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /scans/{scan_id}/cancel:
+    post:
+      tags: [Scans]
+      operationId: cancelScan
+      summary: Hủy bản nháp scan chưa xác nhận
+      description: >-
+        Chuyển scans.status từ UPLOADED, NEEDS_REVIEW hoặc FAILED sang CANCELLED.
+        Từ chối 409 CONFLICT nếu scan đang PROCESSING hoặc đã CONFIRMED.
+      x-supabase-table: scans
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/ScanId'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Hủy scan thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ScanRecord'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Scan đang PROCESSING hoặc đã CONFIRMED, không thể hủy (SCAN_INVALID_STATUS / SCAN_ALREADY_CONFIRMED)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+
+  # ---------- Recipes ----------
+  /recipes/suggestions:
+    get:
+      tags: [Recipes]
+      operationId: getRecipeSuggestions
+      summary: Gợi ý recipes dựa trên inventory; matching logic chưa có trong repo
+      x-data-source: recipes + recipe_ingredients + foods
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - name: fridge_id
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+        - name: based_on_ingredient_id
+          in: query
+          description: Lọc gợi ý tập trung vào món dùng nguyên liệu này (khi mở từ một món trong tủ)
+          schema: { type: string, format: uuid }
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách món ưu tiên theo mức độ khớp nguyên liệu
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/RecipeCard'
+                      meta:
+                        $ref: '#/components/schemas/CursorPageMeta'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /recipes:
+    get:
+      tags: [Recipes]
+      operationId: searchRecipes
+      summary: Tìm và lọc recipes theo search_text, method, category
+      x-supabase-table: recipes
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: method
+          in: query
+          description: Cách nấu (hấp, chiên, luộc, ...)
+          schema: { type: string }
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách công thức khớp bộ lọc
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/RecipeCard'
+                      meta:
+                        $ref: '#/components/schemas/CursorPageMeta'
+              examples:
+                populated:
+                  $ref: '#/components/examples/RecipeList'
+                empty:
+                  $ref: '#/components/examples/RecipeListEmpty'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /recipe-categories:
+    get:
+      tags: [Recipes]
+      operationId: listRecipeCategories
+      summary: Danh mục category lấy từ recipes; hiện chưa có bảng category riêng
+      x-supabase-table: recipes
+      security: [{ SupabaseBearer: [] }]
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách danh mục
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/RecipeCategoryResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /recipes/{recipe_id}:
+    get:
+      tags: [Recipes]
+      operationId: getRecipeDetail
+      summary: Chi tiết recipe và nguyên liệu; tồn kho đối chiếu trong backend/repository
+      x-supabase-tables: [recipes, recipe_details, recipe_ingredients, foods]
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/RecipeId'
+        - name: fridge_id
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Chi tiết công thức
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/RecipeDetail'
+              examples:
+                recipe_detail:
+                  $ref: '#/components/examples/RecipeDetailFixture'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /recipes/{recipe_id}/cook:
+    post:
+      tags: [Recipes]
+      operationId: cookRecipeAndDeductStock
+      summary: Tạo cooking_session và trừ kho atomically qua public.confirm_cooking
+      x-supabase-rpc: confirm_cooking
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/RecipeId'
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fridge_id, servings, items]
+              properties:
+                fridge_id: { type: string, format: uuid }
+                servings: { type: integer, minimum: 1 }
+                items:
+                  type: array
+                  minItems: 1
+                  items:
+                    $ref: '#/components/schemas/CookingItem'
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Trừ kho thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/ConfirmCookingResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Nguyên liệu không đủ hoặc stock đã đổi; retry sau khi refresh với key mới
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+              examples:
+                insufficient_stock:
+                  value:
+                    success: false
+                    error:
+                      code: CONFLICT
+                      message: Nguyên liệu không đủ để thực hiện món này
+                      details: { reason: INSUFFICIENT_STOCK }
+                      requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+                idempotency_conflict:
+                  $ref: '#/components/examples/IdempotencyConflict'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /reels:
+    get:
+      tags: [Recipes]
+      operationId: listReels
+      summary: Recipes có video_id
+      x-supabase-table: recipes
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách video, phân trang theo cursor
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/RecipeCard'
+                      meta:
+                        $ref: '#/components/schemas/CursorPageMeta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # ---------- Favorites ----------
+  /favorites:
+    get:
+      tags: [Favorites]
+      operationId: listFavoriteRecipes
+      summary: Liệt kê favorites của người dùng
+      x-supabase-table: favorites + recipes
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách món đã thích
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/RecipeCard'
+                      meta:
+                        $ref: '#/components/schemas/CursorPageMeta'
+              examples:
+                empty:
+                  $ref: '#/components/examples/EmptyListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [Favorites]
+      operationId: addFavoriteRecipe
+      summary: Thêm favorite; thao tác insert có conflict khi đã tồn tại
+      x-supabase-table: favorites
+      security: [{ SupabaseBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recipe_id]
+              properties:
+                recipe_id: { type: string, format: uuid }
+      responses:
+        '201':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Đã thêm vào yêu thích
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/FavoriteResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /favorites/{recipe_id}:
+    delete:
+      tags: [Favorites]
+      operationId: removeFavoriteRecipe
+      summary: Xoá favorite; không xoá recipe
+      x-supabase-table: favorites
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/RecipeId'
+      responses:
+        '204':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Bỏ thích thành công
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ---------- Ingredients ----------
+  /ingredients:
+    get:
+      tags: [Ingredients]
+      operationId: searchIngredients
+      summary: Tìm ingredient theo search_text/category
+      description: >-
+        Thiết kế tham chiếu cho Android F21 (đọc trực tiếp qua Supabase PostgREST) và
+        Express route `GET /api/v1/ingredients` cho bộ chọn OCR Review.
+      externalDocs:
+        url: ../docs/contracts/F21_INGREDIENT_CATALOG.md
+      x-supabase-tables: [ingredients, ingredient_aliases, recipe_ingredients]
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - name: q
+          in: query
+          description: Chuỗi tìm kiếm nguyên liệu (hỗ trợ tiếng Việt có dấu và không dấu).
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 15 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Danh sách nguyên liệu khớp tìm kiếm xếp theo exact -> prefix -> trigram/BM25 và recipe_count DESC
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/IngredientOption'
+              examples:
+                populated:
+                  summary: Ingredient search matches
+                  value:
+                    success: true
+                    data:
+                      - id: acbb1910-8d94-4a28-aab4-5a5af1b4cc20
+                        name: Cà chua
+                        category: Rau củ
+                        base_unit: g
+                        recipe_count: 33
+                empty:
+                  summary: Empty ingredient search result
+                  value:
+                    success: true
+                    data: []
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  # ---------- Reports ----------
+  /fridges/{fridge_id}/reports:
+    get:
+      tags: [Reports]
+      operationId: getSpendingWasteReport
+      summary: Báo cáo theo tháng qua public.get_fridge_analytics
+      x-supabase-rpc: get_fridge_analytics
+      security: [{ SupabaseBearer: [] }]
+      parameters:
+        - $ref: '#/components/parameters/FridgeId'
+        - name: month
+          in: query
+          required: false
+          description: 'Định dạng YYYY-MM. Bỏ trống để lấy báo cáo tất cả thời gian (hoặc dùng from_ts/to_ts).'
+          schema:
+            type: string
+            pattern: '^\d{4}-(0[1-9]|1[0-2])$'
+        - name: from_ts
+          in: query
+          required: false
+          description: 'ISO timestamp bắt đầu khoảng thời gian (khớp p_from_ts); bỏ qua nếu dùng month.'
+          schema:
+            type: string
+            format: date-time
+        - name: to_ts
+          in: query
+          required: false
+          description: 'ISO timestamp kết thúc khoảng thời gian (khớp p_to_ts); bỏ qua nếu dùng month.'
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Số liệu chi tiêu và lãng phí của tháng được chọn
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/AnalyticsReport'
+              example:
+                success: true
+                data:
+                  fridge_id: '550e8400-e29b-41d4-a716-446655440000'
+                  total_purchased_vnd: 1850000
+                  total_consumed_vnd: 1240000
+                  total_discarded_vnd: 230000
+                  active_expired_value_vnd: 80000
+                  as_of_date: '2026-11-19'
+                  lot_summary:
+                    total_active_lots: 42
+                    expiring_soon_lots: 5
+                    expired_active_lots: 2
+                    no_expiry_lots: 4
+                  category_distribution:
+                    - category: Rau củ
+                      lot_count: 10
+                      active_lot_count: 8
+                      total_value_vnd: 420000
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  # ---------- Settings ----------
+  /settings:
+    get:
+      tags: [Settings]
+      operationId: getSettings
+      summary: Hồ sơ đồng bộ và tuỳ chọn nhắc hạn
+      security: [{ SupabaseBearer: [] }]
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Cài đặt hiện tại
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/UserSettings'
+              example:
+                success: true
+                data:
+                  user_id: 250d2171-efb9-47c3-bbe5-54ac37ff0ad1
+                  expiry_reminder_enabled: true
+                  reminder_lead_days: 3
+                  quiet_hours_start: '20:00:00'
+                  quiet_hours_end: '08:00:00'
+                  timezone: Asia/Ho_Chi_Minh
+                  active_fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags: [Settings]
+      operationId: updateSettings
+      summary: Cập nhật cấu hình đã có trong user_settings
+      security: [{ SupabaseBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              properties:
+                expiry_reminder_enabled: { type: boolean }
+                reminder_lead_days: { type: integer, enum: [3, 5, 7] }
+                quiet_hours_start: { type: string, pattern: '^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$' }
+                quiet_hours_end: { type: string, pattern: '^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$' }
+                timezone: { type: string, minLength: 1 }
+                active_fridge_id: { type: [string, 'null'], format: uuid }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Cập nhật thành công, áp dụng ngay
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/UserSettings'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /settings/reminders:
+    patch:
+      tags: [Settings]
+      operationId: updateReminderSettings
+      summary: Cập nhật nhắc hạn và lịch yên lặng
+      security: [{ SupabaseBearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expiry_reminder_enabled]
+              properties:
+                expiry_reminder_enabled: { type: boolean }
+                reminder_lead_days: { type: integer, enum: [3, 5, 7] }
+                quiet_hours_start: { type: string, pattern: '^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$' }
+                quiet_hours_end: { type: string, pattern: '^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$' }
+                timezone: { type: string, minLength: 1 }
+      responses:
+        '200':
+          headers:
+            x-request-id:
+              $ref: '#/components/headers/RequestId'
+          description: Cập nhật trạng thái nhắc hạn thành công
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/SuccessEnvelope'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/UserSettings'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+components:
+  examples:
+    IdempotencyConflict:
+      summary: Same idempotency key was reused with a changed payload
+      value:
+        success: false
+        error:
+          code: CONFLICT
+          message: The request conflicts with the current resource state
+          details: { reason: IDEMPOTENCY_KEY_CONFLICT }
+          requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    InventoryPopulated:
+      summary: Inventory content fixture for the Android UI
+      value:
+        success: true
+        data:
+          - id: 07bfcd1c-e9f1-4d9d-92c5-cb05762b7d21
+            fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+            ingredient_id: acbb1910-8d94-4a28-aab4-5a5af1b4cc20
+            name: Cà chua
+            fallback_category: Rau củ
+            location: FRIDGE
+            initial_qty_display: 5
+            qty_display: 3
+            unit_display: quả
+            qty_base: 450
+            base_unit: g
+            conversion_status: ESTIMATED
+            expiry_date: '2026-11-21'
+            expiry_source: USER_INPUT
+            purchased_at: '2026-11-18T04:00:00Z'
+            price_vnd: 25000
+            status: ACTIVE
+        meta: { next_cursor: null }
+    EmptyListResponse:
+      summary: Empty-state fixture for the Android UI
+      value: { success: true, data: [], meta: { next_cursor: null } }
+    RecipeList:
+      summary: Recipe browse fixture for the Android UI
+      value:
+        success: true
+        data:
+          - id: 46208a76-3c4a-4ec3-b547-134815b53126
+            name: Trứng chiên cà chua
+            slug: trung-chien-ca-chua
+            description: Món đơn giản cho bữa sáng
+            image_url: https://cdn.fridgewise.app/recipes/trung-chien-ca-chua.jpg
+            category: Món mặn
+            method: Chiên
+            video_id: null
+            video_provider: null
+        meta: { next_cursor: null }
+    RecipeListEmpty:
+      summary: Empty-state fixture for recipe search
+      value: { success: true, data: [], meta: { next_cursor: null } }
+    ScanReviewDraft:
+      summary: Phase 1 OCR review draft fixture matching ScanReviewResult
+      value:
+        success: true
+        data:
+          id: 8ec086a0-d4ac-4802-99a1-02ed3d2b51bb
+          fridge_id: 88ea1fa1-d04d-472b-9138-0600b2ffcae2
+          source_type: RECEIPT
+          status: NEEDS_REVIEW
+          bill_storage_path: 88ea1fa1-d04d-472b-9138-0600b2ffcae2/8ec086a0-d4ac-4802-99a1-02ed3d2b51bb/page_01.jpg
+          bill_storage_paths:
+            - 88ea1fa1-d04d-472b-9138-0600b2ffcae2/8ec086a0-d4ac-4802-99a1-02ed3d2b51bb/page_01.jpg
+          merchant: Bách hóa XANH
+          purchased_at: '2026-11-20T00:00:00Z'
+          receipt_subtotal_vnd: 146104
+          receipt_discount_vnd: 0
+          receipt_line_total_vnd: 146104
+          receipt_total_vnd: 146104
+          reconciliation_delta_vnd: 0
+          ocr_version: azure:prebuilt-receipt
+          error_message: null
+          confirmed_at: null
+          created_at: '2026-11-25T15:00:00Z'
+          summary:
+            total_items: 6
+            pending_count: 1
+            approved_count: 3
+            skipped_count: 2
+          items:
+            - id: 3f9a1c10-5c1f-4d1c-8c1e-001122334455
+              line_number: 1
+              ingredient_id: 82de1a34-cd5f-497a-b5c8-95570fe5a6f6
+              ingredient_name: Thịt ba chỉ heo
+              raw_name: Thịt ba chỉ heo (NK)
+              name: Thịt ba chỉ heo
+              qty_display: 0.356
+              unit_display: kg
+              qty_base: 356
+              base_unit: g
+              conversion_status: EXACT
+              expiry_date: null
+              expiry_source: NONE
+              purchased_at: '2026-11-20T00:00:00Z'
+              location: FRIDGE
+              unit_price_vnd: 159000
+              price_vnd: 56604
+              source_type: RECEIPT
+              match_status: AUTO_MATCHED
+              review_status: APPROVED
+              skip_reason: null
+              audit_flags: []
+              confidence_score: 0.95
+    RecipeDetailFixture:
+      summary: Recipe detail fixture including ingredient availability states
+      value:
+        success: true
+        data:
+          id: 46208a76-3c4a-4ec3-b547-134815b53126
+          name: Trứng chiên cà chua
+          slug: trung-chien-ca-chua
+          category: Món mặn
+          method: Chiên
+          servings: 2
+          time_minutes: 15
+          difficulty: Dễ
+          preparation: Sơ chế cà chua và trứng.
+          instructions: [{ step: 1, text: Đánh trứng. }, { step: 2, text: Chiên cùng cà chua. }]
+          ingredients:
+            - id: 11111111-1111-4111-8111-111111111111
+              ingredient_id: acbb1910-8d94-4a28-aab4-5a5af1b4cc20
+              name: Cà chua
+              step_group: null
+              sort_order: 1
+              quantity_text: 2 quả
+              conversion_status: ESTIMATED
+              is_estimate: false
+              availability: AVAILABLE
+            - id: 22222222-2222-4222-8222-222222222222
+              ingredient_id: 739bdb9a-08d9-40fb-ae5c-c13d6778c2bf
+              name: Trứng gà
+              step_group: null
+              sort_order: 2
+              quantity_text: 2 quả
+              conversion_status: UNKNOWN
+              is_estimate: false
+              availability: MISSING
+  securitySchemes:
+    SupabaseBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase user access token. Verify JWT claims on backend; service-role credentials are server-only.
+    SupabaseAnonKey:
+      type: apiKey
+      in: header
+      name: apikey
+      description: Public anon/publishable project key only; never a service-role key.
+  parameters:
+    FridgeId:
+      name: fridge_id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ItemId:
+      name: item_id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    ScanId:
+      name: scan_id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    RecipeId:
+      name: recipe_id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  headers:
+    RequestId:
+      description: Correlation ID echoed by the server; also included in error.error.requestId.
+      schema:
+        type: string
+        pattern: '^[A-Za-z0-9._-]{1,128}$'
+  responses:
+    BadRequest:
+      description: Invalid JSON, request shape, query, or path parameter
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: VALIDATION_ERROR
+              message: Request validation failed
+              details:
+                - location: body
+                  path: name
+                  message: Required
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    Unauthorized:
+      description: Missing, invalid, expired, or unverifiable access token
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: UNAUTHORIZED
+              message: Authentication required
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    Forbidden:
+      description: Authenticated user lacks permission for the resource
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: FORBIDDEN
+              message: You do not have permission to perform this action
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    NotFound:
+      description: The requested resource does not exist, or is not visible to this user
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: NOT_FOUND
+              message: The requested resource was not found
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    Conflict:
+      description: Business state, concurrency, or idempotency conflict
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: CONFLICT
+              message: The request conflicts with the current resource state
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    PayloadTooLarge:
+      description: Uploaded receipt or label image exceeds the 10 MB limit
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: PAYLOAD_TOO_LARGE
+              message: Receipt image exceeds maximum allowed size of 10 MB
+              details:
+                reason: IMAGE_TOO_LARGE
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    UnsupportedMediaType:
+      description: Image binary magic bytes do not match JPEG, PNG, or WebP
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: UNSUPPORTED_MEDIA_TYPE
+              message: Image must be JPEG, PNG, or WebP
+              details:
+                reason: UNSUPPORTED_IMAGE_FORMAT
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    RateLimited:
+      description: Per-fridge 24h OCR quota exceeded
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: RATE_LIMITED
+              message: Daily OCR scan quota exceeded for this fridge
+              details:
+                reason: SCAN_DAILY_QUOTA_EXCEEDED
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+    ServiceUnavailable:
+      description: Upstream OCR provider unavailable, timed out, or unconfigured
+      headers:
+        x-request-id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            success: false
+            error:
+              code: SERVICE_UNAVAILABLE
+              message: OCR provider is currently unavailable
+              details:
+                reason: OCR_PROVIDER_UNAVAILABLE
+              requestId: req_01JCV5M2K8J8Q6X7P4Z3N1A0BC
+  schemas:
+    SupabaseStorageError:
+      type: object
+      description: Native Supabase Storage error body; Android repository maps it into the shared app error model.
+      additionalProperties: true
+    SuccessEnvelope:
+      type: object
+      required: [success, data]
+      properties:
+        success:
+          const: true
+        data: {}
+        meta:
+          type: object
+          additionalProperties: true
+    ErrorEnvelope:
+      type: object
+      required: [success, error]
+      properties:
+        success:
+          const: false
+        error:
+          $ref: '#/components/schemas/ApiError'
+    ApiError:
+      type: object
+      required: [code, message, requestId]
+      properties:
+        code:
+          type: string
+          enum:
+            - VALIDATION_ERROR
+            - UNAUTHORIZED
+            - FORBIDDEN
+            - NOT_FOUND
+            - CONFLICT
+            - PAYLOAD_TOO_LARGE
+            - UNSUPPORTED_MEDIA_TYPE
+            - RATE_LIMITED
+            - INTERNAL_ERROR
+            - SERVICE_UNAVAILABLE
+        message:
+          type: string
+        details: {}
+        requestId:
+          type: string
+          pattern: '^[A-Za-z0-9._-]{1,128}$'
+    CursorPageMeta:
+      type: object
+      description: Optional common cursor metadata; include only for approved paginated routes.
+      required: [next_cursor]
+      properties:
+        next_cursor:
+          type: [string, 'null']
+    IdempotencyKey:
+      type: string
+      minLength: 1
+      maxLength: 128
+      description: >-
+        Opaque key scoped to user and operation. For stock/RPC mutations it is
+        passed to the matching SQL function. Same key and payload replays the
+        stored result; same key with a different payload returns 409 with
+        reason IDEMPOTENCY_KEY_CONFLICT. Retry with the same key after a timeout.
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 8 }
+        remember_me: { type: boolean, default: false }
+    RegisterRequest:
+      type: object
+      required: [name, fridge_name, email, password, confirm_password, accept_terms]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 100 }
+        fridge_name: { type: string, minLength: 1, maxLength: 100 }
+        email: { type: string, format: email }
+        password: { type: string, minLength: 8 }
+        confirm_password: { type: string, minLength: 8 }
+        accept_terms: { type: boolean, const: true }
+    InventoryItemInput:
+      type: object
+      required: [name, qty_display, unit_display]
+      properties:
+        ingredient_id: { type: [string, 'null'], format: uuid }
+        name: { type: string, minLength: 1, maxLength: 255 }
+        raw_name: { type: [string, 'null'] }
+        fallback_category: { type: string, default: Khác }
+        location: { type: string, enum: [FRIDGE, FREEZER, PANTRY], default: FRIDGE }
+        qty_display: { type: number, exclusiveMinimum: 0 }
+        unit_display: { type: string, minLength: 1 }
+        expiry_date: { type: [string, 'null'], format: date }
+        expiry_source: { type: string, enum: [LABEL, USER_INPUT, ESTIMATED, NONE] }
+        purchased_at: { type: string, format: date-time }
+        unit_price_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        price_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+      description: >-
+        Payload for add_manual_food. The database derives qty_base,
+        base_unit, conversion_status, source_type, and status; clients must not
+        submit those server-owned values.
+    InventoryItemUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        name: { type: string, minLength: 1, maxLength: 255 }
+        location: { type: string, enum: [FRIDGE, FREEZER, PANTRY] }
+        expiry_date: { type: [string, 'null'], format: date }
+        clear_expiry: { type: boolean, default: false }
+        expiry_source: { type: string, enum: [LABEL, USER_INPUT, ESTIMATED, NONE] }
+        ingredient_id: { type: [string, 'null'], format: uuid }
+        clear_ingredient: { type: boolean, default: false }
+        fallback_category: { type: string, minLength: 1 }
+      description: >-
+        Maps to update_food_details. Use clear_expiry or clear_ingredient to
+        explicitly clear nullable values; omitted values leave the database value unchanged.
+    ScanItemReviewInput:
+      type: object
+      minProperties: 1
+      properties:
+        ingredient_id: { type: [string, 'null'], format: uuid }
+        name: { type: string, minLength: 1 }
+        qty_display: { type: [number, 'null'], exclusiveMinimum: 0 }
+        unit_display: { type: [string, 'null'] }
+        expiry_date: { type: [string, 'null'], format: date }
+        expiry_source: { type: string, enum: [LABEL, USER_INPUT, ESTIMATED, NONE] }
+        purchased_at: { type: [string, 'null'], format: date-time }
+        location: { type: string, enum: [FRIDGE, FREEZER, PANTRY] }
+        unit_price_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        price_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        review_status: { type: string, enum: [PENDING, APPROVED, SKIPPED] }
+        skip_reason:
+          type: [string, 'null']
+          enum: [NON_FOOD, BAG_OR_FEE, DISCOUNT_LINE, USER_SKIPPED, null]
+      description: >-
+        Editable while scans.status = NEEDS_REVIEW. Accepts either a partial patch
+        or a full editable snapshot; explicit null clears ingredient_id,
+        expiry_date, or skip_reason. Restoring to PENDING or APPROVED clears
+        skip_reason to null automatically.
+    CookingItem:
+      oneOf:
+        - type: object
+          required: [food_id, qty_display]
+          properties:
+            food_id: { type: string, format: uuid }
+            qty_display: { type: number, exclusiveMinimum: 0 }
+        - type: object
+          required: [ingredient_id, qty_base, base_unit]
+          properties:
+            ingredient_id: { type: string, format: uuid }
+            qty_base: { type: number, exclusiveMinimum: 0 }
+            base_unit: { type: string, enum: [g, ml, pcs] }
+    FridgeMember:
+      type: object
+      required: [user_id, name, role, joined_at]
+      properties:
+        user_id: { type: string, format: uuid }
+        name: { type: string }
+        avatar_url: { type: [string, 'null'], format: uri }
+        role: { type: string, enum: [OWNER, EDITOR, VIEWER] }
+        joined_at: { type: string, format: date-time }
+    AuthTokenResult:
+      type: object
+      required: [access_token, refresh_token, expires_in, user]
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        expires_in: { type: integer, minimum: 1 }
+        user:
+          type: object
+          required: [id, name, email]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            email: { type: string, format: email }
+            active_fridge_id: { type: [string, 'null'], format: uuid }
+    Profile:
+      type: object
+      required: [id, name, email]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        email: { type: string, format: email }
+        avatar_url: { type: [string, 'null'], format: uri }
+        fridge_count:
+          { type: integer, minimum: 0, description: Backend aggregate; not a profiles column. }
+    JoinFridgeResult:
+      type: object
+      required: [status, fridge_id, name, role]
+      properties:
+        status: { type: string, enum: [JOINED, ALREADY_MEMBER] }
+        fridge_id: { type: string, format: uuid }
+        name: { type: string }
+        role: { type: string, enum: [OWNER, EDITOR, VIEWER] }
+    FridgeSummary:
+      type: object
+      required: [id, name, role]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        role: { type: string, enum: [OWNER, EDITOR, VIEWER] }
+    CreateFridgeResult:
+      type: object
+      required: [fridge_id, name, role]
+      properties:
+        fridge_id: { type: string, format: uuid }
+        name: { type: string }
+        role: { type: string, const: OWNER }
+    EnsureDefaultFridgeResult:
+      type: object
+      required: [created, fridge_id]
+      properties:
+        created: { type: boolean }
+        fridge_id: { type: string, format: uuid }
+        name: { type: string }
+    GetInviteCodeResult:
+      type: object
+      required: [fridge_id, is_expired]
+      properties:
+        fridge_id: { type: string, format: uuid }
+        invite_code: { type: [string, 'null'] }
+        expires_at: { type: [string, 'null'], format: date-time }
+        rotated_at: { type: [string, 'null'], format: date-time }
+        is_expired: { type: boolean }
+    RotateInviteCodeResult:
+      type: object
+      required: [fridge_id, invite_code, expires_at, rotated_at]
+      properties:
+        fridge_id: { type: string, format: uuid }
+        invite_code: { type: string }
+        expires_at: { type: string, format: date-time }
+        rotated_at: { type: string, format: date-time }
+    ManualFoodResult:
+      type: object
+      required: [food_id, stock_event_id, conversion_status]
+      properties:
+        food_id: { type: string, format: uuid }
+        stock_event_id: { type: string, format: uuid }
+        conversion_status: { type: string, enum: [EXACT, ESTIMATED, UNKNOWN] }
+        qty_base: { type: [number, 'null'] }
+        base_unit: { type: [string, 'null'], enum: [g, ml, pcs, null] }
+    FoodMetadataUpdateResult:
+      type: object
+      required: [food_id, name, location, expiry_source, fallback_category, status, qty_display]
+      properties:
+        food_id: { type: string, format: uuid }
+        name: { type: string }
+        location: { type: string, enum: [FRIDGE, FREEZER, PANTRY] }
+        expiry_date: { type: [string, 'null'], format: date }
+        expiry_source: { type: string, enum: [LABEL, USER_INPUT, ESTIMATED, NONE] }
+        ingredient_id: { type: [string, 'null'], format: uuid }
+        fallback_category: { type: string }
+        status: { type: string, enum: [ACTIVE, CONSUMED, DISCARDED] }
+        qty_display: { type: number, minimum: 0 }
+    StockMutationResult:
+      type: object
+      required: [food_id, status, qty_display, stock_event_id]
+      properties:
+        food_id: { type: string, format: uuid }
+        status: { type: string, enum: [ACTIVE, CONSUMED, DISCARDED] }
+        qty_display: { type: number, minimum: 0 }
+        qty_base: { type: [number, 'null'] }
+        stock_event_id: { type: string, format: uuid }
+        delta_value_vnd: { type: [integer, 'null'], format: int64 }
+    ConfirmScanResult:
+      type: object
+      required: [scan_id, status, created_count, created_food_ids]
+      properties:
+        scan_id: { type: string, format: uuid }
+        status: { type: string, const: CONFIRMED }
+        created_count: { type: integer, minimum: 0 }
+        created_food_ids: { type: array, items: { type: string, format: uuid } }
+    ConfirmCookingResult:
+      type: object
+      required: [cooking_session_id, fridge_id, recipe_id, servings, deducted_lots]
+      properties:
+        cooking_session_id: { type: string, format: uuid }
+        fridge_id: { type: string, format: uuid }
+        recipe_id: { type: string, format: uuid }
+        servings: { type: integer, minimum: 1 }
+        deducted_lots:
+          type: array
+          items:
+            type: object
+            required: [food_id, deducted_display, unit_display]
+            properties:
+              food_id: { type: string, format: uuid }
+              deducted_display: { type: number }
+              unit_display: { type: string }
+              deducted_base: { type: [number, 'null'] }
+              base_unit: { type: [string, 'null'], enum: [g, ml, pcs, null] }
+              delta_value_vnd: { type: [integer, 'null'], format: int64 }
+    InventorySummary:
+      type: object
+      required:
+        [
+          as_of_date,
+          timezone,
+          threshold_days,
+          total_items,
+          stock_ok,
+          use_today,
+          expiring_soon,
+          expired,
+        ]
+      properties:
+        as_of_date: { type: string, format: date }
+        timezone: { type: string }
+        threshold_days: { type: integer, const: 3, description: Ngưỡng dashboard cố định }
+        total_items: { type: integer, minimum: 0 }
+        use_today: { type: integer, minimum: 0 }
+        expiring_soon: { type: integer, minimum: 0 }
+        expired: { type: integer, minimum: 0 }
+        stock_ok: { type: integer, minimum: 0 }
+    InventoryItem:
+      type: object
+      required: [id, fridge_id, name, location, qty_display, unit_display, status]
+      properties:
+        id: { type: string, format: uuid }
+        fridge_id: { type: string, format: uuid }
+        ingredient_id: { type: [string, 'null'], format: uuid }
+        name: { type: string }
+        raw_name: { type: [string, 'null'] }
+        fallback_category: { type: string }
+        location: { type: string, enum: [FRIDGE, FREEZER, PANTRY] }
+        initial_qty_display: { type: number }
+        qty_display: { type: number, minimum: 0 }
+        unit_display: { type: string }
+        initial_qty_base: { type: [number, 'null'] }
+        qty_base: { type: [number, 'null'] }
+        base_unit: { type: [string, 'null'], enum: [g, ml, pcs, null] }
+        conversion_status: { type: string, enum: [EXACT, ESTIMATED, UNKNOWN] }
+        expiry_date: { type: [string, 'null'], format: date }
+        expiry_source: { type: string, enum: [LABEL, USER_INPUT, ESTIMATED, NONE] }
+        purchased_at: { type: [string, 'null'], format: date-time }
+        price_vnd: { type: [integer, 'null'], format: int64, minimum: 0 }
+        status: { type: string, enum: [ACTIVE, CONSUMED, DISCARDED] }
+    RecipeDetail:
+      allOf:
+        - $ref: '#/components/schemas/RecipeCard'
+        - type: object
+          properties:
+            servings: { type: [integer, 'null'], minimum: 1 }
+            time_minutes: { type: [integer, 'null'], minimum: 1 }
+            difficulty: { type: [string, 'null'], enum: [Dễ, Trung bình, Khó, null] }
+            video_url: { type: [string, 'null'], format: uri }
+            preparation: { type: string }
+            instructions:
+              type: array
+              items:
+                type: object
+                required: [step, text]
+                properties:
+                  step: { type: integer, minimum: 1 }
+                  text: { type: string }
+                  image_url: { type: [string, 'null'], format: uri }
+                  tip: { type: [string, 'null'] }
+            serving_text: { type: string }
+            is_favorite: { type: boolean }
+            ingredients:
+              type: array
+              items:
+                type: object
+                required: [id, ingredient_id, name, sort_order]
+                properties:
+                  id: { type: string, format: uuid }
+                  ingredient_id: { type: string, format: uuid }
+                  name: { type: string }
+                  step_group: { type: [string, 'null'] }
+                  sort_order: { type: integer, minimum: 0 }
+                  quantity_text: { type: [string, 'null'] }
+                  quantity_num: { type: [number, 'null'] }
+                  unit_text: { type: [string, 'null'] }
+                  qty_base: { type: [number, 'null'] }
+                  base_unit: { type: [string, 'null'], enum: [g, ml, pcs, null] }
+                  conversion_status: { type: string, enum: [EXACT, ESTIMATED, UNKNOWN] }
+                  is_estimate: { type: boolean }
+                  availability:
+                    type: string
+                    enum: [AVAILABLE, POSSIBLY_AVAILABLE, INSUFFICIENT, MISSING]
+                    x-source: Computed by RPC public.get_recipe_availability (docs/contracts/F16_RECIPE_DETAIL.md), not stored on the ingredient row.
+    UserSettings:
+      type: object
+      required:
+        [
+          user_id,
+          expiry_reminder_enabled,
+          reminder_lead_days,
+          quiet_hours_start,
+          quiet_hours_end,
+          timezone,
+        ]
+      properties:
+        user_id: { type: string, format: uuid }
+        expiry_reminder_enabled: { type: boolean }
+        reminder_lead_days: { type: integer, enum: [3, 5, 7] }
+        quiet_hours_start: { type: string }
+        quiet_hours_end: { type: string }
+        timezone: { type: string }
+        active_fridge_id: { type: [string, 'null'], format: uuid }
+    RecipeCategoryResult:
+      type: object
+      required: [category, method]
+      properties:
+        category: { type: string }
+        method: { type: string }
+    RecipeCard:
+      type: object
+      required: [id, name, slug, category, method]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        slug: { type: string }
+        description: { type: [string, 'null'] }
+        image_url: { type: [string, 'null'], format: uri }
+        category: { type: string }
+        method: { type: string }
+        servings: { type: [integer, 'null'], minimum: 1 }
+        time_minutes: { type: [integer, 'null'], minimum: 1 }
+        difficulty: { type: [string, 'null'], enum: ['Dễ', 'Trung bình', 'Khó', null] }
+        is_favorite: { type: boolean }
+        video_id: { type: [string, 'null'] }
+        video_provider: { type: [string, 'null'], enum: [youtube, null] }
+    AnalyticsReport:
+      type: object
+      required:
+        [
+          fridge_id,
+          as_of_date,
+          total_purchased_vnd,
+          total_consumed_vnd,
+          total_discarded_vnd,
+          active_expired_value_vnd,
+          lot_summary,
+          category_distribution,
+        ]
+      properties:
+        fridge_id: { type: string, format: uuid }
+        as_of_date: { type: string, format: date }
+        total_purchased_vnd: { type: integer, minimum: 0, format: int64 }
+        total_consumed_vnd: { type: integer, minimum: 0, format: int64 }
+        total_discarded_vnd: { type: integer, minimum: 0, format: int64 }
+        active_expired_value_vnd: { type: integer, minimum: 0, format: int64 }
+        lot_summary:
+          type: object
+          required: [total_active_lots, expiring_soon_lots, expired_active_lots, no_expiry_lots]
+          properties:
+            total_active_lots: { type: integer, minimum: 0 }
+            expiring_soon_lots: { type: integer, minimum: 0 }
+            expired_active_lots: { type: integer, minimum: 0 }
+            no_expiry_lots: { type: integer, minimum: 0 }
+        category_distribution:
+          type: array
+          items:
+            type: object
+            required: [category, lot_count, active_lot_count, total_value_vnd]
+            properties:
+              category: { type: string }
+              lot_count: { type: integer, minimum: 0 }
+              active_lot_count: { type: integer, minimum: 0 }
+              total_value_vnd: { type: integer, minimum: 0, format: int64 }
+    RegisterResult:
+      type: object
+      required: [user, active_fridge_id]
+      properties:
+        user:
+          type: object
+          required: [id, name, email]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            email: { type: string, format: email }
+        active_fridge_id: { type: string, format: uuid }
+    MessageResult:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+    Ingredient:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        category: { type: [string, 'null'] }
+    IngredientOption:
+      type: object
+      required: [id, name, category, base_unit, recipe_count]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        category: { type: string }
+        base_unit: { type: string, enum: [g, ml, pcs] }
+        recipe_count: { type: integer, minimum: 0 }
+    ScanRecord:
+      type: object
+      required: [id, fridge_id, status, source_type, bill_storage_paths, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        fridge_id: { type: string, format: uuid }
+        status:
+          { type: string, enum: [UPLOADED, PROCESSING, NEEDS_REVIEW, CONFIRMED, FAILED, CANCELLED] }
+        source_type: { type: string, enum: [RECEIPT, EXPIRY_LABEL, PRODUCT_LABEL] }
+        bill_storage_path: { type: [string, 'null'] }
+        bill_storage_paths:
+          type: array
+          maxItems: 4
+          items: { type: string }
+        merchant: { type: [string, 'null'] }
+        purchased_at: { type: [string, 'null'], format: date-time }
+        receipt_subtotal_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        receipt_discount_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        receipt_line_total_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        receipt_total_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        ocr_version: { type: [string, 'null'] }
+        error_message: { type: [string, 'null'] }
+        confirmed_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+    ScanItem:
+      type: object
+      required:
+        [
+          id,
+          line_number,
+          raw_name,
+          name,
+          conversion_status,
+          expiry_source,
+          location,
+          source_type,
+          match_status,
+          review_status,
+          audit_flags,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        line_number: { type: integer, minimum: 1 }
+        ingredient_id: { type: [string, 'null'], format: uuid }
+        ingredient_name: { type: [string, 'null'] }
+        raw_name: { type: string }
+        name: { type: string }
+        qty_display: { type: [number, 'null'], exclusiveMinimum: 0 }
+        unit_display: { type: [string, 'null'] }
+        qty_base: { type: [number, 'null'], exclusiveMinimum: 0 }
+        base_unit: { type: [string, 'null'], enum: [g, ml, pcs, null] }
+        conversion_status: { type: string, enum: [EXACT, ESTIMATED, UNKNOWN] }
+        expiry_date: { type: [string, 'null'], format: date }
+        expiry_source: { type: string, enum: [LABEL, USER_INPUT, ESTIMATED, NONE] }
+        purchased_at: { type: [string, 'null'], format: date-time }
+        location: { type: string, enum: [FRIDGE, FREEZER, PANTRY] }
+        unit_price_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        price_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        source_type: { type: string, enum: [RECEIPT, EXPIRY_LABEL, PRODUCT_LABEL] }
+        match_status: { type: string, enum: [AUTO_MATCHED, USER_MATCHED, UNMATCHED] }
+        review_status: { type: string, enum: [PENDING, APPROVED, SKIPPED] }
+        skip_reason:
+          type: [string, 'null']
+          enum: [NON_FOOD, BAG_OR_FEE, DISCOUNT_LINE, USER_SKIPPED, null]
+        audit_flags:
+          type: array
+          items:
+            type: string
+            enum:
+              - MATH_MISMATCH
+              - MISSING_QTY
+              - MISSING_UNIT
+              - DECIMAL_SHIFT_SUSPECT
+              - DECIMAL_SHIFT_CORRECTED
+              - OVERLAP_SUSPECT
+              - RECEIPT_TOTAL_MISMATCH
+              - UNMATCHED_INGREDIENT
+        confidence_score: { type: [number, 'null'], minimum: 0, maximum: 1 }
+    ScanReviewSummary:
+      type: object
+      required: [total_items, pending_count, approved_count, skipped_count]
+      properties:
+        total_items: { type: integer, minimum: 0 }
+        pending_count: { type: integer, minimum: 0 }
+        approved_count: { type: integer, minimum: 0 }
+        skipped_count: { type: integer, minimum: 0 }
+    ScanReviewResult:
+      type: object
+      required: [id, fridge_id, source_type, status, bill_storage_paths, created_at, summary, items]
+      properties:
+        id: { type: string, format: uuid }
+        fridge_id: { type: string, format: uuid }
+        source_type: { type: string, enum: [RECEIPT, EXPIRY_LABEL, PRODUCT_LABEL] }
+        status:
+          { type: string, enum: [UPLOADED, PROCESSING, NEEDS_REVIEW, CONFIRMED, FAILED, CANCELLED] }
+        bill_storage_path: { type: [string, 'null'] }
+        bill_storage_paths:
+          type: array
+          maxItems: 4
+          items: { type: string }
+        merchant: { type: [string, 'null'] }
+        purchased_at: { type: [string, 'null'], format: date-time }
+        receipt_subtotal_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        receipt_discount_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        receipt_line_total_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        receipt_total_vnd: { type: [integer, 'null'], minimum: 0, format: int64 }
+        reconciliation_delta_vnd: { type: [integer, 'null'], format: int64 }
+        ocr_version: { type: [string, 'null'] }
+        error_message: { type: [string, 'null'] }
+        confirmed_at: { type: [string, 'null'], format: date-time }
+        created_at: { type: string, format: date-time }
+        summary:
+          $ref: '#/components/schemas/ScanReviewSummary'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScanItem'
+    FavoriteResult:
+      type: object
+      required: [recipe_id, created_at]
+      properties:
+        recipe_id: { type: string, format: uuid }
+        created_at: { type: string, format: date-time }

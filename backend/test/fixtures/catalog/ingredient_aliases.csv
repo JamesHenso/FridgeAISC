@@ -1,0 +1,79 @@
+id,ingredient_id,alias_name,search_text,alias_type,confidence,source,is_approved
+4dc4aeec-510b-57a7-9079-195b14db8813,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt mayonnaise ® vị nguyên bản,xot mayonnaise ® vi nguyen ban,OCR_SYNONYM,1.000,RAW_INGREDIENT_CLEAN,true
+50e83b9a-a877-59e8-a8b0-0530678d3649,08b3fa38-a6b6-4cf6-91ce-cd4fd52011f7,Xốt mayonnaise ® vị ngọt dịu,xot mayonnaise ® vi ngot diu,OCR_SYNONYM,1.000,RAW_INGREDIENT_CLEAN,true
+978aab65-baf8-5a7f-a1a5-ba305d9a9314,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm đông cô,nam dong co,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+c014f329-f318-591c-9156-ffaa32b70e35,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm truyền thống 30oN,nuoc mam truyen thong 30on,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+5136f1be-c7de-5729-a135-906f8d62110b,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo Nhật,dua leo nhat,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+9ce33e57-28a2-574d-97da-68ebf48ac196,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu đen,tieu den,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+3d000c64-7ffa-5b77-a37f-bb0e990ec252,1de1004f-22e4-492c-8af7-2ba3614504f0,Mực trứng (mực sữa),muc trung (muc sua),RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+eba82484-b9e2-5e5a-bd7a-253c1b67a45c,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực nang làm sạch,muc nang lam sach,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+6b43fad1-5c2b-5b22-bc59-47e70a5bfc80,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ bò cắt lát sẵn,thit ba chi bo cat lat san,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+008fdc04-d8fb-5fd1-8380-809889353973,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang,dau phong rang,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+a5114f99-4d55-5f18-8ae7-e569da41e2cc,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang gi,dau phong rang gi,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+2ef3c22e-519b-5788-b290-893387f3f507,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm hủ đùi gà,nam hu dui ga,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+1cd13ede-43d4-53ca-873f-e0e372037ed4,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu xay,tieu xay,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+20c3bc59-04f7-5bc2-9701-e0d64a3104f3,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang giã bể,dau phong rang gia be,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+b7654f10-7b3a-5250-8502-1722626a10c1,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực tươi,muc tuoi,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+b6da7ab4-5417-5284-af6e-02f6df34e455,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu đập dập,tieu dap dap,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+c04224b8-568a-5733-ab71-90ad6a1b4fd8,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm ớt cắt lát,nuoc mam ot cat lat,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+6e8fedcf-7b4a-5194-b9ed-b5a6a6ab67f8,1e8dd959-81d8-4ace-81e1-9394a6291f79,Lá chúc nguyên lá,la chuc nguyen la,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+d2d6bdbf-70a7-5b03-a338-bd522b82c329,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu trắng hạt,tieu trang hat,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+313a9159-c4af-5e95-8703-8b47a0cdc0a4,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt cắt hạt lựu,ca rot cat hat luu,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+cb179eea-8fcb-5381-84e7-6b7c8db3d86a,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm đông cô (đã luộc),nam dong co (da luoc),RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+9e10b208-0fce-5a2e-a45c-e24638f8754d,13d25684-1451-4d27-9017-02e74f2ddb27,Ngò om,ngo om,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+ae58b14b-7b36-5b99-93fd-0973dfd6a54b,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực sữa,muc sua,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+f0403b70-60b5-5c3b-9c46-ae2b282c5c2c,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu petit pois hạt (xanh),dau petit pois hat (xanh),RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+68512485-5277-5b66-b331-6070de93e4ec,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu hạt Hà Lan,dau hat ha lan,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+09c1fd26-c513-5c49-bb7f-47f40e2bb5b9,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt Cắt nhỏ,ca rot cat nho,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+814b2186-65d5-5feb-ac1d-0681431085f5,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng trắng,dau phong trang,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+27582b8b-a0cd-522c-985f-62990a2e5c05,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt baby,ca rot baby,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+d6ec3be6-ac8a-55b8-b5c8-0165b52e70e8,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu đen cà bể,tieu den ca be,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+7630e4f2-5a33-5c35-8f54-3930cdc648a9,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước dão dừa 1 tô,nuoc dao dua 1 to,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+ce497180-99a8-5c7a-a910-7a6a7d0ec2a5,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt băm nhỏ,ca rot bam nho,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+726c8f45-70d4-5eeb-8fc8-7ecd8c531c27,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu sọ đập dập,tieu so dap dap,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+c51871f2-71f7-5b0a-8bf5-080be73c097c,13d25684-1451-4d27-9017-02e74f2ddb27,ngò cắt khúc,ngo cat khuc,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+7c9fecd2-625e-5278-b7fd-5d21e465b778,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu trắng,tieu trang,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+307e8c2b-969d-5425-8310-26e122c5cb5e,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua chín đỏ: 2 quả,ca chua chin do: 2 qua,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+932f5f87-7b48-5443-9ba0-1799728951e8,22cd2a6a-5e4c-4972-8e9e-24299ff25d68,Cá thác lác nạo,ca thac lac nao,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+84e5061f-ae31-56fb-a5d2-454728b81fe2,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi nâu,ca chua bi nau,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+89bd3349-efa6-58be-a51d-d15fec0920fa,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng sống,dau phong song,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+fc94d1de-8a77-52d8-981a-800428bd7139,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,cà chua múi cau,ca chua mui cau,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+bbf0e4e4-60fe-55b3-bcb9-daea3487185e,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm búp,nam rom bup,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+12edc490-e767-5368-8f7e-f26902354c56,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng luộc nguyên vỏ,dau phong luoc nguyen vo,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+e0035d6e-5dd3-5981-bddf-5f716ab60765,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang giã sơ,dau phong rang gia so,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+8d1ee350-0a0b-5b33-8590-74a466410fb2,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh chanh,bot canh chanh,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+fbbabb42-6627-5edf-bef5-b0d381f9c0f7,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua lớn,ca chua lon,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+383d368f-3999-514b-88f8-9adc4641f143,93ded6ac-a453-44e3-9176-1f502e8b64f2,rau muống bào,rau muong bao,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+c817045b-b8cf-5849-8171-9220b0107a96,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng luộc,dau phong luoc,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+2ef1aa56-cba5-581a-a26b-20b82b42facc,12ab9605-3097-4cc7-b0d1-d419338a1944,Kỷ tử đỏ khô,ky tu do kho,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+dc75630c-da29-5883-8289-6f56bfeb3d71,23dbe71e-2d26-4516-a195-f41a21792c19,dưa chuột,dua chuot,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+6c0a315c-881c-54d7-bd55-c1edf0ba4c61,115a2153-c054-408b-a9cb-a5a1fe4e7996,Bánh mì ăn kèm 3 ổ,banh mi an kem 3 o,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+3eb4d664-b087-5c26-adb9-baa0d6f43c31,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi nhiều màu,ca chua bi nhieu mau,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+4193ca1d-a7fd-58d2-b88f-720da7dc2157,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm mối đen,nam moi den,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+d5b7681e-9184-5922-9e2c-289a6ea7464b,2435dd23-a044-4f9c-b193-404b9638ac32,Cánh gà khúc giữa,canh ga khuc giua,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+ccbf9a2e-b7c6-5f63-a0b0-bce44de24158,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực khô,muc kho,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+d82771a3-bcde-565e-b1ba-aeb5c80c0a09,239d6a59-e5c1-4c02-b125-b5544b99f821,hành băm nhuyễn,hanh bam nhuyen,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+dea559a0-8a8c-5686-ad5c-5f2e497d3b3a,115a2153-c054-408b-a9cb-a5a1fe4e7996,Bánh mì & cơm trắng,banh mi & com trang,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+98599711-0fb2-5586-a50a-bd14814b17ff,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt cắt sợi,ca rot cat soi,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+0f4ca063-321a-547a-9a26-eabf2a85100d,82de1a34-cd5f-497a-b5c8-95570fe5a6f6,Thịt ba chỉ heo cắt lát sẵn,thit ba chi heo cat lat san,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+36f1b071-5665-5c9c-af9e-abde65dc8279,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước gião dừa,nuoc giao dua,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+95715735-0b84-5b05-9396-3dc91ac40fcb,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo. Cơm trắng,dua leo. com trang,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+229977a4-dcf1-5187-bbbc-0a329178e8d3,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực muối,muc muoi,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+ef179174-52c1-5895-aea9-5e1f54bdf1f3,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước cốt tầm bóp,nuoc cot tam bop,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+3b862a8c-7349-5a7f-b741-98e2d1103021,1e8dd959-81d8-4ace-81e1-9394a6291f79,Lá chúc cắt sợi nhuyễn,la chuc cat soi nhuyen,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+4de98f3a-e442-50b4-bf32-550ee4ed1ab5,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước lạnh,nuoc lanh,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+8e916a9a-6674-5c1f-a9df-e738734194dd,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo cắt sợi,dua leo cat soi,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+f7008481-4bab-540c-bf10-646f15d207b9,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước tắc,nuoc tac,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+78b34d5e-8dea-53b5-b898-5bb73fb79d4e,115a2153-c054-408b-a9cb-a5a1fe4e7996,Bánh mì nướng,banh mi nuong,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+f07fe1e7-3ec0-50f6-b881-7ca42c44fb79,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua nhỏ,ca chua nho,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+fee048da-cb80-5432-ab64-0e3b2a2e32d6,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm nút hộp,nam nut hop,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+366a6db4-e383-5eb0-9238-c8710baa0f0a,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,nước hành tỏi,nuoc hanh toi,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+669da144-3201-52d3-8469-22e1aa1e5014,2435dd23-a044-4f9c-b193-404b9638ac32,Cánh gà xào ớt xiêm,canh ga xao ot xiem,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+37f459d9-0d9f-5051-92de-39d416f86993,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua cắt nhỏ,ca chua cat nho,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+f929aa10-c49c-5388-a4c1-9a68e45c74a7,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt ngâm chua,ca rot ngam chua,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+feaf4802-ad80-5b9e-af3c-4a7177014908,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang giã nhuyễn,dau phong rang gia nhuyen,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+b87a8f11-0aee-5a5d-852e-ef75bb0ebe53,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,cà rốt muối xổi,ca rot muoi xoi,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+f3c7ccbf-b867-5cba-8c5e-e23c4dd582e2,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm nút,nam nut,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+c8e06e1a-1441-5b41-91d3-7eb85d75b850,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi đỏ và vàng,ca chua bi do va vang,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+3924a550-cd07-558a-a7ae-0a4af07c8629,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu bi đông lạnh,dau bi dong lanh,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true
+ea4fa211-7883-58ed-94ee-8cd882da1d45,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt Đà lạt,ca rot da lat,RECIPE_VARIANT,0.950,RECIPE_INGREDIENT_CLEAN,true

@@ -1,0 +1,7 @@
+12-03 15:27:16.395 15415 15478 I F04C_EVIDENCE: L1 PASS email=match canChangePassword=true
+12-03 15:27:18.360 15415 15478 I F04C_EVIDENCE: L2 PASS rename=verified restore=verified
+12-03 15:27:21.607 15415 15478 I F04C_EVIDENCE: L3 PASS changed=true tempSignIn=true restored=verified
+12-03 15:27:22.530 15415 15478 I F04C_EVIDENCE: L4 PASS wrongCurrent=WrongCurrentPassword originalStillWorks=true
+12-03 15:27:23.444 15415 15478 I F04C_EVIDENCE: L5 PASS samePassword=SamePassword
+12-03 15:27:24.292 15415 15478 I F04C_EVIDENCE: L6 PASS offlineSignOut sessionCleared=true status=NotAuthenticated
+12-03 15:27:29.947 15415 15478 I F04C_EVIDENCE: L7 PASS getProfileAfterSignOut=Unauthorized reSignIn=true

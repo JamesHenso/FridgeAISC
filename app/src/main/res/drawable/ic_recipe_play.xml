@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded play triangle icon for YouTube video guide pill -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M8.2,5.6 C7.2,5.0 6,5.7 6,6.9 V17.1 C6,18.3 7.2,19.0 8.2,18.4 L17.4,13.3 C18.4,12.7 18.4,11.3 17.4,10.7 L8.2,5.6 Z" />
+</vector>

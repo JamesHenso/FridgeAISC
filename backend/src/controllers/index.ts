@@ -1,0 +1,10 @@
+export { createFridgeController } from './fridge.controller.js';
+export type { FridgeController } from './fridge.controller.js';
+export { createHealthController } from './health.controller.js';
+export type { HealthController } from './health.controller.js';
+export { createIngredientController } from './ingredient.controller.js';
+export type { IngredientController } from './ingredient.controller.js';
+export { createScanController } from './scan.controller.js';
+export type { ScanController } from './scan.controller.js';
+export { createSettingsController } from './settings.controller.js';
+export type { SettingsController } from './settings.controller.js';

@@ -1,0 +1,25 @@
+ProfileLiveTest — connectedDebugAndroidTest (emulator-5554, AVD Small_Phone, system image android-37.2 google_apis_playstore_ps16k x86_64)
+Date: 2026-12-03
+Credentials: f04Email/f04Password via instrumentation args (from backend\.env, values not logged)
+
+=== Gradle result ===
+BUILD SUCCESSFUL in 54s
+Tests: 7 | Failures: 0 | Skipped: 0 | Duration: 17.737s | 100% successful
+
+=== Test cases ===
+l1_getProfileReturnsTestAccount          passed (4.310s)
+l2_updateNameRoundTripAndRestore         passed (1.944s)
+l3_changePasswordRoundTripAndRestore     passed (3.229s)
+l4_wrongCurrentPasswordRejected          passed (0.910s)
+l5_samePasswordRejected                  passed (0.903s)
+l6_signOutWhileOfflineClearsSession      passed (0.845s)
+l7_getProfileAfterSignOutIsUnauthorized  passed (5.596s)
+
+=== Logcat (tag F04C_EVIDENCE) ===
+12-03 15:27:16.395 15415 15478 I F04C_EVIDENCE: L1 PASS email=match canChangePassword=true
+12-03 15:27:18.360 15415 15478 I F04C_EVIDENCE: L2 PASS rename=verified restore=verified
+12-03 15:27:21.607 15415 15478 I F04C_EVIDENCE: L3 PASS changed=true tempSignIn=true restored=verified
+12-03 15:27:22.530 15415 15478 I F04C_EVIDENCE: L4 PASS wrongCurrent=WrongCurrentPassword originalStillWorks=true
+12-03 15:27:23.444 15415 15478 I F04C_EVIDENCE: L5 PASS samePassword=SamePassword
+12-03 15:27:24.292 15415 15478 I F04C_EVIDENCE: L6 PASS offlineSignOut sessionCleared=true status=NotAuthenticated
+12-03 15:27:29.947 15415 15478 I F04C_EVIDENCE: L7 PASS getProfileAfterSignOut=Unauthorized reSignIn=true
