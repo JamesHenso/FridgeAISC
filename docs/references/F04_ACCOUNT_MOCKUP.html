@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>FW-F04 · Tài khoản (ref: Account mobile app UI, Ahmed Tamjid)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lexend:wght@500;600&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,300,0,0" />
+<style>
+  :root { --accent: #0E8F4E; --bg: #F6F7F6; --card: #fff; --border: #ECEFED; --line: #F0F2F1; --ink: #16201B; --sub: #8A938E; --icon: #3E4742; --faint: #C2C8C4; --red: #B91C1C; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E4E6E5; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .row { display: flex; gap: 40px; flex-wrap: wrap; padding: 48px; justify-content: center; }
+  .shot { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .tag { font-size: 12px; color: var(--sub); }
+  .phone { width: 320px; height: 680px; background: var(--bg); border-radius: 40px; overflow: hidden; position: relative; border: 8px solid #fff;
+           box-shadow: 0 20px 50px rgba(0,0,0,.07); display: flex; flex-direction: column; }
+  .sb { height: 38px; flex: none; padding: 14px 24px 0; font: 600 11px Lexend; }
+  .body { flex: 1; padding: 6px 14px; display: flex; flex-direction: column; }
+  .ms { font-family: 'Material Symbols Rounded'; font-size: 18px; line-height: 1; font-style: normal; }
+  .back { height: 28px; display: flex; align-items: center; color: var(--ink); }
+  .me { display: flex; align-items: center; gap: 10px; margin: 6px 2px 14px; }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: #E6E9E7; display: grid; place-items: center; color: #A4ADA8; flex: none; }
+  .av .ms { font-size: 24px; }
+  .av.lg { width: 80px; height: 80px; }
+  .av.lg .ms { font-size: 44px; }
+  .hi { font: 600 15px Lexend; }
+  .link { color: var(--accent); font-size: 11.5px; font-weight: 500; margin-top: 2px; display: flex; align-items: center; }
+  .link .ms { font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; }
+  .stats { display: flex; padding: 10px 0; }
+  .stats div { flex: 1; text-align: center; }
+  .stats div + div { border-left: 1px solid var(--line); }
+  .stats b { display: block; font: 600 13px Lexend; }
+  .stats span { font-size: 10.5px; color: var(--sub); }
+  .it { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 12px; font-size: 12.5px; }
+  .it + .it { border-top: 1px solid var(--line); }
+  .it .ms { color: var(--icon); }
+  .it .grow { flex: 1; }
+  .it .chev { color: var(--faint); font-size: 16px; }
+  .it.red, .it.red .ms { color: var(--red); }
+  .title { font: 600 15px Lexend; margin: 6px 2px 16px; }
+  .lbl { font-size: 11px; color: var(--sub); margin: 0 2px 5px; }
+  .in { background: var(--card); border: 1px solid var(--border); border-radius: 10px; height: 42px; display: flex; align-items: center; padding: 0 12px; font-size: 13px; margin-bottom: 12px; }
+  .in.f { border-color: var(--accent); }
+  .in.ro { color: var(--sub); background: transparent; }
+  .in .ms { margin-left: auto; color: var(--faint); }
+  .err { font-size: 11px; color: var(--red); margin: -7px 2px 12px; }
+  .btn { margin-top: auto; margin-bottom: 8px; height: 44px; border-radius: 999px; background: var(--accent); color: #fff; display: grid; place-items: center; font: 500 13px Lexend; }
+  .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.25); }
+  .dlg { position: absolute; left: 26px; right: 26px; top: 250px; background: #fff; border-radius: 20px; padding: 20px 20px 12px; }
+  .dlg .t { font: 600 15px Lexend; margin-bottom: 6px; }
+  .dlg .d { font-size: 12.5px; color: var(--sub); line-height: 1.5; }
+  .dlg .a { display: flex; justify-content: flex-end; gap: 2px; margin-top: 14px; }
+  .dlg .a span { padding: 9px 12px; font: 500 13px Lexend; color: var(--ink); }
+  .dlg .a span.r { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="row">
+
+  <div class="shot"><div class="phone"><div class="sb">9:41</div><div class="body">
+    <div class="back"><span class="ms">arrow_back_ios_new</span></div>
+    <div class="me"><div class="av"><span class="ms">person</span></div>
+      <div><div class="hi">Chào Huy</div><div class="link">Cập nhật thông tin cá nhân<span class="ms">chevron_right</span></div></div></div>
+    <div class="card stats"><div><b>Tủ nhà</b><span>Đang dùng</span></div><div><b>3</b><span>Tủ tham gia</span></div></div>
+    <div class="card">
+      <div class="it"><span class="ms">kitchen</span><span class="grow">Quản lý tủ lạnh</span><span class="ms chev">chevron_right</span></div>
+      <div class="it"><span class="ms">lock</span><span class="grow">Đổi mật khẩu</span><span class="ms chev">chevron_right</span></div>
+    </div>
+    <div class="card"><div class="it red"><span class="ms">logout</span><span class="grow">Đăng xuất</span></div></div>
+  </div></div><div class="tag">Tài khoản</div></div>
+
+  <div class="shot"><div class="phone"><div class="sb">9:41</div><div class="body">
+    <div class="back"><span class="ms">arrow_back_ios_new</span></div>
+    <div class="title">Thông tin cá nhân</div>
+    <div style="display:flex;justify-content:center;margin:0 0 20px"><div class="av lg"><span class="ms">person</span></div></div>
+    <div class="lbl">Họ và tên</div>
+    <div class="in f">Đặng Quang Huy</div>
+    <div class="lbl">Email</div>
+    <div class="in ro">huy.dq@gmail.com<span class="ms">lock</span></div>
+    <div class="btn">Lưu</div>
+  </div></div><div class="tag">Sửa hồ sơ</div></div>
+
+  <div class="shot"><div class="phone"><div class="sb">9:41</div><div class="body">
+    <div class="back"><span class="ms">arrow_back_ios_new</span></div>
+    <div class="title">Đổi mật khẩu</div>
+    <div class="lbl">Mật khẩu hiện tại</div>
+    <div class="in" style="border-color:var(--red)">••••••••<span class="ms">visibility</span></div>
+    <div class="err">Mật khẩu không đúng</div>
+    <div class="lbl">Mật khẩu mới</div>
+    <div class="in f">••••••••••<span class="ms">visibility_off</span></div>
+    <div class="lbl">Nhập lại</div>
+    <div class="in">••••••••••</div>
+    <div class="btn">Cập nhật</div>
+  </div></div><div class="tag">Đổi mật khẩu</div></div>
+
+  <div class="shot"><div class="phone"><div class="sb">9:41</div><div class="body">
+    <div class="back"><span class="ms">arrow_back_ios_new</span></div>
+    <div class="me"><div class="av"><span class="ms">person</span></div><div><div class="hi">Chào Huy</div></div></div>
+  </div>
+    <div class="scrim"></div>
+    <div class="dlg"><div class="t">Đăng xuất?</div><div class="d">Bạn sẽ cần đăng nhập lại trên máy này.</div>
+      <div class="a"><span>Hủy</span><span class="r">Đăng xuất</span></div></div>
+  </div><div class="tag">Đăng xuất</div></div>
+
+</div>
+</body>
+</html>
