@@ -16,6 +16,7 @@ out/
 
 # Gradle files
 .gradle/
+.kotlin/
 build/
 
 # Local configuration file (sdk path, etc)
@@ -32,6 +33,8 @@ local.properties
 # Signing files
 *.jks
 *.keystore
+*.p12
+keystore.properties
 
 # Google Services (e.g. APIs or Firestore)
 google-services.json
@@ -67,3 +70,7 @@ API.md
 # Catalog snapshots for reversible maintenance
 backend/backups/
 backend/reports/
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
