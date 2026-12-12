@@ -1,7 +1,6 @@
 package com.fridgewise.app.feature.inventory.domain
 
 import com.fridgewise.app.domain.model.Fridge
-import java.math.BigDecimal
 import java.time.LocalDate
 
 enum class InventoryFilter {
@@ -42,21 +41,7 @@ data class InventoryDashboard(
 
 interface InventoryRepository {
     suspend fun loadDashboard(): InventoryDashboard
-
-    suspend fun addManualFood(
-        fridgeId: String,
-        food: ManualFood,
-        idempotencyKey: String,
-    )
 }
-
-data class ManualFood(
-    val name: String,
-    val quantity: BigDecimal,
-    val unit: String,
-    val expiryDate: LocalDate?,
-    val price: Long?,
-)
 
 const val INVENTORY_EXPIRY_THRESHOLD_DAYS = 3
 

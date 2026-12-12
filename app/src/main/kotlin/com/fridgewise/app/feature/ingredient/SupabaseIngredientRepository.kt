@@ -10,7 +10,6 @@ import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.from
-import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
 import io.github.jan.supabase.postgrest.query.filter.FilterOperator
@@ -18,8 +17,6 @@ import io.github.jan.supabase.postgrest.query.filter.PostgrestFilterBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
 import java.io.IOException
 import java.net.URI
 import javax.inject.Inject
@@ -57,80 +54,6 @@ class SupabaseIngredientRepository
                     }.decodeList<IngredientRow>()
                     .map(IngredientRow::toDomain)
                     .toPage()
-            }
-
-        override suspend fun getIngredient(id: String): IngredientSelection =
-            safely {
-                val client = client()
-                val ingredient =
-                    client
-                        .from("ingredients")
-                        .select(Columns.raw(INGREDIENT_COLUMNS)) {
-                            filter {
-                                eq("is_active", true)
-                                eq("id", id)
-                            }
-                        }.decodeSingleOrNull<IngredientRow>()
-                        ?.toDomain()
-                        ?: throw FoodError.Validation("Nguyên liệu này không còn trong danh mục.")
-                val units =
-                    client
-                        .from("unit_conversions")
-                        .select(Columns.list("from_unit", "ingredient_id")) {
-                            order("from_unit", Order.ASCENDING)
-                            order("id", Order.ASCENDING)
-                            filter {
-                                eq("to_base_unit", ingredient.baseUnit)
-                                or {
-                                    eq("ingredient_id", id)
-                                    exact("ingredient_id", null)
-                                }
-                            }
-                        }.decodeList<UnitRow>()
-                IngredientSelection(ingredient, suggestedUnits(ingredient.baseUnit, units))
-            }
-
-        override suspend fun relatedRecipes(
-            id: String,
-            offset: Int,
-        ): CatalogPage<RelatedRecipe> =
-            safely {
-                client()
-                    .from("recipes")
-                    .select(Columns.raw("id,name,image_url,recipe_ingredients!inner()")) {
-                        range(offset.toLong()..(offset.toLong() + PAGE_SIZE))
-                        order("name", Order.ASCENDING)
-                        order("id", Order.ASCENDING)
-                        filter { eq("recipe_ingredients.ingredient_id", id) }
-                    }.decodeList<RecipeRow>()
-                    .map { RelatedRecipe(it.id, it.name, catalogImageUrl(it.imageUrl)) }
-                    .toPage()
-            }
-
-        override suspend fun addFood(
-            draft: IngredientFoodDraft,
-            key: String,
-        ): String =
-            safely {
-                client()
-                    .postgrest
-                    .rpc(
-                        "add_manual_food",
-                        buildJsonObject {
-                            put("p_fridge_id", draft.fridgeId)
-                            put("p_idempotency_key", key)
-                            put(
-                                "p_payload",
-                                buildJsonObject {
-                                    put("ingredient_id", draft.ingredientId)
-                                    put("name", draft.name)
-                                    put("qty_display", draft.quantity)
-                                    put("unit_display", draft.unit)
-                                },
-                            )
-                        },
-                    ).decodeAs<CreatedFood>()
-                    .foodId
             }
 
         private fun client() =
@@ -212,20 +135,6 @@ internal fun legacyIngredientAsset(value: String?): String? =
         ?.get(1)
         ?.lowercase()
 
-@Serializable
-internal data class UnitRow(
-    @SerialName("from_unit") val unit: String,
-    @SerialName("ingredient_id") val ingredientId: String? = null,
-)
-
-internal fun suggestedUnits(
-    base: String,
-    rows: List<UnitRow>,
-): List<String> =
-    (listOf(base) + rows.sortedBy { it.ingredientId == null }.map { it.unit.trim() })
-        .filter(String::isNotEmpty)
-        .distinctBy { if (it in setOf("M", "m")) it else it.lowercase() }
-
 private val storageImageExtension = Regex(""".*\.(png|webp|jpg|jpeg|avif)(\?.*)?$""", RegexOption.IGNORE_CASE)
 
 internal fun catalogImageUrl(
@@ -269,15 +178,3 @@ private fun supabaseOrigin(supabaseUrl: String): String? {
     val authority = baseUri.authority?.takeIf(String::isNotEmpty) ?: return null
     return "$scheme://$authority"
 }
-
-@Serializable
-private data class RecipeRow(
-    val id: String,
-    val name: String,
-    @SerialName("image_url") val imageUrl: String? = null,
-)
-
-@Serializable
-private data class CreatedFood(
-    @SerialName("food_id") val foodId: String,
-)

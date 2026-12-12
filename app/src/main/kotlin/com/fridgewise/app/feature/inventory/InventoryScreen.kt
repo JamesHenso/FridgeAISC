@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -35,6 +34,8 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Warning
@@ -66,12 +67,14 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -180,14 +183,12 @@ fun InventoryRoute(
     onOpenFridgeManagement: () -> Unit = {},
     onSignInAgain: () -> Unit = {},
     onOpenFood: (String) -> Unit = {},
-    onOpenIngredientCatalog: (() -> Unit)? = null,
     onOpenSettings: () -> Unit = onOpenFridgeManagement,
     viewModel: InventoryViewModel = hiltViewModel(),
 ) {
     // Also covers D10 of F23: returning from the lot detail resumes this screen and reloads the list.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val manualFood by viewModel.manualFood.collectAsStateWithLifecycle()
     InventoryScreen(
         state = state,
         onRefresh = viewModel::refresh,
@@ -197,22 +198,8 @@ fun InventoryRoute(
         onOpenFridgeManagement = onOpenFridgeManagement,
         onSignInAgain = onSignInAgain,
         onOpenFood = onOpenFood,
-        onOpenIngredientCatalog = onOpenIngredientCatalog,
-        onAddFood = viewModel::openManualFood,
         onOpenSettings = onOpenSettings,
     )
-    manualFood?.let { form ->
-        ManualFoodDialog(
-            form = form,
-            onChange = viewModel::updateManualFood,
-            onSave = viewModel::saveManualFood,
-            onClose = viewModel::closeManualFood,
-            onSignInAgain = {
-                viewModel.closeManualFood()
-                onSignInAgain()
-            },
-        )
-    }
 }
 
 @Composable
@@ -225,8 +212,6 @@ fun InventoryScreen(
     onOpenFridgeManagement: () -> Unit = {},
     onSignInAgain: () -> Unit = {},
     onOpenFood: (String) -> Unit = {},
-    onOpenIngredientCatalog: (() -> Unit)? = null,
-    onAddFood: (() -> Unit)? = null,
     onOpenSettings: () -> Unit = onOpenFridgeManagement,
 ) {
     when (state) {
@@ -267,8 +252,6 @@ fun InventoryScreen(
                 onQueryChange = onQueryChange,
                 onCategorySelected = onCategorySelected,
                 onOpenFood = onOpenFood,
-                onOpenIngredientCatalog = onOpenIngredientCatalog,
-                onAddFood = onAddFood,
                 onOpenSettings = onOpenSettings,
             )
         }
@@ -283,8 +266,6 @@ private fun InventoryContentList(
     onQueryChange: (String) -> Unit,
     onCategorySelected: (String?) -> Unit,
     onOpenFood: (String) -> Unit,
-    onOpenIngredientCatalog: (() -> Unit)?,
-    onAddFood: (() -> Unit)?,
     onOpenSettings: () -> Unit,
 ) {
     val summary = state.dashboard.summary
@@ -390,25 +371,12 @@ private fun InventoryContentList(
             )
         }
 
-        if (state.categories.isNotEmpty()) {
-            item(key = "categories_section") {
-                InventoryCategoriesSection(
-                    categories = state.categories,
-                    selectedCategory = state.selectedCategory,
-                    onCategorySelected = onCategorySelected,
-                )
-            }
-        }
-
-        if (onOpenIngredientCatalog != null || (state.dashboard.fridge.canAddFood && onAddFood != null)) {
-            item(key = "actions_section") {
-                InventoryActionsRow(
-                    showCatalog = onOpenIngredientCatalog != null,
-                    onOpenIngredientCatalog = onOpenIngredientCatalog,
-                    showAddFood = state.dashboard.fridge.canAddFood && onAddFood != null,
-                    onAddFood = onAddFood,
-                )
-            }
+        item(key = "categories_section") {
+            InventoryCategoriesSection(
+                categories = state.categories,
+                selectedCategory = state.selectedCategory,
+                onCategorySelected = onCategorySelected,
+            )
         }
 
         state.errorMessage?.let { errorMsg ->
@@ -436,7 +404,7 @@ private fun InventoryContentList(
                 item(key = "empty_filtered") {
                     EmptyState(
                         "Không tìm thấy thực phẩm phù hợp",
-                        "Thử xóa từ khóa hoặc chọn nhóm khác.",
+                        "Thử chọn thẻ trạng thái hoặc nhóm danh mục khác.",
                         Modifier.padding(horizontal = 18.dp),
                     )
                 }
@@ -503,6 +471,7 @@ private fun InventorySearchHeaderRow(
     onOpenSettings: () -> Unit,
     onNotificationClick: () -> Unit,
 ) {
+    val focusManager = LocalFocusManager.current
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 10.dp, top = 2.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -511,10 +480,13 @@ private fun InventorySearchHeaderRow(
             shape = RoundedCornerShape(15.dp),
             color = InventoryUiTokens.SearchSurface,
             border = BorderStroke(1.dp, InventoryUiTokens.SearchBorder),
-            modifier = Modifier.weight(1f).heightIn(min = 46.dp),
+            modifier = Modifier.weight(1f).height(46.dp).testTag("inventorySearchContainer"),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 13.dp, vertical = 11.dp),
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(start = 13.dp, end = if (query.isEmpty()) 13.dp else 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
@@ -523,31 +495,45 @@ private fun InventorySearchHeaderRow(
                     tint = InventoryUiTokens.SearchIconInk,
                     modifier = Modifier.size(18.dp),
                 )
-                BasicTextField(
-                    value = query,
-                    onValueChange = onQueryChange,
-                    singleLine = true,
-                    textStyle =
-                        MaterialTheme.typography.bodyMedium.copy(
-                            color = InventoryUiTokens.SearchTextInk,
-                        ),
-                    cursorBrush = SolidColor(InventoryUiTokens.BrandEmerald),
-                    modifier = Modifier.weight(1f).padding(start = 9.dp).testTag("inventorySearchInput"),
-                    decorationBox = { inner ->
-                        if (query.isEmpty()) {
-                            Text(
-                                text = "Tìm thực phẩm trong tủ...",
-                                color = InventoryUiTokens.SearchPlaceholderInk,
-                                style = MaterialTheme.typography.bodyMedium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        inner()
-                    },
-                )
+                Box(
+                    modifier = Modifier.weight(1f).padding(start = 9.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    BasicTextField(
+                        value = query,
+                        onValueChange = onQueryChange,
+                        singleLine = true,
+                        textStyle =
+                            MaterialTheme.typography.bodyMedium.copy(
+                                color = InventoryUiTokens.SearchTextInk,
+                            ),
+                        cursorBrush = SolidColor(InventoryUiTokens.BrandEmerald),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+                        modifier = Modifier.fillMaxWidth().testTag("inventorySearchInput"),
+                        decorationBox = { inner ->
+                            if (query.isEmpty()) {
+                                Text(
+                                    text = "Tìm nguyên liệu...",
+                                    color = InventoryUiTokens.SearchPlaceholderInk,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            inner()
+                        },
+                    )
+                }
                 if (query.isNotEmpty()) {
-                    IconButton(onClick = { onQueryChange("") }, modifier = Modifier.size(32.dp)) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .clickable(role = Role.Button, onClick = { onQueryChange("") }),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Xóa nội dung tìm kiếm",
@@ -788,18 +774,10 @@ private fun InventoryCategoriesSection(
         LazyRow(
             contentPadding = PaddingValues(horizontal = 18.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
+            modifier = Modifier.testTag("inventoryCategoryList"),
         ) {
             items(categories, key = { it.name }) { item ->
                 val isSelected = selectedCategory == item.name
-                val representative = item.representativeFood
-                val fallbackPainter =
-                    painterResource(
-                        resolveIngredientArtwork(
-                            name = representative.name,
-                            imageAsset = representative.imageAsset,
-                            category = representative.category,
-                        ),
-                    )
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier =
@@ -829,14 +807,11 @@ private fun InventoryCategoriesSection(
                             ),
                         modifier = Modifier.size(64.dp),
                     ) {
-                        AsyncImage(
-                            model = representative.imageUrl,
+                        Image(
+                            painter = painterResource(item.iconRes),
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
-                            placeholder = fallbackPainter,
-                            fallback = fallbackPainter,
-                            error = fallbackPainter,
-                            modifier = Modifier.fillMaxSize().padding(8.dp),
+                            modifier = Modifier.fillMaxSize().padding(10.dp),
                         )
                     }
                     Text(
@@ -848,85 +823,6 @@ private fun InventoryCategoriesSection(
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 6.dp),
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun InventoryActionsRow(
-    showCatalog: Boolean,
-    onOpenIngredientCatalog: (() -> Unit)?,
-    showAddFood: Boolean,
-    onAddFood: (() -> Unit)?,
-) {
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (showCatalog && onOpenIngredientCatalog != null) {
-            Surface(
-                onClick = onOpenIngredientCatalog,
-                shape = RoundedCornerShape(14.dp),
-                color = InventoryUiTokens.CategoryTileBg,
-                border = BorderStroke(1.dp, InventoryUiTokens.CategoryTileBorder),
-                modifier = Modifier.weight(1f).heightIn(min = 44.dp),
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_recipe_categories_list),
-                        contentDescription = null,
-                        tint = InventoryUiTokens.EmeraldDeep,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = "Danh mục nguyên liệu",
-                        color = InventoryUiTokens.EmeraldDeep,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-        }
-        if (showAddFood && onAddFood != null) {
-            Surface(
-                onClick = onAddFood,
-                shape = RoundedCornerShape(14.dp),
-                color = InventoryUiTokens.HeaderBgBottom,
-                modifier = Modifier.weight(1f).heightIn(min = 44.dp),
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_cart_plus),
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = stringResource(R.string.manual_food_title),
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }

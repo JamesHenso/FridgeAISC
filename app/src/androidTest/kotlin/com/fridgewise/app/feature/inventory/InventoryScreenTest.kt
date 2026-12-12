@@ -53,8 +53,19 @@ class InventoryScreenTest {
                 )
             }
         }
+        val initialHeight =
+            composeRule
+                .onNodeWithTag("inventorySearchContainer")
+                .fetchSemanticsNode()
+                .size.height
         composeRule.onNodeWithTag("inventorySearchInput").assertIsDisplayed().performTextInput("tao")
         composeRule.onNodeWithTag("inventorySearchInput").assertTextEquals("tao")
+        val afterInputHeight =
+            composeRule
+                .onNodeWithTag("inventorySearchContainer")
+                .fetchSemanticsNode()
+                .size.height
+        assertEquals(initialHeight, afterInputHeight)
         restoration.emulateSavedInstanceStateRestore()
         composeRule.onNodeWithTag("inventorySearchInput").assertIsDisplayed().assertTextEquals("tao")
     }
@@ -135,8 +146,6 @@ class InventoryScreenTest {
                         foods = foods,
                     ),
             )
-        var catalogClicks = 0
-        var addFoodClicks = 0
         var openedFoodId: String? = null
 
         composeRule.setContent {
@@ -147,17 +156,14 @@ class InventoryScreenTest {
                     onFilterSelected = {},
                     onQueryChange = {},
                     onOpenFood = { openedFoodId = it },
-                    onOpenIngredientCatalog = { catalogClicks++ },
-                    onAddFood = { addFoodClicks++ },
                 )
             }
         }
 
         composeRule.onNodeWithText("Tổng 2 món", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("ngưỡng 3 ngày", substring = true).assertDoesNotExist()
-
-        composeRule.onNodeWithText("Danh mục nguyên liệu").assertIsDisplayed().performClick()
-        composeRule.onNodeWithText("Thêm thực phẩm").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Danh mục nguyên liệu").assertDoesNotExist()
+        composeRule.onNodeWithText("Thêm thực phẩm").assertDoesNotExist()
 
         composeRule.onNodeWithTag("inventoryFood_f_milk").assertIsDisplayed()
         composeRule.onNodeWithTag("expiryRibbon_f_milk").assertIsDisplayed()
@@ -187,10 +193,35 @@ class InventoryScreenTest {
         composeRule.onNodeWithTag("inventoryFood_f_milk").performClick()
 
         composeRule.runOnIdle {
-            assertEquals(1, catalogClicks)
-            assertEquals(1, addFoodClicks)
             assertEquals("f_milk", openedFoodId)
         }
+    }
+
+    @Test
+    fun allTwelveCategoriesRenderEvenWhenFridgeIsEmpty() {
+        var selectedCategory: String? = null
+        composeRule.setContent {
+            FridgeWiseTheme {
+                InventoryScreen(
+                    state = content(),
+                    onRefresh = {},
+                    onFilterSelected = {},
+                    onQueryChange = {},
+                    onCategorySelected = { selectedCategory = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("inventoryCategoryList").assertIsDisplayed()
+        InventoryCategoryIcons.STANDARD_CATEGORIES.forEach { category ->
+            composeRule
+                .onNodeWithTag("inventoryCategoryList")
+                .performScrollToNode(hasTestTag("inventoryCategory_$category"))
+            composeRule.onNodeWithTag("inventoryCategory_$category").assertIsDisplayed()
+        }
+
+        composeRule.onNodeWithTag("inventoryCategory_Khác").performClick()
+        composeRule.runOnIdle { assertEquals("Khác", selectedCategory) }
     }
 
     @Test

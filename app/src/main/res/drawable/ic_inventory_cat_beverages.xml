@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Category: Đồ uống | Source: fluent-emoji-flat:cup-with-straw (MIT) https://api.iconify.design/fluent-emoji-flat/cup-with-straw.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:fillColor="#FFCA0B4A"
+        android:pathData="M15.25 2.75A.75.75 0 0 1 16 2h4v1.5h-3.25V8a.75.75 0 0 1-1.5 0z" />
+    <path
+        android:fillColor="#FF990838"
+        android:pathData="M20.5 2.75c0 .414-.224.75-.5.75s-.5-.336-.5-.75s.224-.75.5-.75s.5.336.5.75" />
+    <path
+        android:fillColor="#FFCDC4D6"
+        android:pathData="m11 9l.5-1l.007-.013C11.75 7.507 12.009 7 13 7h6c1 0 1.263.509 1.5 1l.5 1v1H11zM9.5 29l-.916-11l.198-.141l7.2-3.466l7.202 3.466l.233.141l-.917 11c-.04.556-.5 1-1 1h-11c-.5 0-.935-.45-1-1" />
+    <path
+        android:fillColor="#FFE5336D"
+        android:pathData="M23.417 18H8.583L8 11l8-.5l8 .5z" />
+    <path
+        android:fillColor="#FFF3EEF8"
+        android:pathData="M7 10a1 1 0 0 1 1-1h16a1 1 0 1 1 0 2H8a1 1 0 0 1-1-1" />
+</vector>

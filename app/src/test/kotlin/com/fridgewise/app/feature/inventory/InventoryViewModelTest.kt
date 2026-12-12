@@ -7,12 +7,15 @@ import com.fridgewise.app.domain.model.FridgeRole
 import com.fridgewise.app.domain.model.JoinFridgeResult
 import com.fridgewise.app.domain.repository.FridgeRepository
 import com.fridgewise.app.domain.usecase.LoadFridgeWorkspaceUseCase
+import com.fridgewise.app.feature.ingredient.CatalogIngredient
+import com.fridgewise.app.feature.ingredient.CatalogPage
+import com.fridgewise.app.feature.ingredient.IngredientRepository
+import com.fridgewise.app.feature.inventory.domain.FoodError
 import com.fridgewise.app.feature.inventory.domain.InventoryDashboard
 import com.fridgewise.app.feature.inventory.domain.InventoryFilter
 import com.fridgewise.app.feature.inventory.domain.InventoryFood
 import com.fridgewise.app.feature.inventory.domain.InventoryRepository
 import com.fridgewise.app.feature.inventory.domain.InventorySummary
-import com.fridgewise.app.feature.inventory.domain.ManualFood
 import com.fridgewise.app.feature.inventory.domain.NoAccessibleFridgesException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -28,10 +31,11 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import java.math.BigDecimal
 import java.time.LocalDate
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -43,14 +47,14 @@ class InventoryViewModelTest {
     @After fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun `loads active fridge and filters accent insensitive query and category`() =
+    fun `loads active fridge and filters by status without filtering foods by query`() =
         runTest(dispatcher) {
-            val viewModel = InventoryViewModel(FakeInventoryRepository(dashboard()))
+            val viewModel = InventoryViewModel(FakeInventoryRepository(dashboard()), FakeIngredientRepository())
             viewModel.refresh()
             advanceUntilIdle()
 
             viewModel.selectFilter(InventoryFilter.USE_TODAY)
-            viewModel.onQueryChange("sua")
+            viewModel.onQueryChange("rau")
             advanceTimeBy(InventoryViewModel.SEARCH_DEBOUNCE_MS)
             advanceUntilIdle()
 
@@ -62,7 +66,11 @@ class InventoryViewModelTest {
     @Test
     fun `shows empty state when user has no accessible fridge`() =
         runTest(dispatcher) {
-            val viewModel = InventoryViewModel(FakeInventoryRepository(failure = NoAccessibleFridgesException()))
+            val viewModel =
+                InventoryViewModel(
+                    FakeInventoryRepository(failure = NoAccessibleFridgesException()),
+                    FakeIngredientRepository(),
+                )
             viewModel.refresh()
             advanceUntilIdle()
 
@@ -72,7 +80,11 @@ class InventoryViewModelTest {
     @Test
     fun `keeps network error distinct from empty inventory`() =
         runTest(dispatcher) {
-            val viewModel = InventoryViewModel(FakeInventoryRepository(failure = IllegalStateException("Offline")))
+            val viewModel =
+                InventoryViewModel(
+                    FakeInventoryRepository(failure = IllegalStateException("Offline")),
+                    FakeIngredientRepository(),
+                )
             viewModel.refresh()
             advanceUntilIdle()
 
@@ -131,7 +143,7 @@ class InventoryViewModelTest {
                 val first = CompletableDeferred<Result<InventoryDashboard>>()
                 val second = CompletableDeferred<Result<InventoryDashboard>>()
                 val repository = QueuedInventoryRepository(listOf(first, second))
-                val viewModel = InventoryViewModel(repository)
+                val viewModel = InventoryViewModel(repository, FakeIngredientRepository())
                 viewModel.refresh()
                 runCurrent()
                 viewModel.refresh()
@@ -155,7 +167,11 @@ class InventoryViewModelTest {
             )) {
                 val initial = CompletableDeferred(Result.success(dashboard()))
                 val failure = CompletableDeferred<Result<InventoryDashboard>>(Result.failure(error))
-                val viewModel = InventoryViewModel(QueuedInventoryRepository(listOf(initial, failure)))
+                val viewModel =
+                    InventoryViewModel(
+                        QueuedInventoryRepository(listOf(initial, failure)),
+                        FakeIngredientRepository(),
+                    )
                 viewModel.refresh()
                 advanceUntilIdle()
                 viewModel.refresh()
@@ -170,7 +186,11 @@ class InventoryViewModelTest {
         runTest(dispatcher) {
             val initial = CompletableDeferred(Result.success(dashboard()))
             val pending = CompletableDeferred<Result<InventoryDashboard>>()
-            val viewModel = InventoryViewModel(QueuedInventoryRepository(listOf(initial, pending)))
+            val viewModel =
+                InventoryViewModel(
+                    QueuedInventoryRepository(listOf(initial, pending)),
+                    FakeIngredientRepository(),
+                )
             viewModel.refresh()
             advanceUntilIdle()
             viewModel.refresh()
@@ -193,60 +213,72 @@ class InventoryViewModelTest {
         }
 
     @Test
-    fun `manual intake sends normalized values once and reuses the key on retry`() =
+    fun `onQueryChange debounces and searches IngredientRepository without changing filteredFoods`() =
         runTest(dispatcher) {
-            val repository = FakeInventoryRepository(dashboard())
-            repository.writeFailure = FridgeError.Network("Offline")
-            val viewModel = InventoryViewModel(repository)
+            val tomato = CatalogIngredient("ing-1", "Cà chua", "Rau củ", null, "kg")
+            val ingredientRepo =
+                FakeIngredientRepository(
+                    searchHandler = { query, offset ->
+                        assertEquals("ca chua", query)
+                        assertEquals(0, offset)
+                        CatalogPage(listOf(tomato), hasMore = false)
+                    },
+                )
+            val viewModel = InventoryViewModel(FakeInventoryRepository(dashboard()), ingredientRepo)
             viewModel.refresh()
             advanceUntilIdle()
-            viewModel.openManualFood()
-            viewModel.saveManualFood()
-            assertTrue(requireNotNull(viewModel.manualFood.value).showErrors)
-            assertTrue(repository.writes.isEmpty())
+            viewModel.selectFilter(InventoryFilter.USE_TODAY)
 
-            viewModel.updateManualFood(ManualFoodField.NAME, " Táo ")
-            viewModel.updateManualFood(ManualFoodField.QUANTITY, "1,25")
-            viewModel.updateManualFood(ManualFoodField.UNIT, " KG ")
-            viewModel.updateManualFood(ManualFoodField.EXPIRY_DATE, "31/02/2028")
-            viewModel.updateManualFood(ManualFoodField.PRICE, "25.000 đ")
-            viewModel.saveManualFood()
-            assertTrue(repository.writes.isEmpty())
+            viewModel.onQueryChange("ca chua")
+            var content = viewModel.uiState.value as InventoryUiState.Content
+            assertTrue(content.isSearchingIngredients)
+            assertTrue(ingredientRepo.queries.isEmpty())
+            assertEquals(listOf("today"), content.filteredFoods.map { it.id })
 
-            viewModel.updateManualFood(ManualFoodField.EXPIRY_DATE, "29/02/2028")
-            viewModel.saveManualFood()
-            viewModel.saveManualFood()
-            assertTrue(requireNotNull(viewModel.manualFood.value).isSaving)
+            advanceTimeBy(InventoryViewModel.SEARCH_DEBOUNCE_MS)
             advanceUntilIdle()
-            val first = repository.writes.single()
-            assertEquals("f1", first.first)
-            assertEquals(ManualFood("Táo", BigDecimal("1.25"), "kg", LocalDate.of(2028, 2, 29), 25_000), first.second)
-            assertEquals("Offline", viewModel.manualFood.value?.saveError)
 
-            repository.writeFailure = null
-            viewModel.updateManualFood(ManualFoodField.PRICE, "25000")
-            viewModel.saveManualFood()
-            advanceUntilIdle()
-            assertEquals(listOf(first, first), repository.writes)
-            assertEquals(null, viewModel.manualFood.value)
-            assertEquals(2, repository.loads)
+            content = viewModel.uiState.value as InventoryUiState.Content
+            assertFalse(content.isSearchingIngredients)
+            assertNull(content.ingredientSearchError)
+            assertEquals(listOf(tomato), content.ingredientSearchResults)
+            assertEquals(listOf("ca chua" to 0), ingredientRepo.queries)
+            assertEquals(listOf("today"), content.filteredFoods.map { it.id })
         }
 
     @Test
-    fun `viewer cannot open manual intake`() =
+    fun `clearing query cancels pending search and resets results and errors without network call`() =
         runTest(dispatcher) {
-            val readOnly = dashboard().let { it.copy(fridge = it.fridge.copy(role = FridgeRole.VIEWER)) }
-            val repository = FakeInventoryRepository(readOnly)
-            val viewModel = InventoryViewModel(repository)
+            val ingredientRepo =
+                FakeIngredientRepository(
+                    searchHandler = { _, _ -> throw FoodError.Network() },
+                )
+            val viewModel = InventoryViewModel(FakeInventoryRepository(dashboard()), ingredientRepo)
             viewModel.refresh()
             advanceUntilIdle()
-            viewModel.openManualFood()
-            assertEquals(null, viewModel.manualFood.value)
-            assertTrue(repository.writes.isEmpty())
+
+            viewModel.onQueryChange("thit")
+            advanceTimeBy(InventoryViewModel.SEARCH_DEBOUNCE_MS)
+            advanceUntilIdle()
+            var content = viewModel.uiState.value as InventoryUiState.Content
+            assertTrue(content.ingredientSearchError is FoodError.Network)
+
+            viewModel.onQueryChange("ca")
+            assertTrue((viewModel.uiState.value as InventoryUiState.Content).isSearchingIngredients)
+            viewModel.onQueryChange("   ")
+            advanceTimeBy(InventoryViewModel.SEARCH_DEBOUNCE_MS)
+            advanceUntilIdle()
+
+            content = viewModel.uiState.value as InventoryUiState.Content
+            assertEquals("   ", content.query)
+            assertFalse(content.isSearchingIngredients)
+            assertNull(content.ingredientSearchError)
+            assertTrue(content.ingredientSearchResults.isEmpty())
+            assertEquals(1, ingredientRepo.queries.size)
         }
 
     @Test
-    fun `derives non empty categories with representative food prioritizing image url`() =
+    fun `always exposes all 12 standard categories ordered by item count`() =
         runTest(dispatcher) {
             val today = LocalDate.parse("2026-11-28")
             val foods =
@@ -259,7 +291,7 @@ class InventoryViewModelTest {
                         quantity = 1.0,
                         unit = "bó",
                         expiryDate = today.plusDays(5),
-                        category = "Rau & quả dùng nấu ăn",
+                        category = "Rau củ",
                         imageUrl = null,
                     ),
                     InventoryFood(
@@ -270,7 +302,7 @@ class InventoryViewModelTest {
                         quantity = 2.0,
                         unit = "quả",
                         expiryDate = today.plusDays(5),
-                        category = "Rau & quả dùng nấu ăn",
+                        category = "Rau củ",
                         imageUrl = "https://example.com/tomato.webp",
                     ),
                     InventoryFood(
@@ -281,7 +313,7 @@ class InventoryViewModelTest {
                         quantity = 0.5,
                         unit = "kg",
                         expiryDate = today.plusDays(5),
-                        category = "Thịt gia cầm",
+                        category = "Thịt, cá & trứng",
                         imageUrl = null,
                     ),
                 )
@@ -291,15 +323,42 @@ class InventoryViewModelTest {
                     summary = InventorySummary(3, 3, 0, 0, 0, today, 3),
                     foods = foods,
                 )
-            val viewModel = InventoryViewModel(FakeInventoryRepository(customDashboard))
+            val viewModel = InventoryViewModel(FakeInventoryRepository(customDashboard), FakeIngredientRepository())
             viewModel.refresh()
             advanceUntilIdle()
 
             val content = viewModel.uiState.value as InventoryUiState.Content
-            assertEquals(listOf("Rau & quả dùng nấu ăn", "Thịt gia cầm"), content.categories.map { it.name })
-            assertEquals(listOf(2, 1), content.categories.map { it.itemCount })
-            assertEquals("v2", content.categories[0].representativeFood.id)
-            assertEquals("m1", content.categories[1].representativeFood.id)
+            assertEquals(12, content.categories.size)
+            assertEquals(InventoryCategoryIcons.STANDARD_CATEGORIES.toSet(), content.categories.map { it.name }.toSet())
+            assertEquals(listOf("Rau củ", "Thịt, cá & trứng"), content.categories.take(2).map { it.name })
+            assertEquals(listOf(2, 1), content.categories.take(2).map { it.itemCount })
+            assertTrue(content.categories.drop(2).all { it.itemCount == 0 })
+            assertEquals(
+                12,
+                content.categories
+                    .map { it.iconRes }
+                    .distinct()
+                    .size,
+            )
+        }
+
+    @Test
+    fun `always exposes all 12 standard categories even when fridge is empty`() =
+        runTest(dispatcher) {
+            val today = LocalDate.parse("2026-11-28")
+            val emptyDashboard =
+                InventoryDashboard(
+                    fridge = Fridge("f1", "Tủ bếp", FridgeRole.OWNER),
+                    summary = InventorySummary(0, 0, 0, 0, 0, today, 3),
+                    foods = emptyList(),
+                )
+            val viewModel = InventoryViewModel(FakeInventoryRepository(emptyDashboard), FakeIngredientRepository())
+            viewModel.refresh()
+            advanceUntilIdle()
+
+            val content = viewModel.uiState.value as InventoryUiState.Content
+            assertEquals(InventoryCategoryIcons.STANDARD_CATEGORIES, content.categories.map { it.name })
+            assertTrue(content.categories.all { it.itemCount == 0 })
         }
 
     @Test
@@ -316,7 +375,7 @@ class InventoryViewModelTest {
                         quantity = 1.0,
                         unit = "bó",
                         expiryDate = today.plusDays(5),
-                        category = "Rau & quả dùng nấu ăn",
+                        category = "Rau củ",
                     ),
                     InventoryFood(
                         id = "f_dairy",
@@ -326,7 +385,7 @@ class InventoryViewModelTest {
                         quantity = 2.0,
                         unit = "hộp",
                         expiryDate = today.plusDays(6),
-                        category = "Sữa & phô mai",
+                        category = "Sữa & chế phẩm",
                     ),
                 )
             val customDashboard =
@@ -335,19 +394,24 @@ class InventoryViewModelTest {
                     summary = InventorySummary(2, 2, 0, 0, 0, today, 3),
                     foods = foods,
                 )
-            val viewModel = InventoryViewModel(FakeInventoryRepository(customDashboard))
+            val viewModel = InventoryViewModel(FakeInventoryRepository(customDashboard), FakeIngredientRepository())
             viewModel.refresh()
             advanceUntilIdle()
 
-            viewModel.selectCategory("Sữa & phô mai")
+            viewModel.selectCategory("Sữa & chế phẩm")
             var content = viewModel.uiState.value as InventoryUiState.Content
-            assertEquals("Sữa & phô mai", content.selectedCategory)
+            assertEquals("Sữa & chế phẩm", content.selectedCategory)
             assertEquals(listOf("f_dairy"), content.filteredFoods.map { it.id })
 
-            viewModel.selectCategory("Sữa & phô mai")
+            viewModel.selectCategory("Sữa & chế phẩm")
             content = viewModel.uiState.value as InventoryUiState.Content
             assertEquals(null, content.selectedCategory)
             assertEquals(listOf("f_veg", "f_dairy"), content.filteredFoods.map { it.id })
+
+            viewModel.selectCategory("Đồ uống")
+            content = viewModel.uiState.value as InventoryUiState.Content
+            assertEquals("Đồ uống", content.selectedCategory)
+            assertTrue(content.filteredFoods.isEmpty())
         }
 
     private class QueuedInventoryRepository(
@@ -359,35 +423,31 @@ class InventoryViewModelTest {
             val response = responses[calls++]
             return withContext(NonCancellable) { response.await().getOrThrow() }
         }
-
-        override suspend fun addManualFood(
-            fridgeId: String,
-            food: ManualFood,
-            idempotencyKey: String,
-        ): Unit = error("Unexpected write")
     }
 
     private class FakeInventoryRepository(
         private val result: InventoryDashboard? = null,
         private val failure: Exception? = null,
     ) : InventoryRepository {
-        var loads = 0
-        var writeFailure: FridgeError? = null
-        val writes = mutableListOf<Triple<String, ManualFood, String>>()
-
         override suspend fun loadDashboard(): InventoryDashboard {
-            loads++
             failure?.let { throw it }
             return requireNotNull(result)
         }
+    }
 
-        override suspend fun addManualFood(
-            fridgeId: String,
-            food: ManualFood,
-            idempotencyKey: String,
-        ) {
-            writes += Triple(fridgeId, food, idempotencyKey)
-            writeFailure?.let { throw it }
+    private class FakeIngredientRepository(
+        private val searchHandler: suspend (String, Int) -> CatalogPage<CatalogIngredient> = { _, _ ->
+            CatalogPage(emptyList(), hasMore = false)
+        },
+    ) : IngredientRepository {
+        val queries = mutableListOf<Pair<String, Int>>()
+
+        override suspend fun search(
+            query: String,
+            offset: Int,
+        ): CatalogPage<CatalogIngredient> {
+            queries += query to offset
+            return searchHandler(query, offset)
         }
     }
 

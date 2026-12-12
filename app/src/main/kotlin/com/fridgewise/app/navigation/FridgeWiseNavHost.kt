@@ -45,10 +45,6 @@ import com.fridgewise.app.feature.chomp.ChompColors
 import com.fridgewise.app.feature.chomp.ChompSplashRoute
 import com.fridgewise.app.feature.chomp.ChompSystemBarsEffect
 import com.fridgewise.app.feature.fridge.FridgeManagementRoute
-import com.fridgewise.app.feature.ingredient.IngredientCatalogDestination
-import com.fridgewise.app.feature.ingredient.IngredientCatalogRoute
-import com.fridgewise.app.feature.ingredient.IngredientDestination
-import com.fridgewise.app.feature.ingredient.IngredientDetailRoute
 import com.fridgewise.app.feature.intake.ScanFlowRoute
 import com.fridgewise.app.feature.intake.ScanModeChooserSheet
 import com.fridgewise.app.feature.inventory.InventoryRoute
@@ -452,9 +448,6 @@ fun FridgeWiseNavHost(
                     InventoryRoute(
                         onOpenFridgeManagement = onOpenFridgeManagement,
                         onSignInAgain = authViewModel::signOut,
-                        onOpenIngredientCatalog = {
-                            rootNavController.navigate(IngredientCatalogDestination) { launchSingleTop = true }
-                        },
                         onOpenFood = { foodId ->
                             rootNavController.navigate(FoodDetailDestination(foodId)) {
                                 launchSingleTop = true
@@ -464,27 +457,6 @@ fun FridgeWiseNavHost(
                             rootNavController.navigate(AccountDestination) { launchSingleTop = true }
                         },
                     )
-                },
-                inventoryGraph = { nav ->
-                    composable<IngredientCatalogDestination> {
-                        IngredientCatalogRoute(
-                            onBack = { nav.popBackStack() },
-                            onOpen = { id -> nav.navigate(IngredientDestination(id)) { launchSingleTop = true } },
-                            onSignInAgain = authViewModel::signOut,
-                        )
-                    }
-                    composable<IngredientDestination> { entry ->
-                        val destination = entry.toRoute<IngredientDestination>()
-                        IngredientDetailRoute(
-                            onBack = { nav.popBackStack() },
-                            onAction = { action ->
-                                nav.navigate(destination.copy(action = action))
-                            },
-                            onRecipe = openRecipe,
-                            onSaved = { nav.popBackStack<MainTabsDestination>(inclusive = false) },
-                            onSignInAgain = authViewModel::signOut,
-                        )
-                    }
                 },
                 recipeDetailScreen = { _, onBack -> withFavorites { RecipeDetailRoute(onBack = onBack) } },
                 foodDetailScreen = { _, onBack ->

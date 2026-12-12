@@ -10,18 +10,14 @@ import com.fridgewise.app.feature.inventory.domain.InventoryDashboard
 import com.fridgewise.app.feature.inventory.domain.InventoryFood
 import com.fridgewise.app.feature.inventory.domain.InventoryRepository
 import com.fridgewise.app.feature.inventory.domain.InventorySummary
-import com.fridgewise.app.feature.inventory.domain.ManualFood
 import com.fridgewise.app.feature.inventory.domain.NoAccessibleFridgesException
 import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import io.github.jan.supabase.postgrest.from
-import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
 import kotlinx.coroutines.CancellationException
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
 import retrofit2.HttpException
 import java.io.IOException
 import java.time.LocalDate
@@ -39,31 +35,6 @@ class SupabaseInventoryRepository
         private val ingredientImageResolver: IngredientImageResolver,
     ) : InventoryRepository {
         override suspend fun loadDashboard(): InventoryDashboard = safely { load() }
-
-        override suspend fun addManualFood(
-            fridgeId: String,
-            food: ManualFood,
-            idempotencyKey: String,
-        ) {
-            safely("Không thể lưu thực phẩm. Vui lòng thử lại.") {
-                val params =
-                    buildJsonObject {
-                        put("p_fridge_id", fridgeId)
-                        put("p_idempotency_key", idempotencyKey)
-                        put(
-                            "p_payload",
-                            buildJsonObject {
-                                put("name", food.name)
-                                put("qty_display", food.quantity)
-                                put("unit_display", food.unit)
-                                food.expiryDate?.let { put("expiry_date", it.toString()) }
-                                food.price?.let { put("price_vnd", it) }
-                            },
-                        )
-                    }
-                clientProvider.get().postgrest.rpc("add_manual_food", params)
-            }
-        }
 
         private suspend fun <T> safely(
             fallbackError: String = "Không thể tải dữ liệu tủ lạnh. Vui lòng thử lại.",

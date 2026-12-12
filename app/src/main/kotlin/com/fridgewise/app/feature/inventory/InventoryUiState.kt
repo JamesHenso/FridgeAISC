@@ -1,6 +1,9 @@
 package com.fridgewise.app.feature.inventory
 
+import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
+import com.fridgewise.app.feature.ingredient.CatalogIngredient
+import com.fridgewise.app.feature.inventory.domain.FoodError
 import com.fridgewise.app.feature.inventory.domain.InventoryDashboard
 import com.fridgewise.app.feature.inventory.domain.InventoryFilter
 import com.fridgewise.app.feature.inventory.domain.InventoryFood
@@ -9,21 +12,19 @@ import com.fridgewise.app.feature.inventory.domain.InventoryFood
 data class InventoryCategoryItem(
     val name: String,
     val itemCount: Int,
-    val representativeFood: InventoryFood,
+    @param:DrawableRes val iconRes: Int = InventoryCategoryIcons.iconForCategory(name),
 )
 
 internal fun InventoryFood.normalizedCategoryName(): String = category.trim().ifBlank { "Khác" }
 
 internal fun deriveInventoryCategories(foods: List<InventoryFood>): List<InventoryCategoryItem> {
-    if (foods.isEmpty()) return emptyList()
-    return foods
-        .groupBy { it.normalizedCategoryName() }
-        .map { (name, items) ->
-            val representative = items.firstOrNull { !it.imageUrl.isNullOrBlank() } ?: items.first()
+    val counts = foods.groupingBy { it.normalizedCategoryName() }.eachCount()
+    return InventoryCategoryIcons.STANDARD_CATEGORIES
+        .map { name ->
             InventoryCategoryItem(
                 name = name,
-                itemCount = items.size,
-                representativeFood = representative,
+                itemCount = counts[name] ?: 0,
+                iconRes = InventoryCategoryIcons.iconForCategory(name),
             )
         }.sortedByDescending { it.itemCount }
 }
@@ -45,6 +46,9 @@ sealed interface InventoryUiState {
         val selectedCategory: String? = null,
         val categories: List<InventoryCategoryItem> = deriveInventoryCategories(dashboard.foods),
         val filteredFoods: List<InventoryFood> = dashboard.foods,
+        val ingredientSearchResults: List<CatalogIngredient> = emptyList(),
+        val isSearchingIngredients: Boolean = false,
+        val ingredientSearchError: FoodError? = null,
         val isRefreshing: Boolean = false,
         val errorMessage: String? = null,
     ) : InventoryUiState

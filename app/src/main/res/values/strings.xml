@@ -449,15 +449,6 @@
     <string name="food_date_invalid">Nhập ngày hợp lệ theo dạng ngày/tháng/năm (ví dụ 29/02/2028).</string>
     <string name="food_price_invalid">Nhập số nguyên VND từ 0 trở lên.</string>
     <string name="food_price_out_of_range">Giá vượt quá giới hạn lưu trữ.</string>
-    <string name="manual_food_title">Thêm thực phẩm</string>
-    <string name="manual_food_name">Tên thực phẩm</string>
-    <string name="manual_food_name_invalid">Nhập tên thực phẩm hợp lệ.</string>
-    <string name="manual_food_quantity">Số lượng</string>
-    <string name="manual_food_quantity_invalid">Nhập số lượng lớn hơn 0, tối đa 10 chữ số nguyên và 4 chữ số lẻ.</string>
-    <string name="manual_food_save">Lưu</string>
-    <string name="manual_food_saving">Đang lưu…</string>
-    <string name="manual_food_cancel">Hủy</string>
-    <string name="sign_in_again_food">Đăng nhập lại</string>
 
     <!-- Report & Analytics -->
     <string name="report_period_week">Tuần</string>
