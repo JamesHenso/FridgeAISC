@@ -59,6 +59,13 @@ env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Retail AI: local outputs. data/winmart is crawled third-party content: never commit.
+retail-ai/data/winmart/
+retail-ai/data/winmart.stage/
+retail-ai/data/share/
+retail-ai/data/posts/
+retail-ai/data/demo/
+retail-ai/src/*.egg-info/
 
 # Local debug / index
 output.json

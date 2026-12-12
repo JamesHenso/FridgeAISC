@@ -1,0 +1,8 @@
+# Cài từ thư mục retail-ai:
+#   python -m pip install -r requirements.txt
+#
+# Dữ liệu, quét kho và luồng viết bài chỉ dùng Python standard library.
+# Chỉ cần SDK dưới đây khi .env chọn AI_PROVIDER=claude.
+anthropic
+# Chuyển ảnh crawl sang WebP và xóa nền (lệnh pack-images).
+pillow

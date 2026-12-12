@@ -1,0 +1,9 @@
+{
+  "near_expiry_days": 3,
+  "max_rewrites": 2,
+  "banned_phrases": [
+    "tốt nhất", "rẻ nhất", "ngon nhất", "số một", "số 1", "duy nhất",
+    "chữa bệnh", "trị bệnh", "chữa khỏi", "điều trị", "phòng bệnh", "giảm cân",
+    "mới sản xuất", "vừa sản xuất", "hoàn toàn an toàn"
+  ]
+}
