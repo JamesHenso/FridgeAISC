@@ -1,0 +1,161 @@
+﻿11-30 12:03:23.412   716   778 D BackupManagerService: [UserID:0] restoreAtInstall pkg=com.fridgewise.app token=f 
+11-30 12:03:23.439   716   778 I PackageManager: installation completed for package:com.fridgewise.app. Final code 
+11-30 12:03:23.841   716   949 D ShortcutService: adding package: com.fridgewise.app userId=0
+11-30 12:03:24.492   716   949 D ShortcutService: changing package: com.fridgewise.app userId=0
+11-30 12:03:29.081   716   745 I ActivityManager: Start proc 4034:com.fridgewise.app/u0a244 for next-top-activity 
+11-30 12:03:31.442  4034  4034 D ActivityThread: Set OS env TMPDIR to /data/user/0/com.fridgewise.app/cache
+11-30 12:03:36.440   716   854 I ImeTracker: com.fridgewise.app:9c11840e: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:03:36.459  4034  4034 I ImeTracker: com.fridgewise.app:9c11840e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:03:41.045   716   805 I AppsFilter: interaction: PackageSetting{7355048 com.fridgewise.app/10244} -> 
+11-30 12:03:41.149  4034  4034 I ImeTracker: com.fridgewise.app:37ea0ba5: onRequestShow at ORIGIN_CLIENT reason 
+11-30 12:03:41.208  4034  4034 I ImeTracker: com.fridgewise.app:3ab12ee2: onRequestShow at ORIGIN_CLIENT reason 
+11-30 12:03:41.209  4034  4034 I ImeTracker: com.fridgewise.app:3ab12ee2: onCancelled at 
+11-30 12:03:46.302  4034  4034 I ImeTracker: com.fridgewise.app:37ea0ba5: onShown
+11-30 12:03:57.070   716  2249 I AppsFilter: interaction: PackageSetting{7355048 com.fridgewise.app/10244} -> 
+11-30 12:03:57.111  4034  4034 I ImeTracker: com.fridgewise.app:f74b2a9d: onRequestShow at ORIGIN_CLIENT reason 
+11-30 12:03:57.112  4034  4034 I ImeTracker: com.fridgewise.app:f74b2a9d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 12:03:57.113   716   854 I ImeTracker: com.fridgewise.app:148e2666: onRequestShow at ORIGIN_SERVER reason 
+11-30 12:03:57.136  4034  4034 I ImeTracker: com.fridgewise.app:c61be9f3: onRequestShow at ORIGIN_CLIENT reason 
+11-30 12:03:57.137  4034  4034 I ImeTracker: com.fridgewise.app:c61be9f3: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 12:04:02.454  4034  4034 I ImeTracker: com.fridgewise.app:7a7297c5: onRequestHide at ORIGIN_CLIENT reason 
+11-30 12:04:02.579  4034  4034 I ImeTracker: com.fridgewise.app:148e2666: onCancelled at 
+11-30 12:04:02.800  1667  1667 I ImeTracker: com.fridgewise.app:7a7297c5: onHidden
+11-30 12:04:45.266   716   854 I ImeTracker: com.fridgewise.app:a9eee26a: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:04:45.294  4034  4034 I ImeTracker: com.fridgewise.app:a9eee26a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:04:47.329   716   854 I ImeTracker: com.fridgewise.app:60f88eb6: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:04:47.332  4034  4034 I ImeTracker: com.fridgewise.app:60f88eb6: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:04:48.395   716   854 I ImeTracker: com.fridgewise.app:62cc1214: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:04:48.437  4034  4034 I ImeTracker: com.fridgewise.app:62cc1214: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:04:49.785   716   854 I ImeTracker: com.fridgewise.app:a90c7e62: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:04:49.790  4034  4034 I ImeTracker: com.fridgewise.app:a90c7e62: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:05:16.648   716   854 I ImeTracker: com.fridgewise.app:b04e6f4e: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:05:16.698  4034  4034 I ImeTracker: com.fridgewise.app:b04e6f4e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:05:17.474   716  2229 I AppsFilter: interaction: PackageSetting{7355048 com.fridgewise.app/10244} -> 
+11-30 12:05:17.502  4034  4034 I ImeTracker: com.fridgewise.app:69ad42b3: onRequestShow at ORIGIN_CLIENT reason 
+11-30 12:05:17.537  4034  4034 I ImeTracker: com.fridgewise.app:8cff174e: onRequestShow at ORIGIN_CLIENT reason 
+11-30 12:05:17.538  4034  4034 I ImeTracker: com.fridgewise.app:8cff174e: onCancelled at 
+11-30 12:05:17.971  4034  4034 I ImeTracker: com.fridgewise.app:69ad42b3: onShown
+11-30 12:05:25.363  4034  4034 I ImeTracker: com.fridgewise.app:a6314eda: onRequestHide at ORIGIN_CLIENT reason 
+11-30 12:05:25.616  1667  1667 I ImeTracker: com.fridgewise.app:a6314eda: onHidden
+11-30 12:05:29.070   716   854 I ImeTracker: com.fridgewise.app:5b545c65: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:05:29.074  4034  4034 I ImeTracker: com.fridgewise.app:5b545c65: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:05:32.151   716   854 I ImeTracker: com.fridgewise.app:4d233598: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:05:32.212  4034  4034 I ImeTracker: com.fridgewise.app:4d233598: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:05:37.761   716   854 I ImeTracker: com.fridgewise.app:af5856ac: onRequestHide at ORIGIN_SERVER reason 
+11-30 12:05:37.774  4034  4034 I ImeTracker: com.fridgewise.app:af5856ac: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 12:34:37.844  4034  4041 I .fridgewise.app: Background young concurrent mark compact GC freed 4480KB AllocSpace 
+11-30 12:34:37.844  4034  4041 W .fridgewise.app: Reducing the number of considered missed Gc histogram windows from 
+11-30 13:00:12.925  4034  4034 W .fridgewise.app: Verification of androidx.collection.IntObjectMap androidx.compose.ui.
+11-30 13:00:41.199   716   854 I ImeTracker: com.fridgewise.app:2c27b3a4: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:00:41.247  4034  4034 I ImeTracker: com.fridgewise.app:2c27b3a4: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:00:52.521   716  1860 I AppsFilter: interaction: PackageSetting{7355048 com.fridgewise.app/10244} -> 
+11-30 13:00:52.661  4034  4034 I ImeTracker: com.fridgewise.app:ce155bbb: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:00:52.801  4034  4034 I ImeTracker: com.fridgewise.app:0f5a9aed: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:00:52.802  4034  4034 I ImeTracker: com.fridgewise.app:0f5a9aed: onCancelled at 
+11-30 13:00:55.112  4034  4034 I ImeTracker: com.fridgewise.app:ce155bbb: onShown
+11-30 13:01:19.129  4034  4034 I ImeTracker: com.fridgewise.app:3c432599: onRequestHide at ORIGIN_CLIENT reason 
+11-30 13:01:19.527  1667  1667 I ImeTracker: com.fridgewise.app:3c432599: onHidden
+11-30 13:01:22.285   716   854 I ImeTracker: com.fridgewise.app:639dbb53: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:01:22.347  4034  4034 I ImeTracker: com.fridgewise.app:639dbb53: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:01:26.410  4034  4041 I .fridgewise.app: Background concurrent mark compact GC freed 6301KB AllocSpace bytes, 
+11-30 13:01:41.468   716   854 I ImeTracker: com.fridgewise.app:c0406ccb: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:01:41.545  4034  4034 I ImeTracker: com.fridgewise.app:c0406ccb: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:01:56.424   716  2081 I AppsFilter: interaction: PackageSetting{7355048 com.fridgewise.app/10244} -> 
+11-30 13:01:56.488  4034  4034 I ImeTracker: com.fridgewise.app:9fd48410: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:01:56.770  4034  4034 I ImeTracker: com.fridgewise.app:9aaac674: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:01:56.771  4034  4034 I ImeTracker: com.fridgewise.app:9aaac674: onCancelled at 
+11-30 13:01:57.460  4034  4034 I ImeTracker: com.fridgewise.app:9fd48410: onShown
+11-30 13:02:10.821  4034  4034 I ImeTracker: com.fridgewise.app:8f3e724b: onRequestHide at ORIGIN_CLIENT reason 
+11-30 13:02:11.100  1667  1667 I ImeTracker: com.fridgewise.app:8f3e724b: onHidden
+11-30 13:02:13.645   716   854 I ImeTracker: com.fridgewise.app:1f1a2d9e: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:02:13.698  4034  4034 I ImeTracker: com.fridgewise.app:1f1a2d9e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:02:36.775   716  2229 I ActivityManager: Force stopping com.fridgewise.app appid=10244 user=0: from pid 30985
+11-30 13:02:36.785   716  2229 I ActivityManager: Killing 4034:com.fridgewise.app/u0a244 (adj 0): stop 
+11-30 13:02:37.065  1167  1167 D CarrierSvcBindHelper: onHandleForceStop: [com.fridgewise.app]
+11-30 13:02:37.143   716  1496 I ImeTracker: com.fridgewise.app:f970f3d7: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:02:37.144   716  1496 I ImeTracker: com.fridgewise.app:f970f3d7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-30 13:02:37.144   716  1465 V ActivityManager: Got obituary of 4034:com.fridgewise.app
+11-30 13:02:40.316 30993 30993 W Monkey  : args: [-p, com.fridgewise.app, -c, android.intent.category.LAUNCHER, 1]
+11-30 13:02:40.385 30993 30993 W Monkey  :  arg: "com.fridgewise.app"
+11-30 13:02:40.386 30993 30993 W Monkey  : data="com.fridgewise.app"
+11-30 13:02:41.253 31042 31042 I Zygote  : Process 31042 created for com.fridgewise.app
+11-30 13:02:41.253 31042 31042 I .fridgewise.app: Late-enabling -Xcheck:jni
+11-30 13:02:41.422 31042 31042 I .fridgewise.app: Using generational CollectorTypeCMC GC.
+11-30 13:02:41.425 31042 31042 W .fridgewise.app: Unexpected CPU variant for x86: x86_64.
+11-30 13:02:41.425 31042 31042 W .fridgewise.app: Known variants: atom, sandybridge, silvermont, goldmont, 
+11-30 13:02:41.555   716   745 I ActivityManager: Start proc 31042:com.fridgewise.app/u0a244 for next-top-activity 
+11-30 13:02:46.195 31042 31042 D nativeloader: Configuring clns-9 for other apk 
+11-30 13:02:46.225 31042 31042 D ActivityThread: Set OS env TMPDIR to /data/user/0/com.fridgewise.app/cache
+11-30 13:02:46.238 31042 31042 V GraphicsEnvironment: com.fridgewise.app is not listed in per-application setting
+11-30 13:02:46.706 31042 31042 D .fridgewise.app: Initializing ProtoLog
+11-30 13:02:50.305 31042 31047 I .fridgewise.app: Compiler allocated 4529KB to compile void 
+11-30 13:02:50.555 31042 31042 I .fridgewise.app: hiddenapi: Accessing hidden method 
+11-30 13:02:51.518 31042 31048 I .fridgewise.app: Background concurrent mark compact GC freed 3108KB AllocSpace bytes, 
+11-30 13:02:53.364 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 2464KB AllocSpace 
+11-30 13:02:53.748 31042 31048 I .fridgewise.app: Background concurrent mark compact GC freed 1184KB AllocSpace bytes, 
+11-30 13:02:55.082 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 3648KB AllocSpace 
+11-30 13:02:55.923   716   735 I ActivityTaskManager: Displayed com.fridgewise.app/.MainActivity for user 0: +14s953ms
+11-30 13:02:56.141 31042 31224 D ProfileInstaller: Installing profile for com.fridgewise.app
+11-30 13:02:56.150   716   854 I ImeTracker: com.fridgewise.app:df2070fe: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:02:56.429 31042 31042 I ImeTracker: com.fridgewise.app:df2070fe: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:02:58.708 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 1936KB AllocSpace 
+11-30 13:03:00.953 31042 31048 I .fridgewise.app: Background concurrent mark compact GC freed 896KB AllocSpace bytes, 
+11-30 13:04:49.549 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 8112KB AllocSpace 
+11-30 13:05:28.268   716   854 I ImeTracker: com.fridgewise.app:ad7eab15: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:05:28.276 31042 31042 I ImeTracker: com.fridgewise.app:ad7eab15: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:05:37.816   716   854 I ImeTracker: com.fridgewise.app:d7bb317d: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:05:37.823 31042 31042 I ImeTracker: com.fridgewise.app:d7bb317d: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:05:40.850 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 7763KB AllocSpace 
+11-30 13:06:05.659   716  2081 I AppsFilter: interaction: PackageSetting{b2d4b27 com.fridgewise.app/10244} -> 
+11-30 13:06:05.821 31042 31042 I ImeTracker: com.fridgewise.app:dc37b749: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:06:05.911 31042 31042 I ImeTracker: com.fridgewise.app:4b5f9cde: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:06:05.913 31042 31042 I ImeTracker: com.fridgewise.app:4b5f9cde: onCancelled at 
+11-30 13:06:07.002 31042 31042 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. 
+11-30 13:06:07.301 31042 31042 I ImeTracker: com.fridgewise.app:dc37b749: onShown
+11-30 13:06:12.559 31042 31047 I .fridgewise.app: Compiler allocated 4436KB to compile void 
+11-30 13:06:40.202 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 7920KB AllocSpace 
+11-30 13:06:49.945 31042 31042 I ImeTracker: com.fridgewise.app:401d1a5a: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:06:49.945 31042 31042 I ImeTracker: com.fridgewise.app:401d1a5a: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 13:06:50.133 31042 31042 I ImeTracker: com.fridgewise.app:a25bf3dc: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:06:50.135 31042 31042 I ImeTracker: com.fridgewise.app:a25bf3dc: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 13:06:55.291 31042 31042 I ImeTracker: com.fridgewise.app:fc666abb: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:06:55.292 31042 31042 I ImeTracker: com.fridgewise.app:fc666abb: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 13:06:55.297   716   854 I ImeTracker: com.fridgewise.app:d9d28ec8: onRequestShow at ORIGIN_SERVER reason 
+11-30 13:06:55.328 31042 31042 I ImeTracker: com.fridgewise.app:91e42c99: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:06:55.329 31042 31042 I ImeTracker: com.fridgewise.app:91e42c99: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 13:06:55.957   716  1496 I ImeTracker: com.fridgewise.app:d9d28ec8: onCancelled at 
+11-30 13:07:11.275 31042 31042 I ImeTracker: com.fridgewise.app:318f0242: onRequestHide at ORIGIN_CLIENT reason 
+11-30 13:07:11.657  1667  1667 I ImeTracker: com.fridgewise.app:318f0242: onHidden
+11-30 13:07:19.165 31042 31042 I ImeTracker: com.fridgewise.app:01743473: onRequestHide at ORIGIN_CLIENT reason 
+11-30 13:07:19.165 31042 31042 I ImeTracker: com.fridgewise.app:01743473: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:07:20.267 31042 31048 W .fridgewise.app: Cleared Reference was only reachable from finalizer (only reported 
+11-30 13:07:20.330 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 7200KB AllocSpace 
+11-30 13:08:19.375 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 5232KB AllocSpace 
+11-30 13:09:50.853   716   854 I ImeTracker: com.fridgewise.app:76f11407: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:09:50.873 31042 31042 I ImeTracker: com.fridgewise.app:76f11407: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:09:51.878   716   854 I ImeTracker: com.fridgewise.app:51111962: onRequestHide at ORIGIN_SERVER reason 
+11-30 13:09:51.896 31042 31042 I ImeTracker: com.fridgewise.app:51111962: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:09:52.258 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 5811KB AllocSpace 
+11-30 13:10:05.220   716  1023 I AppsFilter: interaction: PackageSetting{b2d4b27 com.fridgewise.app/10244} -> 
+11-30 13:10:05.270 31042 31042 I ImeTracker: com.fridgewise.app:e122e417: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:10:05.313 31042 31042 I ImeTracker: com.fridgewise.app:1957efb1: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:10:05.321 31042 31042 I ImeTracker: com.fridgewise.app:1957efb1: onCancelled at 
+11-30 13:10:06.011 31042 31042 I ImeTracker: com.fridgewise.app:e122e417: onShown
+11-30 13:10:15.046 31042 31042 I ImeTracker: com.fridgewise.app:0f9bfb46: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:10:15.046 31042 31042 I ImeTracker: com.fridgewise.app:0f9bfb46: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 13:10:15.047   716   854 I ImeTracker: com.fridgewise.app:d81dd97f: onRequestShow at ORIGIN_SERVER reason 
+11-30 13:10:15.066 31042 31042 I ImeTracker: com.fridgewise.app:28467eee: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:10:15.067 31042 31042 I ImeTracker: com.fridgewise.app:28467eee: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 13:10:15.420   716   730 I ImeTracker: com.fridgewise.app:d81dd97f: onCancelled at 
+11-30 13:10:16.474 31042 31042 I ImeTracker: com.fridgewise.app:d2fc234d: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:10:16.474 31042 31042 I ImeTracker: com.fridgewise.app:d2fc234d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 13:10:16.480   716   854 I ImeTracker: com.fridgewise.app:73d663a4: onRequestShow at ORIGIN_SERVER reason 
+11-30 13:10:16.502 31042 31042 I ImeTracker: com.fridgewise.app:127364fa: onRequestShow at ORIGIN_CLIENT reason 
+11-30 13:10:16.505 31042 31042 I ImeTracker: com.fridgewise.app:127364fa: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-30 13:10:16.630   716  2425 I ImeTracker: com.fridgewise.app:73d663a4: onCancelled at 
+11-30 13:10:23.651 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 5472KB AllocSpace 
+11-30 13:10:25.734 31042 31042 I ImeTracker: com.fridgewise.app:9a1342ff: onRequestHide at ORIGIN_CLIENT reason 
+11-30 13:10:26.125  1667  1667 I ImeTracker: com.fridgewise.app:9a1342ff: onHidden
+11-30 13:10:26.903 31042 31042 I ImeTracker: com.fridgewise.app:d2f7fbff: onRequestHide at ORIGIN_CLIENT reason 
+11-30 13:10:26.903 31042 31042 I ImeTracker: com.fridgewise.app:d2f7fbff: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-30 13:10:34.546 31042 31048 I .fridgewise.app: Background young concurrent mark compact GC freed 3808KB AllocSpace 

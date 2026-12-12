@@ -1,0 +1,54 @@
+
+> fridgewise-backend@0.1.0 check
+> npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build
+
+
+> fridgewise-backend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> fridgewise-backend@0.1.0 lint
+> eslint .
+
+
+> fridgewise-backend@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit
+
+
+> fridgewise-backend@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 D:/HCMUS_HK5/Mobile/Project/Code/FridgeWise-F04C/backend
+
+ ✓ test/unit/services/fridge.service.test.ts (16 tests) 37ms
+ ✓ test/unit/services/ocrAudit.service.test.ts (8 tests) 32ms
+ ✓ test/unit/config/env.test.ts (9 tests) 30ms
+ ✓ test/unit/services/scan.service.test.ts (13 tests) 174ms
+ ✓ test/unit/repositories/fallbackOcr.provider.test.ts (9 tests) 38ms
+ ✓ test/unit/repositories/ocrProviders.test.ts (6 tests) 66ms
+ ✓ test/unit/repositories/supabaseScan.repository.test.ts (19 tests) 93ms
+ ✓ test/unit/repositories/supabaseCatalog.repository.test.ts (6 tests) 232ms
+ ✓ test/unit/services/ocrCatalogMatcher.service.test.ts (6 tests) 120ms
+ ✓ test/unit/utils/appError.test.ts (4 tests) 13ms
+ ✓ test/unit/services/health.service.test.ts (4 tests) 20ms
+ ✓ test/unit/repositories/supabaseFridge.repository.test.ts (1 test) 16ms
+ ✓ test/unit/middlewares/validateAndError.test.ts (3 tests) 162ms
+ ✓ test/unit/middlewares/requestIdAndAsync.test.ts (2 tests) 139ms
+ ↓ test/live/f06.live.test.ts (11 tests | 11 skipped)
+ ✓ test/integration/health.integration.test.ts (7 tests) 211ms
+ ✓ test/integration/fridge.integration.test.ts (8 tests) 357ms
+ ✓ test/integration/scan.integration.test.ts (11 tests) 565ms
+
+ Test Files  17 passed | 1 skipped (18)
+      Tests  132 passed | 11 skipped (143)
+   Start at  14:29:26
+   Duration  3.24s (transform 2.88s, setup 0ms, collect 12.41s, tests 2.30s, environment 7ms, prepare 4.49s)
+
+
+> fridgewise-backend@0.1.0 build
+> tsc -p tsconfig.build.json
+
+

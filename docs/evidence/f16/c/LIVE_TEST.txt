@@ -1,0 +1,24 @@
+FW-F16-C — RecipeDetailLiveTest (live Supabase)
+================================================
+Date: 2026-12-04
+Device: emulator-5554, AVD Small_Phone, system image android-37.2 (google_apis_playstore_ps16k x86_64)
+Command: adb shell am instrument -w -e f16Live true -e class com.fridgewise.app.feature.recipe.detail.RecipeDetailLiveTest com.fridgewise.app.test/androidx.test.runner.AndroidJUnitRunner
+(installed via ./gradlew.bat installDebug installDebugAndroidTest — giữ nguyên session đăng nhập;
+ dùng am instrument thay connectedDebugAndroidTest vì task đó gỡ app mất session)
+Result: OK (1 test, 36.0s). Recipe cố định: "Miến gà trộn" (id 00c96c89-…, 12 dòng, khẩu phần gốc 2).
+
+Logcat F16C_EVIDENCE:
+12-04 11:10:47.380 19694 19726 I F16C_EVIDENCE: recipe=Miến gà trộn id=00c96c89-cbe0-4c78-9e17-838eb97e013b lines=12 tempFridge=d9c987e5-bd08-4b82-833c-912967ef642a
+12-04 11:10:50.060 19694 19726 I F16C_EVIDENCE: h1_emptyFridge=pass items=12 allMissing=true detail=Miến gà trộn
+12-04 11:10:51.123 19694 19726 I F16C_EVIDENCE: h2_seeded=pass A=AVAILABLE have=250.0 B=INSUFFICIENT missing=30.0
+12-04 11:10:51.410 19694 19726 I F16C_EVIDENCE: h3_servings2x=pass A_required=400.0 A_missing=150.0 B_missing=80.0
+12-04 11:10:52.040 19694 19726 I F16C_EVIDENCE: e1_expiredExcluded=pass availability=MISSING expiredInFridge=true
+12-04 11:10:52.525 19694 19726 I F16C_EVIDENCE: e2_unmeasurable=pass availability=POSSIBLY_AVAILABLE
+12-04 11:10:53.923 19694 19726 I F16C_EVIDENCE: e3_consumedExcluded=pass backToMissing=true reseeded=INSUFFICIENT
+12-04 11:10:54.489 19694 19726 I F16C_EVIDENCE: e4_errors=pass invalidServings=true notFound=true forbidden=true
+12-04 11:10:56.537 19694 19726 I F16C_EVIDENCE: e5_isolation=pass have=250.0 otherFridgeIgnored=true
+12-04 11:10:56.942 19694 19726 I F16C_EVIDENCE: e6_noIngredientId=pass manualLotIgnored=true availability=MISSING
+12-04 11:11:11.140 19694 19726 I F16C_EVIDENCE: ui_counters=pass have=2 need=10
+12-04 11:11:13.053 19694 19726 I F16C_EVIDENCE: ui_stepper=pass servings=3 have=1 need=11
+12-04 11:11:14.627 19694 19726 I F16C_EVIDENCE: ui_tick=pass prepared=1/11 needOnly=true
+12-04 11:11:18.033 19694 19726 I F16C_EVIDENCE: temporaryTestFridgesDeleted=true activeRestored=41fbeea0-0250-4c24-860e-09786df7ec53
