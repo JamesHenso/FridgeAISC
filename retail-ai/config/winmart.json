@@ -1,0 +1,30 @@
+{
+  "api_base": "https://api-crownx.winmart.vn",
+  "user_agent": "FridgeAISC-demo-crawler/0.1 (student project; low volume)",
+  "request_delay_seconds": 2.0,
+  "image_delay_seconds": 0.5,
+  "products_per_category": 10,
+  "exclude_products": ["10005240", "10005243", "10005244"],
+  "stores": [
+    {
+      "store_code": "1531",
+      "store_group": "1998",
+      "lookup": { "province": "HNI", "district": "HNI120", "ward": "HNI120101" }
+    },
+    {
+      "store_code": "1545",
+      "store_group": "1999",
+      "lookup": { "province": "HCM", "district": "HCM111", "ward": "HCM111101" }
+    }
+  ],
+  "categories": [
+    { "slug": "thit--c0111", "name": "Thịt" },
+    { "slug": "hai-san--c0113", "name": "Hải sản" },
+    { "slug": "rau-la--c01167", "name": "Rau lá" },
+    { "slug": "trai-cay-tuoi--c01173", "name": "Trái cây" },
+    { "slug": "sua-tuoi--c0133", "name": "Sữa tươi" },
+    { "slug": "sua-chua-vang-sua--c01169", "name": "Sữa chua" },
+    { "slug": "banh-mi--c0115", "name": "Bánh mì" },
+    { "slug": "trung--c01165", "name": "Trứng" }
+  ]
+}
