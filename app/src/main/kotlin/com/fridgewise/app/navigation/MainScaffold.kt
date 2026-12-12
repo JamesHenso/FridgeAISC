@@ -120,6 +120,7 @@ data class RecipeTopBarState(
 private enum class TopBarSlotMode {
     RECIPES_HOME,
     INVENTORY,
+    FAVORITES,
     MINIMAL,
 }
 
@@ -174,7 +175,6 @@ fun MainScaffold(
     onErrorShown: () -> Unit = {},
     navController: NavHostController = rememberNavController(),
     rootNavController: NavHostController = rememberNavController(),
-    inventoryGraph: NavGraphBuilder.(NavHostController) -> Unit = {},
     favoritesScreen: (@Composable () -> Unit)? = null,
     startDestination: Any = MainTabsDestination,
 ) {
@@ -188,7 +188,6 @@ fun MainScaffold(
     val currentFavoritesScreen by rememberUpdatedState(favoritesScreen)
     val currentFoodDetailScreen by rememberUpdatedState(foodDetailScreen)
     val currentAccountGraph by rememberUpdatedState(accountGraph)
-    val currentInventoryGraph by rememberUpdatedState(inventoryGraph)
     val currentOnErrorShown by rememberUpdatedState(onErrorShown)
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
@@ -233,6 +232,7 @@ fun MainScaffold(
                 when {
                     isRecipesHome -> TopBarSlotMode.RECIPES_HOME
                     selected == TopLevelDestination.INVENTORY -> TopBarSlotMode.INVENTORY
+                    selected == TopLevelDestination.FAVORITES -> TopBarSlotMode.FAVORITES
                     else -> TopBarSlotMode.MINIMAL
                 }
             ChompSystemBarsEffect(
@@ -264,6 +264,7 @@ fun MainScaffold(
                     when {
                         slotMode == TopBarSlotMode.RECIPES_HOME -> RecipeUiTokens.ListBgTop
                         slotMode == TopBarSlotMode.INVENTORY -> InventoryUiTokens.HeaderBgTop
+                        slotMode == TopBarSlotMode.FAVORITES -> InventoryUiTokens.PageCanvas
                         selected == TopLevelDestination.REPORT -> ReportUiTokens.CanvasBg
                         else -> MaterialTheme.colorScheme.background
                     },
@@ -279,6 +280,16 @@ fun MainScaffold(
                         density
                     }
                 }
+            val scaffoldContainerColor by animateColorAsState(
+                targetValue =
+                    if (slotMode == TopBarSlotMode.FAVORITES) {
+                        InventoryUiTokens.PageCanvas
+                    } else {
+                        MaterialTheme.colorScheme.background
+                    },
+                animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+                label = "MainScaffoldBg",
+            )
             val wordmarkStyle = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp)
 
             Scaffold(
@@ -288,137 +299,143 @@ fun MainScaffold(
                     } else {
                         Modifier
                     },
+                containerColor = scaffoldContainerColor,
                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
                 topBar = {
-                    CompositionLocalProvider(LocalDensity provides topBarDensity) {
-                        CenterAlignedTopAppBar(
-                            expandedHeight =
-                                if (slotMode == TopBarSlotMode.INVENTORY) {
-                                    44.dp
-                                } else {
-                                    TopAppBarDefaults.TopAppBarExpandedHeight
+                    if (slotMode != TopBarSlotMode.FAVORITES) {
+                        CompositionLocalProvider(LocalDensity provides topBarDensity) {
+                            CenterAlignedTopAppBar(
+                                expandedHeight =
+                                    if (slotMode == TopBarSlotMode.INVENTORY) {
+                                        44.dp
+                                    } else {
+                                        TopAppBarDefaults.TopAppBarExpandedHeight
+                                    },
+                                scrollBehavior = if (isRecipesHome) topAppBarScrollBehavior else null,
+                                navigationIcon = {
+                                    AnimatedContent(
+                                        targetState = slotMode,
+                                        transitionSpec = {
+                                            (
+                                                fadeIn(tween(180)) +
+                                                    scaleIn(initialScale = 0.92f, animationSpec = tween(180))
+                                            ) togetherWith (
+                                                fadeOut(tween(140)) +
+                                                    scaleOut(targetScale = 0.92f, animationSpec = tween(140))
+                                            )
+                                        },
+                                        label = "TopBarNavSlot",
+                                    ) { mode ->
+                                        when (mode) {
+                                            TopBarSlotMode.RECIPES_HOME -> {
+                                                val active = topBarState.isSearchVisible
+                                                RecipeTopBarActionButton(
+                                                    isActive = active,
+                                                    showActiveIndicator =
+                                                        !active && topBarState.hasActiveSearchQuery,
+                                                    inactiveIconRes = R.drawable.ic_recipe_search,
+                                                    activeIconRes = R.drawable.ic_recipe_close,
+                                                    contentDescription =
+                                                        stringResource(
+                                                            if (active) {
+                                                                R.string.recipe_topbar_search_close
+                                                            } else {
+                                                                R.string.recipe_topbar_search_open
+                                                            },
+                                                        ),
+                                                    testTag = "recipeTopSearchBtn",
+                                                    onClick = topBarState.onToggleSearch,
+                                                    modifier = Modifier.padding(start = 4.dp),
+                                                )
+                                            }
+
+                                            TopBarSlotMode.INVENTORY,
+                                            TopBarSlotMode.FAVORITES,
+                                            TopBarSlotMode.MINIMAL,
+                                            -> {
+                                                Unit
+                                            }
+                                        }
+                                    }
                                 },
-                            scrollBehavior = if (isRecipesHome) topAppBarScrollBehavior else null,
-                            navigationIcon = {
-                                AnimatedContent(
-                                    targetState = slotMode,
-                                    transitionSpec = {
-                                        (
-                                            fadeIn(tween(180)) +
-                                                scaleIn(initialScale = 0.92f, animationSpec = tween(180))
-                                        ) togetherWith (
-                                            fadeOut(tween(140)) +
-                                                scaleOut(targetScale = 0.92f, animationSpec = tween(140))
-                                        )
-                                    },
-                                    label = "TopBarNavSlot",
-                                ) { mode ->
-                                    when (mode) {
-                                        TopBarSlotMode.RECIPES_HOME -> {
-                                            val active = topBarState.isSearchVisible
-                                            RecipeTopBarActionButton(
-                                                isActive = active,
-                                                showActiveIndicator =
-                                                    !active && topBarState.hasActiveSearchQuery,
-                                                inactiveIconRes = R.drawable.ic_recipe_search,
-                                                activeIconRes = R.drawable.ic_recipe_close,
-                                                contentDescription =
-                                                    stringResource(
-                                                        if (active) {
-                                                            R.string.recipe_topbar_search_close
-                                                        } else {
-                                                            R.string.recipe_topbar_search_open
-                                                        },
-                                                    ),
-                                                testTag = "recipeTopSearchBtn",
-                                                onClick = topBarState.onToggleSearch,
-                                                modifier = Modifier.padding(start = 4.dp),
+                                title = {
+                                    FridgeWiseWordmark(
+                                        style = wordmarkStyle,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        autoSize =
+                                            TextAutoSize.StepBased(
+                                                minFontSize = 14.sp,
+                                                maxFontSize = wordmarkStyle.fontSize,
+                                            ),
+                                        onGreenHeader = slotMode == TopBarSlotMode.INVENTORY,
+                                    )
+                                },
+                                actions = {
+                                    AnimatedContent(
+                                        targetState = slotMode,
+                                        transitionSpec = {
+                                            (
+                                                fadeIn(tween(180)) +
+                                                    scaleIn(initialScale = 0.92f, animationSpec = tween(180))
+                                            ) togetherWith (
+                                                fadeOut(tween(140)) +
+                                                    scaleOut(targetScale = 0.92f, animationSpec = tween(140))
                                             )
-                                        }
+                                        },
+                                        label = "TopBarActionsSlot",
+                                    ) { mode ->
+                                        when (mode) {
+                                            TopBarSlotMode.RECIPES_HOME -> {
+                                                val active = topBarState.isCategoriesVisible
+                                                RecipeTopBarActionButton(
+                                                    isActive = active,
+                                                    showActiveIndicator =
+                                                        !active && topBarState.hasActiveCategory,
+                                                    inactiveIconRes = R.drawable.ic_recipe_categories_list,
+                                                    activeIconRes = R.drawable.ic_recipe_close,
+                                                    contentDescription =
+                                                        stringResource(
+                                                            if (active) {
+                                                                R.string.recipe_topbar_categories_close
+                                                            } else {
+                                                                R.string.recipe_topbar_categories_open
+                                                            },
+                                                        ),
+                                                    testTag = "recipeTopCategoriesBtn",
+                                                    onClick = topBarState.onToggleCategories,
+                                                    modifier = Modifier.padding(end = 4.dp),
+                                                )
+                                            }
 
-                                        TopBarSlotMode.INVENTORY,
-                                        TopBarSlotMode.MINIMAL,
-                                        -> {
-                                            Unit
+                                            TopBarSlotMode.INVENTORY,
+                                            TopBarSlotMode.FAVORITES,
+                                            -> {
+                                                Unit
+                                            }
+
+                                            TopBarSlotMode.MINIMAL -> {
+                                                AccountTopBarAvatar(
+                                                    avatar = accountAvatar,
+                                                    fallbackEmail = accountEmail,
+                                                    contentDescription = accountDescription,
+                                                    onClick = {
+                                                        rootNavController.navigate(AccountDestination) {
+                                                            launchSingleTop = true
+                                                        }
+                                                    },
+                                                )
+                                            }
                                         }
                                     }
-                                }
-                            },
-                            title = {
-                                FridgeWiseWordmark(
-                                    style = wordmarkStyle,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    autoSize =
-                                        TextAutoSize.StepBased(
-                                            minFontSize = 14.sp,
-                                            maxFontSize = wordmarkStyle.fontSize,
-                                        ),
-                                    onGreenHeader = slotMode == TopBarSlotMode.INVENTORY,
-                                )
-                            },
-                            actions = {
-                                AnimatedContent(
-                                    targetState = slotMode,
-                                    transitionSpec = {
-                                        (
-                                            fadeIn(tween(180)) +
-                                                scaleIn(initialScale = 0.92f, animationSpec = tween(180))
-                                        ) togetherWith (
-                                            fadeOut(tween(140)) +
-                                                scaleOut(targetScale = 0.92f, animationSpec = tween(140))
-                                        )
-                                    },
-                                    label = "TopBarActionsSlot",
-                                ) { mode ->
-                                    when (mode) {
-                                        TopBarSlotMode.RECIPES_HOME -> {
-                                            val active = topBarState.isCategoriesVisible
-                                            RecipeTopBarActionButton(
-                                                isActive = active,
-                                                showActiveIndicator =
-                                                    !active && topBarState.hasActiveCategory,
-                                                inactiveIconRes = R.drawable.ic_recipe_categories_list,
-                                                activeIconRes = R.drawable.ic_recipe_close,
-                                                contentDescription =
-                                                    stringResource(
-                                                        if (active) {
-                                                            R.string.recipe_topbar_categories_close
-                                                        } else {
-                                                            R.string.recipe_topbar_categories_open
-                                                        },
-                                                    ),
-                                                testTag = "recipeTopCategoriesBtn",
-                                                onClick = topBarState.onToggleCategories,
-                                                modifier = Modifier.padding(end = 4.dp),
-                                            )
-                                        }
-
-                                        TopBarSlotMode.INVENTORY -> {
-                                            Unit
-                                        }
-
-                                        TopBarSlotMode.MINIMAL -> {
-                                            AccountTopBarAvatar(
-                                                avatar = accountAvatar,
-                                                fallbackEmail = accountEmail,
-                                                contentDescription = accountDescription,
-                                                onClick = {
-                                                    rootNavController.navigate(AccountDestination) {
-                                                        launchSingleTop = true
-                                                    }
-                                                },
-                                            )
-                                        }
-                                    }
-                                }
-                            },
-                            colors =
-                                TopAppBarDefaults.topAppBarColors(
-                                    containerColor = topBarContainerColor,
-                                    scrolledContainerColor = topBarContainerColor,
-                                ),
-                        )
+                                },
+                                colors =
+                                    TopAppBarDefaults.topAppBarColors(
+                                        containerColor = topBarContainerColor,
+                                        scrolledContainerColor = topBarContainerColor,
+                                    ),
+                            )
+                        }
                     }
                 },
                 bottomBar = {
@@ -513,7 +530,6 @@ fun MainScaffold(
         }
 
         currentAccountGraph(rootNavController)
-        currentInventoryGraph(rootNavController)
 
         composable<FridgeManagementDestination> {
             currentFridgesScreen?.invoke {

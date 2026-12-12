@@ -323,7 +323,7 @@ class AppNavigationTest {
 
         composeRule.onNodeWithTag(TopLevelDestination.FAVORITES.testTag).performClick()
         composeRule.onNodeWithTag("fwFridges").assertDoesNotExist()
-        composeRule.onNodeWithTag("fwAccount").assertIsDisplayed()
+        composeRule.onNodeWithTag("fwAccount").assertDoesNotExist()
         composeRule.onNodeWithTag("recipeTopSearchBtn").assertDoesNotExist()
         composeRule.onNodeWithTag("recipeTopCategoriesBtn").assertDoesNotExist()
 

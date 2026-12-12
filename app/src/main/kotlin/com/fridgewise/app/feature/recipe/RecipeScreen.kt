@@ -1525,7 +1525,7 @@ private fun RecipeCompactGridCard(
 }
 
 @Composable
-private fun EditorialMetadataPill(
+internal fun EditorialMetadataPill(
     backgroundColor: Color,
     iconRes: Int,
     label: String,

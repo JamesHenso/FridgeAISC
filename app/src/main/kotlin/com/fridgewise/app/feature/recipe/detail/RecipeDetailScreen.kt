@@ -14,6 +14,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,7 +22,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -68,7 +68,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -106,6 +105,7 @@ import coil3.compose.SubcomposeAsyncImage
 import com.fridgewise.app.R
 import com.fridgewise.app.core.ui.UiText
 import com.fridgewise.app.core.ui.asString
+import com.fridgewise.app.feature.ingredient.resolveIngredientArtwork
 import com.fridgewise.app.feature.recipe.RecipeCategoryIcons
 import com.fridgewise.app.feature.recipe.RecipeUiTokens
 import com.fridgewise.app.feature.recipe.domain.IngredientQuantityFormatter
@@ -646,91 +646,6 @@ private fun EyebrowPill(label: String) {
 }
 
 @Composable
-private fun DetailSectionCard(
-    title: String,
-    iconRes: Int,
-    testTag: String,
-    modifier: Modifier = Modifier,
-    subtitle: (@Composable () -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    var expanded by rememberSaveable(testTag) { mutableStateOf(true) }
-    Surface(
-        shape = RoundedCornerShape(24.dp),
-        color = RecipeUiTokens.DetailCardSurface,
-        border = BorderStroke(1.dp, RecipeUiTokens.InkPrimary.copy(alpha = 0.12f)),
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Box(
-                    modifier =
-                        Modifier
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(RecipeUiTokens.DetailServingCardBg),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(iconRes),
-                        contentDescription = null,
-                        tint = RecipeUiTokens.InkPrimary,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = title,
-                        fontFamily = DisplayFontFamily,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 18.sp,
-                        color = RecipeUiTokens.InkPrimary,
-                    )
-                    if (subtitle != null) {
-                        subtitle()
-                    }
-                }
-                val chevronDesc =
-                    stringResource(
-                        if (expanded) {
-                            R.string.recipe_detail_section_collapse
-                        } else {
-                            R.string.recipe_detail_section_expand
-                        },
-                    )
-                IconButton(
-                    onClick = { expanded = !expanded },
-                    modifier =
-                        Modifier
-                            .minimumInteractiveComponentSize()
-                            .testTag("${testTag}Toggle")
-                            .semantics { contentDescription = chevronDesc },
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_fridge_chevron_down),
-                        contentDescription = null,
-                        tint = RecipeUiTokens.InkSecondary,
-                        modifier =
-                            Modifier
-                                .size(20.dp)
-                                .graphicsLayer { rotationZ = if (expanded) 180f else 0f },
-                    )
-                }
-            }
-            AnimatedVisibility(visible = expanded) {
-                Column {
-                    Spacer(Modifier.height(12.dp))
-                    content()
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun DetailSummaryTable(
     recipe: Recipe,
     selectedServings: Int?,
@@ -750,82 +665,53 @@ private fun DetailSummaryTable(
             emptyDash
         }
     val difficultyValue = recipe.difficulty?.takeIf { it.isNotBlank() } ?: emptyDash
-    val dividerColor = RecipeUiTokens.InkPrimary.copy(alpha = 0.12f)
 
-    Surface(
-        shape = RoundedCornerShape(24.dp),
-        color = RecipeUiTokens.DetailCardSurface,
-        border = BorderStroke(1.dp, dividerColor),
-        modifier = Modifier.fillMaxWidth(),
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .border(1.2.dp, RecipeUiTokens.DetailTableBorder)
+                .background(RecipeUiTokens.DetailTableFill),
     ) {
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Min)
-                    .padding(vertical = 14.dp),
-        ) {
-            SummaryTableCell(
-                iconRes = R.drawable.ic_recipe_servings,
-                label = stringResource(R.string.recipe_detail_stat_servings),
-                value = servingsValue,
-                modifier = Modifier.weight(1f),
-            )
-            VerticalDivider(
-                thickness = 1.dp,
-                color = dividerColor,
-                modifier = Modifier.fillMaxHeight().padding(vertical = 8.dp),
-            )
-            SummaryTableCell(
-                iconRes = R.drawable.ic_recipe_clock,
-                label = stringResource(R.string.recipe_detail_stat_time),
-                value = timeValue,
-                modifier = Modifier.weight(1f),
-            )
-            VerticalDivider(
-                thickness = 1.dp,
-                color = dividerColor,
-                modifier = Modifier.fillMaxHeight().padding(vertical = 8.dp),
-            )
-            SummaryTableCell(
-                iconRes = R.drawable.ic_recipe_difficulty,
-                label = stringResource(R.string.recipe_detail_stat_difficulty),
-                value = difficultyValue,
-                modifier = Modifier.weight(1f),
-            )
-        }
+        SummaryTableCell(
+            label = stringResource(R.string.recipe_detail_stat_servings),
+            value = servingsValue,
+            modifier = Modifier.weight(1f),
+        )
+        VerticalDivider(
+            thickness = 1.2.dp,
+            color = RecipeUiTokens.DetailTableBorder,
+            modifier = Modifier.fillMaxHeight(),
+        )
+        SummaryTableCell(
+            label = stringResource(R.string.recipe_detail_stat_time),
+            value = timeValue,
+            modifier = Modifier.weight(1f),
+        )
+        VerticalDivider(
+            thickness = 1.2.dp,
+            color = RecipeUiTokens.DetailTableBorder,
+            modifier = Modifier.fillMaxHeight(),
+        )
+        SummaryTableCell(
+            label = stringResource(R.string.recipe_detail_stat_difficulty),
+            value = difficultyValue,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
 @Composable
 private fun SummaryTableCell(
-    iconRes: Int,
     label: String,
     value: String,
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.padding(horizontal = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Icon(
-            painter = painterResource(iconRes),
-            contentDescription = null,
-            tint = RecipeUiTokens.BrandEmerald,
-            modifier = Modifier.size(22.dp),
-        )
-        Text(
-            text = value,
-            fontFamily = DisplayFontFamily,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 16.sp,
-            lineHeight = 20.sp,
-            color = RecipeUiTokens.InkPrimary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-        )
         Text(
             text = label,
             fontFamily = BodyFontFamily,
@@ -833,10 +719,20 @@ private fun SummaryTableCell(
             fontSize = 12.sp,
             lineHeight = 16.sp,
             letterSpacing = 0.2.sp,
-            color = RecipeUiTokens.InkSecondary,
+            color = Color(0xFF464E4A),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = value,
+            fontFamily = DisplayFontFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 17.sp,
+            lineHeight = 22.sp,
+            letterSpacing = (-0.2).sp,
+            color = RecipeUiTokens.InkPrimary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -857,172 +753,213 @@ private fun DetailIngredientsSection(
 ) {
     val ready = pantry as? PantryState.Ready
     val headerCounter = PantryBucketing.headerCounter(items, ready?.itemsById, checkedIds)
-    DetailSectionCard(
-        title = stringResource(R.string.recipe_detail_ingredients_title),
-        iconRes = R.drawable.ic_recipe_ingredients,
-        testTag = "recipeDetailIngredients",
-        subtitle = {
-            Text(
-                text =
-                    when (val counter = headerCounter) {
-                        is PantryBucketing.HeaderCounter.HaveCount -> {
-                            stringResource(
-                                R.string.recipe_pantry_have_counter,
-                                counter.have,
-                                counter.total,
-                            )
-                        }
-
-                        is PantryBucketing.HeaderCounter.Prepared -> {
-                            stringResource(
-                                R.string.recipe_pantry_prepared_counter,
-                                counter.done,
-                                counter.total,
-                            )
-                        }
-                    },
-                fontFamily = BodyFontFamily,
-                fontWeight = FontWeight.Medium,
-                fontSize = 13.sp,
-                color = RecipeUiTokens.InkSecondary,
-                modifier = Modifier.testTag("recipeIngredientsHeaderCounter"),
-            )
-        },
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (baseServings != null && servings != null) {
-            ServingsStepper(
-                servings = servings,
-                maxServings = maxOf(20, baseServings),
-                onServingsChange = onServingsChange,
-            )
-            Spacer(Modifier.height(12.dp))
-        }
+        Image(
+            painter = painterResource(R.drawable.cat_recipe_leafy_veg),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(22.dp),
+        )
+        Text(
+            text = stringResource(R.string.recipe_detail_ingredients_title),
+            fontFamily = DisplayFontFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 20.sp,
+            lineHeight = 26.sp,
+            letterSpacing = (-0.2).sp,
+            color = RecipeUiTokens.InkPrimary,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text =
+                when (val counter = headerCounter) {
+                    is PantryBucketing.HeaderCounter.HaveCount -> {
+                        stringResource(
+                            R.string.recipe_pantry_have_counter,
+                            counter.have,
+                            counter.total,
+                        )
+                    }
 
-        if (ready != null) {
-            val (haveItems, needItems) = PantryBucketing.split(items, ready.itemsById)
-            val effectiveTab = selectedTab ?: PantryBucketing.defaultTab(items, ready.itemsById)
-            PantryTabs(
-                haveCount = haveItems.size,
-                needCount = needItems.size,
-                selectedTab = effectiveTab,
-                onSelectTab = onSelectTab,
-            )
-            if (ready.isRefreshing) {
-                LinearProgressIndicator(
-                    color = RecipeUiTokens.BrandEmerald,
-                    trackColor = RecipeUiTokens.InkPrimary.copy(alpha = 0.08f),
+                    is PantryBucketing.HeaderCounter.Prepared -> {
+                        stringResource(
+                            R.string.recipe_pantry_prepared_counter,
+                            counter.done,
+                            counter.total,
+                        )
+                    }
+                },
+            fontFamily = BodyFontFamily,
+            fontWeight = FontWeight.Medium,
+            fontSize = 13.sp,
+            color = RecipeUiTokens.InkSecondary,
+            modifier = Modifier.testTag("recipeIngredientsHeaderCounter"),
+        )
+    }
+
+    Spacer(Modifier.height(10.dp))
+
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = RecipeUiTokens.DetailCardSurface,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            val hasControls =
+                (baseServings != null && servings != null) || ready != null || pantry !is PantryState.Ready
+            if (hasControls) {
+                Column(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(top = 6.dp)
-                            .height(2.dp),
-                )
+                            .padding(start = 14.dp, end = 14.dp, top = 14.dp),
+                ) {
+                    if (baseServings != null && servings != null) {
+                        ServingsStepper(
+                            servings = servings,
+                            maxServings = maxOf(20, baseServings),
+                            onServingsChange = onServingsChange,
+                        )
+                        Spacer(Modifier.height(12.dp))
+                    }
+
+                    if (ready != null) {
+                        val (haveItems, needItems) = PantryBucketing.split(items, ready.itemsById)
+                        val effectiveTab = selectedTab ?: PantryBucketing.defaultTab(items, ready.itemsById)
+                        PantryTabs(
+                            haveCount = haveItems.size,
+                            needCount = needItems.size,
+                            selectedTab = effectiveTab,
+                            onSelectTab = onSelectTab,
+                        )
+                        if (ready.isRefreshing) {
+                            LinearProgressIndicator(
+                                color = RecipeUiTokens.BrandEmerald,
+                                trackColor = RecipeUiTokens.InkPrimary.copy(alpha = 0.08f),
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = 6.dp)
+                                        .height(2.dp),
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        if (effectiveTab == PantryTab.NEED && needItems.isNotEmpty()) {
+                            val (doneCount, needCount) =
+                                PantryBucketing.progress(items, ready.itemsById, checkedIds)
+                            Text(
+                                text =
+                                    stringResource(
+                                        R.string.recipe_pantry_prepared_counter,
+                                        doneCount,
+                                        needCount,
+                                    ),
+                                fontFamily = BodyFontFamily,
+                                fontWeight = FontWeight.Normal,
+                                fontSize = 12.5.sp,
+                                lineHeight = 16.sp,
+                                color = RecipeUiTokens.InkSecondary,
+                                modifier =
+                                    Modifier
+                                        .padding(bottom = 4.dp)
+                                        .testTag("recipeNeedPrepProgress"),
+                            )
+                        }
+                    } else {
+                        when (pantry) {
+                            is PantryState.Error -> {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Text(
+                                        text = pantry.message.asString(),
+                                        fontFamily = BodyFontFamily,
+                                        fontWeight = FontWeight.Normal,
+                                        fontSize = 13.sp,
+                                        lineHeight = 18.sp,
+                                        color = RecipeUiTokens.InkSecondary,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.recipe_retry),
+                                        fontFamily = BodyFontFamily,
+                                        fontWeight = FontWeight.SemiBold,
+                                        fontSize = 13.5.sp,
+                                        color = RecipeUiTokens.DeepPine,
+                                        modifier =
+                                            Modifier
+                                                .minimumInteractiveComponentSize()
+                                                .clip(CircleShape)
+                                                .clickable(onClick = onRetryPantry)
+                                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                                                .testTag("recipePantryRetry"),
+                                    )
+                                }
+                            }
+
+                            PantryState.Loading -> {
+                                PantryInfoLine(text = stringResource(R.string.recipe_pantry_loading))
+                            }
+
+                            PantryState.NoActiveFridge -> {
+                                PantryInfoLine(text = stringResource(R.string.recipe_pantry_no_fridge))
+                            }
+
+                            else -> {
+                                Unit
+                            }
+                        }
+                    }
+                }
             }
-            Spacer(Modifier.height(10.dp))
-            val visibleItems = if (effectiveTab == PantryTab.HAVE) haveItems else needItems
-            if (effectiveTab == PantryTab.NEED && needItems.isNotEmpty()) {
-                val (doneCount, needCount) =
-                    PantryBucketing.progress(items, ready.itemsById, checkedIds)
-                Text(
-                    text =
-                        stringResource(
-                            R.string.recipe_pantry_prepared_counter,
-                            doneCount,
-                            needCount,
-                        ),
-                    fontFamily = BodyFontFamily,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 12.5.sp,
-                    lineHeight = 16.sp,
-                    color = RecipeUiTokens.InkSecondary,
-                    modifier =
-                        Modifier
-                            .padding(bottom = 8.dp)
-                            .testTag("recipeNeedPrepProgress"),
-                )
-            }
-            if (visibleItems.isEmpty()) {
-                Text(
-                    text =
-                        stringResource(
-                            if (effectiveTab == PantryTab.HAVE) {
-                                R.string.recipe_pantry_empty_have
-                            } else {
-                                R.string.recipe_pantry_empty_need
-                            },
-                        ),
-                    fontFamily = BodyFontFamily,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 14.sp,
-                    lineHeight = 20.sp,
-                    color = RecipeUiTokens.InkSecondary,
-                    modifier = Modifier.padding(vertical = 8.dp),
-                )
+
+            if (ready != null) {
+                val (haveItems, needItems) = PantryBucketing.split(items, ready.itemsById)
+                val effectiveTab = selectedTab ?: PantryBucketing.defaultTab(items, ready.itemsById)
+                val visibleItems = if (effectiveTab == PantryTab.HAVE) haveItems else needItems
+                if (visibleItems.isEmpty()) {
+                    Text(
+                        text =
+                            stringResource(
+                                if (effectiveTab == PantryTab.HAVE) {
+                                    R.string.recipe_pantry_empty_have
+                                } else {
+                                    R.string.recipe_pantry_empty_need
+                                },
+                            ),
+                        fontFamily = BodyFontFamily,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp,
+                        color = RecipeUiTokens.InkSecondary,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                    )
+                } else {
+                    IngredientRows(
+                        items = visibleItems,
+                        checkedIds = checkedIds,
+                        onToggleIngredient = onToggleIngredient,
+                        scaleFactor = scaleFactor,
+                        availabilityById = ready.itemsById,
+                        showTicks = effectiveTab == PantryTab.NEED,
+                    )
+                }
             } else {
                 IngredientRows(
-                    items = visibleItems,
+                    items = items,
                     checkedIds = checkedIds,
                     onToggleIngredient = onToggleIngredient,
                     scaleFactor = scaleFactor,
-                    availabilityById = ready.itemsById,
-                    showTicks = effectiveTab == PantryTab.NEED,
+                    availabilityById = emptyMap(),
+                    showTicks = true,
                 )
             }
-        } else {
-            when (pantry) {
-                is PantryState.Error -> {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = pantry.message.asString(),
-                            fontFamily = BodyFontFamily,
-                            fontWeight = FontWeight.Normal,
-                            fontSize = 13.sp,
-                            lineHeight = 18.sp,
-                            color = RecipeUiTokens.InkSecondary,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Text(
-                            text = stringResource(R.string.recipe_retry),
-                            fontFamily = BodyFontFamily,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 13.5.sp,
-                            color = RecipeUiTokens.DeepPine,
-                            modifier =
-                                Modifier
-                                    .minimumInteractiveComponentSize()
-                                    .clip(CircleShape)
-                                    .clickable(onClick = onRetryPantry)
-                                    .padding(horizontal = 10.dp, vertical = 6.dp)
-                                    .testTag("recipePantryRetry"),
-                        )
-                    }
-                }
-
-                PantryState.Loading -> {
-                    PantryInfoLine(text = stringResource(R.string.recipe_pantry_loading))
-                }
-
-                PantryState.NoActiveFridge -> {
-                    PantryInfoLine(text = stringResource(R.string.recipe_pantry_no_fridge))
-                }
-
-                else -> {
-                    Unit
-                }
-            }
-
-            IngredientRows(
-                items = items,
-                checkedIds = checkedIds,
-                onToggleIngredient = onToggleIngredient,
-                scaleFactor = scaleFactor,
-                availabilityById = emptyMap(),
-                showTicks = true,
-            )
         }
     }
 }
@@ -1252,13 +1189,13 @@ private fun ingredientNote(
 }
 
 @Composable
-private fun IngredientThumbFallback(fallbackIcon: androidx.compose.ui.graphics.painter.Painter) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Icon(
-            painter = fallbackIcon,
+private fun IngredientThumbFallback(artworkRes: Int) {
+    Box(modifier = Modifier.fillMaxSize().padding(4.dp), contentAlignment = Alignment.Center) {
+        Image(
+            painter = painterResource(artworkRes),
             contentDescription = null,
-            tint = RecipeUiTokens.InkMuted,
-            modifier = Modifier.size(20.dp),
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize(),
         )
     }
 }
@@ -1272,8 +1209,19 @@ private fun IngredientRows(
     availabilityById: Map<String, IngredientAvailabilityItem>,
     showTicks: Boolean,
 ) {
-    val fallbackIcon = painterResource(R.drawable.ic_recipe_ingredients)
     items.forEachIndexed { index, item ->
+        val resolvedArtwork =
+            resolveIngredientArtwork(
+                name = item.name,
+                imageAsset = item.imageAsset,
+                category = item.category,
+            )
+        val fallbackArtworkRes =
+            if (resolvedArtwork == R.drawable.ic_recipe_ingredients) {
+                R.drawable.cat_recipe_default
+            } else {
+                resolvedArtwork
+            }
         val isChecked = item.id in checkedIds
         val qtyText =
             IngredientQuantityFormatter.format(item, scaleFactor)
@@ -1323,15 +1271,15 @@ private fun IngredientRows(
                 contentAlignment = Alignment.Center,
             ) {
                 if (item.imageUrl.isNullOrBlank()) {
-                    IngredientThumbFallback(fallbackIcon)
+                    IngredientThumbFallback(fallbackArtworkRes)
                 } else {
                     SubcomposeAsyncImage(
                         model = item.imageUrl,
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize().padding(4.dp),
-                        loading = { IngredientThumbFallback(fallbackIcon) },
-                        error = { IngredientThumbFallback(fallbackIcon) },
+                        loading = { IngredientThumbFallback(fallbackArtworkRes) },
+                        error = { IngredientThumbFallback(fallbackArtworkRes) },
                     )
                 }
             }
@@ -1413,10 +1361,33 @@ private fun IngredientRows(
 
 @Composable
 private fun DetailPreparationSection(preparation: String) {
-    DetailSectionCard(
-        title = stringResource(R.string.recipe_detail_prep_title),
-        iconRes = R.drawable.ic_recipe_prep,
-        testTag = "recipeDetailPrep",
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_recipe_prep),
+            contentDescription = null,
+            tint = RecipeUiTokens.InkPrimary,
+            modifier = Modifier.size(20.dp),
+        )
+        Text(
+            text = stringResource(R.string.recipe_detail_prep_title),
+            fontFamily = DisplayFontFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 20.sp,
+            lineHeight = 26.sp,
+            letterSpacing = (-0.2).sp,
+            color = RecipeUiTokens.InkPrimary,
+        )
+    }
+
+    Spacer(Modifier.height(10.dp))
+
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = RecipeUiTokens.DetailCardSurface,
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Text(
             text = preparation,
@@ -1426,6 +1397,7 @@ private fun DetailPreparationSection(preparation: String) {
             lineHeight = 22.sp,
             letterSpacing = 0.1.sp,
             color = RecipeUiTokens.InkPrimary,
+            modifier = Modifier.padding(16.dp),
         )
     }
 }
@@ -1436,91 +1408,86 @@ private fun DetailInstructionsSection(
     completedStepIndices: Set<Int>,
     onToggleStep: (Int) -> Unit,
 ) {
-    DetailSectionCard(
-        title = stringResource(R.string.recipe_detail_instructions_title),
-        iconRes = R.drawable.ic_recipe_pot,
-        testTag = "recipeDetailInstructions",
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            instructions.forEachIndexed { index, stepText ->
-                val isCompleted = index in completedStepIndices
-                val stepStateDesc =
-                    stringResource(
-                        if (isCompleted) {
-                            R.string.recipe_detail_step_completed
-                        } else {
-                            R.string.recipe_detail_step_pending
-                        },
-                    )
-                val badgeBg by animateColorAsState(
-                    targetValue = if (isCompleted) RecipeUiTokens.BrandEmerald else RecipeUiTokens.InkPrimary,
-                    animationSpec = tween(180),
-                    label = "StepBadgeBg",
+    Text(
+        text = stringResource(R.string.recipe_detail_instructions_title),
+        fontFamily = DisplayFontFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 20.sp,
+        lineHeight = 26.sp,
+        letterSpacing = (-0.2).sp,
+        color = RecipeUiTokens.InkPrimary,
+    )
+
+    Spacer(Modifier.height(12.dp))
+
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        instructions.forEachIndexed { index, stepText ->
+            val isCompleted = index in completedStepIndices
+            val stepStateDesc =
+                stringResource(
+                    if (isCompleted) {
+                        R.string.recipe_detail_step_completed
+                    } else {
+                        R.string.recipe_detail_step_pending
+                    },
                 )
-                val stepBoxBg by animateColorAsState(
-                    targetValue =
-                        if (isCompleted) {
-                            RecipeUiTokens.DetailServingCardBg
-                        } else {
-                            RecipeUiTokens.InkPrimary.copy(alpha = 0.05f)
-                        },
-                    animationSpec = tween(180),
-                    label = "StepBoxBg",
-                )
-                Row(
+            val badgeBg by animateColorAsState(
+                targetValue = if (isCompleted) RecipeUiTokens.BrandEmerald else RecipeUiTokens.InkPrimary,
+                animationSpec = tween(180),
+                label = "StepBadgeBg",
+            )
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable(
+                            role = Role.Checkbox,
+                            onClick = { onToggleStep(index) },
+                        ).semantics { stateDescription = stepStateDesc }
+                        .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Box(
                     modifier =
                         Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(stepBoxBg)
-                            .clickable(
-                                role = Role.Checkbox,
-                                onClick = { onToggleStep(index) },
-                            ).semantics { stateDescription = stepStateDesc }
-                            .padding(horizontal = 12.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.Top,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            .padding(top = 1.dp)
+                            .size(28.dp)
+                            .clip(CircleShape)
+                            .background(badgeBg),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Box(
-                        modifier =
-                            Modifier
-                                .padding(top = 1.dp)
-                                .size(28.dp)
-                                .clip(CircleShape)
-                                .background(badgeBg),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (isCompleted) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_recipe_check),
-                                contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(15.dp),
-                            )
-                        } else {
-                            Text(
-                                text = (index + 1).toString(),
-                                fontFamily = DisplayFontFamily,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 13.sp,
-                                lineHeight = 14.sp,
-                                color = Color.White,
-                            )
-                        }
+                    if (isCompleted) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_recipe_check),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(15.dp),
+                        )
+                    } else {
+                        Text(
+                            text = (index + 1).toString(),
+                            fontFamily = DisplayFontFamily,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.sp,
+                            lineHeight = 14.sp,
+                            color = Color.White,
+                        )
                     }
-
-                    Text(
-                        text = stepText,
-                        fontFamily = BodyFontFamily,
-                        fontWeight = FontWeight.Normal,
-                        fontSize = 14.5.sp,
-                        lineHeight = 22.sp,
-                        letterSpacing = 0.1.sp,
-                        color = if (isCompleted) RecipeUiTokens.InkMuted else RecipeUiTokens.InkPrimary,
-                        textDecoration = if (isCompleted) TextDecoration.LineThrough else TextDecoration.None,
-                        modifier = Modifier.weight(1f),
-                    )
                 }
+
+                Text(
+                    text = stepText,
+                    fontFamily = BodyFontFamily,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 14.5.sp,
+                    lineHeight = 22.sp,
+                    letterSpacing = 0.1.sp,
+                    color = if (isCompleted) RecipeUiTokens.InkMuted else RecipeUiTokens.InkPrimary,
+                    textDecoration = if (isCompleted) TextDecoration.LineThrough else TextDecoration.None,
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
     }
@@ -1528,19 +1495,41 @@ private fun DetailInstructionsSection(
 
 @Composable
 private fun DetailServingSection(servingText: String) {
-    DetailSectionCard(
-        title = stringResource(R.string.recipe_detail_serving_title),
-        iconRes = R.drawable.ic_recipe_utensils,
-        testTag = "recipeDetailServing",
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = RecipeUiTokens.DetailServingCardBg,
+        border = BorderStroke(1.dp, RecipeUiTokens.DetailServingCardBorder),
+        modifier = Modifier.fillMaxWidth(),
     ) {
-        Text(
-            text = servingText,
-            fontFamily = BodyFontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 14.5.sp,
-            lineHeight = 22.sp,
-            color = RecipeUiTokens.InkPrimary,
-        )
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_recipe_utensils),
+                    contentDescription = null,
+                    tint = RecipeUiTokens.ForestInk,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    text = stringResource(R.string.recipe_detail_serving_title),
+                    fontFamily = DisplayFontFamily,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 17.sp,
+                    color = RecipeUiTokens.ForestInk,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = servingText,
+                fontFamily = BodyFontFamily,
+                fontWeight = FontWeight.Normal,
+                fontSize = 14.5.sp,
+                lineHeight = 22.sp,
+                color = RecipeUiTokens.InkPrimary,
+            )
+        }
     }
 }
 

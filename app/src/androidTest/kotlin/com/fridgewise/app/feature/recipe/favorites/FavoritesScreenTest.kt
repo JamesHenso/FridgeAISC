@@ -25,6 +25,9 @@ import com.fridgewise.app.feature.recipe.domain.model.Recipe
 import com.fridgewise.app.ui.components.FridgeWiseStateTags
 import com.fridgewise.app.ui.theme.FridgeWiseTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -68,11 +71,63 @@ class FavoritesScreenTest {
         compose.onNodeWithTag(FridgeWiseStateTags.ERROR).assertIsDisplayed()
         compose.onNodeWithText("Thử lại").performClick()
         compose.onNodeWithTag("favoritesList").assertIsDisplayed()
-        compose.onNodeWithTag("recipeCard_recipe-test").performClick()
-        compose.runOnIdle { assertEquals(recipe.id, requestedRecipe) }
-        compose.onNodeWithTag("recipeFavorite_recipe-test").performClick()
-        compose.onNodeWithTag("recipeCard_recipe-test").assertDoesNotExist()
+        compose.onNodeWithText("Món thử yêu thích").performClick()
+        compose.runOnIdle { assertNull(requestedRecipe) }
+        compose.onNodeWithTag("favoriteHex_recipe-test").performClick()
+        compose.runOnIdle {
+            assertEquals(recipe.id, requestedRecipe)
+            state.value = FavoritesState("session", emptyList(), favoriteIds = emptySet())
+        }
+        compose.onNodeWithTag("favoriteHex_recipe-test").assertDoesNotExist()
         compose.onNodeWithTag(FridgeWiseStateTags.EMPTY).assertIsDisplayed()
+    }
+
+    @Test
+    fun hexRowShowsOnlyNameAndMetadataPillsAndRotatesConsecutiveItems() {
+        val recipe =
+            Recipe(
+                id = "r-meta",
+                name = "Salad bơ",
+                description = "Mô tả không được hiển thị",
+                servings = 4,
+                cookingTimeMinutes = 15,
+                difficulty = "Dễ",
+                cookingMethod = "Trộn",
+                videoUrl = "https://example.invalid/video.mp4",
+            )
+        val state = FavoritesState("session", listOf(recipe), favoriteIds = setOf(recipe.id))
+        compose.setContent {
+            FridgeWiseTheme {
+                CompositionLocalProvider(
+                    LocalFavorites provides
+                        FavoritesActions(
+                            state = state,
+                            refresh = {},
+                            refreshStatus = {},
+                            ensurePage = {},
+                            loadMore = {},
+                            setFavorite = { _, _, _ -> },
+                        ),
+                ) {
+                    FavoritesScreen(onOpenRecipe = {})
+                }
+            }
+        }
+        compose.onNodeWithTag("favoriteHex_r-meta").assertIsDisplayed()
+        compose.onNodeWithText("Salad bơ").assertIsDisplayed()
+        compose.onNodeWithText("4 người").assertIsDisplayed()
+        compose.onNodeWithText("15 phút").assertIsDisplayed()
+        compose.onNodeWithText("Dễ").assertIsDisplayed()
+        compose.onNodeWithText("Mô tả không được hiển thị").assertDoesNotExist()
+        compose.onNodeWithText("Trộn").assertDoesNotExist()
+        compose.onNodeWithText("Video").assertDoesNotExist()
+        compose.onNodeWithTag("recipeFavorite_r-meta").assertDoesNotExist()
+
+        val r0 = favoriteHexRotationDegrees(0, "r-1")
+        val r1 = favoriteHexRotationDegrees(1, "r-2")
+        assertTrue(r0 in 0f..<60f)
+        assertTrue(r1 in 0f..<60f)
+        assertNotEquals(r0, r1)
     }
 
     @Test
@@ -98,7 +153,6 @@ class FavoritesScreenTest {
                 }
             }
         }
-        compose.onNodeWithText("Yêu thích · 2 món").assertIsDisplayed()
         compose.onNodeWithTag("favoritesRefresh").performTouchInput { swipeDown() }
         compose.runOnIdle {
             assertEquals(1, refreshes)

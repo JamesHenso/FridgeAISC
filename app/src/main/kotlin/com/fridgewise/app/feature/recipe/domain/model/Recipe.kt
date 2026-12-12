@@ -10,6 +10,8 @@ data class RecipeIngredientItem(
     val ingredientId: String = "",
     val quantityNum: Double? = null,
     val imageUrl: String? = null,
+    val imageAsset: String? = null,
+    val category: String? = null,
 ) {
     /**
      * Combines non-empty [quantityText] and [unitText] for display, returning `null`

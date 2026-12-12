@@ -107,24 +107,24 @@ class SupabaseRecipeRepositoryImpl internal constructor(
                     .getRecipeDetail(recipeId)
                     ?.toDomain()
                     ?: throw RecipeDetailException(RecipeDetailError.NotFound)
-            if (recipe.ingredientItems.none { it.imageUrl.isNullOrBlank() }) {
+            if (recipe.ingredientItems.isEmpty()) {
                 recipe
             } else {
                 val enrichedItems =
                     recipe.ingredientItems.map { item ->
-                        if (!item.imageUrl.isNullOrBlank()) {
-                            item
+                        val resolved =
+                            ingredientImageLookup.resolve(
+                                ingredientId = item.ingredientId.takeIf(String::isNotBlank),
+                                names = listOf(item.name),
+                            )
+                        if (resolved != null) {
+                            item.copy(
+                                imageUrl = item.imageUrl?.takeIf(String::isNotBlank) ?: resolved.imageUrl,
+                                imageAsset = item.imageAsset ?: resolved.imageAsset,
+                                category = item.category ?: resolved.category,
+                            )
                         } else {
-                            val resolved =
-                                ingredientImageLookup.resolve(
-                                    ingredientId = item.ingredientId.takeIf(String::isNotBlank),
-                                    names = listOf(item.name),
-                                )
-                            if (resolved?.imageUrl != null) {
-                                item.copy(imageUrl = resolved.imageUrl)
-                            } else {
-                                item
-                            }
+                            item
                         }
                     }
                 recipe.copy(ingredientItems = enrichedItems)
