@@ -2,6 +2,7 @@
   "min_days_left": 1,
   "max_discount_by_days": { "1": 30, "2": 25, "3": 20 },
   "max_rewrites": 2,
+  "scan_batch_size": 5,
   "stores": {
     "STORE_0001": { "name": "Cửa hàng Demo 1", "address": "123 Nguyễn Trãi, Quận 1 (địa chỉ minh họa)", "hours": "6:00 - 22:00" },
     "STORE_0002": { "name": "Cửa hàng Demo 2", "address": "45 Lê Văn Sỹ, Quận 3 (địa chỉ minh họa)", "hours": "6:00 - 22:00" },

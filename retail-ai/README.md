@@ -300,12 +300,33 @@ PYTHONPATH=retail-ai/src python3 -m retail_ai.post_server
 
 Mở `http://127.0.0.1:8100`.
 
+### Agent quét kho
+
+Nút **Quét kho ngay** ở đầu trang chạy cả vòng: quét kho, chọn tối đa
+`scan_batch_size` lô (mặc định 5) gấp và nhiều hàng nhất, soạn và kiểm tra bài
+cho từng lô, rồi xếp vào hàng chờ duyệt. Nhân viên bấm vào bài trong hàng chờ để
+xem, sửa và duyệt. Agent không tự đăng gì. Lô đã có bài nháp thì lần quét sau bỏ
+qua. Bài dùng kiểu viết đang chọn ở mục 2 và 3. Code: `post_agent.py`.
+
+### Dữ liệu theo ngày hôm nay
+
+Số ngày còn hạn tính theo `as_of` của dữ liệu, không theo ngày trên máy; khác
+ngày thì trang hiện cảnh báo vàng. Sinh dữ liệu cho hôm nay vào thư mục
+`data/demo` (không đưa lên git) rồi chạy với dữ liệu đó:
+
+```bash
+sed "s/\"as_of\": \"[0-9-]*\"/\"as_of\": \"$(date +%F)\"/" retail-ai/config/settings.json > /tmp/settings.today.json
+PYTHONPATH=retail-ai/src python3 -m retail_ai generate --config /tmp/settings.today.json --output retail-ai/data/demo
+PYTHONPATH=retail-ai/src python3 -m retail_ai.post_server --input retail-ai/data/demo
+```
+
 | Bước | File |
 |---|---|
 | Chọn lô còn 1-3 ngày, tính mức giảm | `post_facts.py` |
 | AI (hoặc mẫu có sẵn) viết bài | `post_writer.py` |
 | Kiểm tra số liệu, từ cấm | `post_check.py` |
 | Viết lại khi lỗi, chat sửa, duyệt | `post_workflow.py` |
+| Agent quét kho, hàng chờ duyệt | `post_agent.py` |
 | Trang web | `post_server.py`, `post_web.html` |
 
 Nhân viên chọn được giọng văn mượn từ: WinMart, GS25, Bách Hóa Xanh,
@@ -314,9 +335,6 @@ của mình; bài có tên chuỗi sẽ bị bước kiểm tra chặn. Giọng 
 `config/store_formats.json`, sửa file này rồi khởi động lại là đổi được format.
 Không muốn theo mẫu thì bấm "Tự mô tả" và tả kiểu viết của mình.
 
-Số ngày còn hạn được tính theo `as_of` của dữ liệu, không theo ngày trên máy.
-Trước khi demo vào ngày khác, đổi `as_of` trong `config/settings.json` thành hôm
-đó rồi chạy `PYTHONPATH=retail-ai/src python3 -m retail_ai generate`.
 
 AI không tự gõ số: nó viết `{gia_giam}`, `{hsd}`... và hệ thống điền từ kho.
 Cấu hình cửa hàng, nhóm khách, từ cấm, mức giảm nằm ở `config/post_writer.json`.

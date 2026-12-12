@@ -8,9 +8,11 @@ import os
 import re
 import threading
 from dataclasses import asdict
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from .post_agent import ScanAgent
 from .post_facts import LotCatalog
 from .post_providers import load_settings, writer_from_settings
 from .post_workflow import PostWorkflow
@@ -28,10 +30,12 @@ PAGE = Path(__file__).with_name("post_web.html")
 ENV_FILE = ROOT / ".env"  # holds the API key; git-ignored
 MAX_BODY = 64 * 1024
 DRAFT_ACTION = re.compile(r"^/api/drafts/([0-9a-f]+)/(revise|approve)$")
+DRAFT_PATH = re.compile(r"^/api/drafts/([0-9a-f]+)$")
 
 
-def make_handler(workflow: PostWorkflow):
+def make_handler(workflow: PostWorkflow, agent: ScanAgent | None = None):
     lock = threading.Lock()
+    agent = agent or ScanAgent(workflow)
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -43,6 +47,8 @@ def make_handler(workflow: PostWorkflow):
                 lots = workflow.catalog.eligible_lots()
                 self._json(200, {
                     "writer": workflow.writer.label,
+                    "as_of": workflow.catalog.as_of(),
+                    "today": date.today().isoformat(),
                     "presets": workflow.catalog.config["style_presets"],
                     "formats": [
                         {"id": f.format_id, "name": f.name, "summary": f.summary}
@@ -53,6 +59,14 @@ def make_handler(workflow: PostWorkflow):
                         {**asdict(lot), "display": lot.placeholders()} for lot in lots[:50]
                     ],
                 })
+            elif self.path == "/api/scan":
+                self._json(200, {"job": agent.snapshot()})
+            elif match := DRAFT_PATH.match(self.path):
+                draft = workflow.drafts.get(match.group(1))
+                if draft is None:
+                    self._json(404, {"error": "Không tìm thấy bài nháp"})
+                else:
+                    self._json(200, draft.to_dict())
             else:
                 self._json(404, {"error": "Không có trang này"})
 
@@ -70,10 +84,10 @@ def make_handler(workflow: PostWorkflow):
                 if not isinstance(body, dict):
                     raise ValueError("Dữ liệu không hợp lệ")
                 with lock:
-                    draft = self._route(body)
-                if draft is None:
+                    payload = self._route(body)
+                if payload is None:
                     return self._json(404, {"error": "Không có chức năng này"})
-                self._json(200, draft.to_dict())
+                self._json(200, payload)
             except WriterError as exc:
                 self._json(502, {"error": str(exc)})
             except (ValueError, KeyError, TypeError) as exc:
@@ -85,15 +99,19 @@ def make_handler(workflow: PostWorkflow):
                     str(body["lot_id"]),
                     str(body.get("style", "")),
                     str(body.get("format", "")),
-                )
+                ).to_dict()
+            if self.path == "/api/scan":
+                return {"job": agent.start(
+                    str(body.get("style", "")), str(body.get("format", ""))
+                )}
             match = DRAFT_ACTION.match(self.path)
             if not match:
                 return None
             draft_id, action = match.groups()
             number = None if body.get("version") is None else int(body["version"])
             if action == "revise":
-                return workflow.revise(draft_id, str(body.get("message", "")), number)
-            return workflow.approve(draft_id, number)
+                return workflow.revise(draft_id, str(body.get("message", "")), number).to_dict()
+            return workflow.approve(draft_id, number).to_dict()
 
         def _local_host(self) -> bool:
             host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
@@ -148,6 +166,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Lỗi: {exc}")
         return 1
     workflow = PostWorkflow(catalog, writer, args.output)
+    as_of, today = catalog.as_of(), date.today().isoformat()
+    if as_of != today:
+        print(f"Cảnh báo: dữ liệu giả lập tính theo ngày {as_of}, hôm nay là {today}. "
+              "Hạn dùng trong bài có thể đã qua; xem README để sinh lại dữ liệu.")
     server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(workflow))
     print(f"Người viết: {writer.label}")
     if isinstance(writer, LlmWriter):

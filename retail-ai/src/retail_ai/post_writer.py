@@ -123,7 +123,8 @@ Hệ thống điền số liệu thật từ kho vào các ô sau, nên hãy vi�
 
 Bài bắt buộc có {ten} (hoặc {ten_in_hoa}), {gia_giam}, {hsd} và {dia_chi}: khách cần biết hạn dùng trước khi mua.
 Không viết chữ số, dấu % hay giá bằng chữ ở bất kỳ đâu ngoài các ô trên, kể cả trong \
-hashtag; bài có số tự gõ sẽ bị hệ thống loại.
+hashtag; bài có số tự gõ sẽ bị hệ thống loại. Tên sản phẩm có kèm quy cách (như 100g, 1kg) \
+nên luôn viết {ten} hoặc {ten_in_hoa}, đừng tự gõ lại tên; mức giảm luôn viết {giam}.
 Chỉ nói về sản phẩm những gì có trong dữ liệu được cung cấp. Không bịa thành phần, \
 công dụng sức khỏe, độ mới, giải thưởng hay so sánh "nhất".
 
