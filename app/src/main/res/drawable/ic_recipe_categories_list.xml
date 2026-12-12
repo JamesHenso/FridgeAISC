@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clean modern rounded category list icon for Recipes TopAppBar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M4.5,5.5 A1.3,1.3 0 1 1 4.49,5.5 Z M4.5,11.2 A1.3,1.3 0 1 1 4.49,11.2 Z M4.5,16.9 A1.3,1.3 0 1 1 4.49,16.9 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9.5,6.8 H19.5 M9.5,12.5 H17.5 M9.5,18.2 H19.5" />
+</vector>

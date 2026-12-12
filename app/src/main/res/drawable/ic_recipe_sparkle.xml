@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Twin 4-point sparkles decorating the active recipe category ring -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Main top-left 4-point sparkle -->
+    <path
+        android:fillColor="#FF191C1A"
+        android:pathData="M10,2 C10.35,6.1 11.4,7.15 15.5,7.5 C11.4,7.85 10.35,8.9 10,13 C9.65,8.9 8.6,7.85 4.5,7.5 C8.6,7.15 9.65,6.1 10,2 Z" />
+    <!-- Secondary smaller bottom-right 4-point sparkle -->
+    <path
+        android:fillColor="#FF191C1A"
+        android:pathData="M17.5,11.5 C17.75,14.1 18.4,14.75 21,15 C18.4,15.25 17.75,15.9 17.5,18.5 C17.25,15.9 16.6,15.25 14,15 C16.6,14.75 17.25,14.1 17.5,11.5 Z" />
+</vector>

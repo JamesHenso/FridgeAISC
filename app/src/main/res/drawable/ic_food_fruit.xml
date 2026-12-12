@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Soft pastel citrus shadow -->
+    <path
+        android:fillColor="#1A0E3A26"
+        android:pathData="M14,41 C14,39.9 18.5,39 24,39 C29.5,39 34,39.9 34,41 C34,42.1 29.5,43 24,43 C18.5,43 14,42.1 14,41 Z" />
+    <!-- Orange body -->
+    <path
+        android:fillColor="#FFFF9E2C"
+        android:pathData="M24,14 C31.73,14 38,20.05 38,27.5 C38,34.95 31.73,41 24,41 C16.27,41 10,34.95 10,27.5 C10,20.05 16.27,14 24,14 Z" />
+    <!-- Warm bottom shading -->
+    <path
+        android:fillColor="#FFF57C00"
+        android:pathData="M37.4,24.5 C37.8,25.5 38,26.5 38,27.5 C38,34.95 31.73,41 24,41 C17.6,41 12.2,36.8 10.5,31.1 C13.5,35.3 18.5,38 24.2,38 C31.1,38 36.8,32.2 37.4,24.5 Z" />
+    <!-- Soft top-left highlight -->
+    <path
+        android:fillColor="#FFFFCC80"
+        android:pathData="M15.2,23.2 C16.4,19.9 19.3,17.6 22.8,17.1 C23.3,17 23.7,17.4 23.6,17.9 C23.5,18.4 23,18.7 22.5,18.8 C19.8,19.3 17.5,21.1 16.5,23.7 C16.3,24.2 15.8,24.4 15.4,24.2 C15,24 14.9,23.6 15.2,23.2 Z" />
+    <!-- Subtle citrus dimples -->
+    <path
+        android:fillColor="#FFE67E00"
+        android:pathData="M29,21.5 A0.9,0.9 0 1,1 29,23.3 A0.9,0.9 0 1,1 29,21.5 Z M32.2,25.2 A0.8,0.8 0 1,1 32.2,26.8 A0.8,0.8 0 1,1 32.2,25.2 Z M28.5,29 A0.8,0.8 0 1,1 28.5,30.6 A0.8,0.8 0 1,1 28.5,29 Z" />
+    <!-- Stem -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,14.5 C24,11.8 24.5,9.8 25.8,8.5"
+        android:strokeColor="#FF5D4037"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.2" />
+    <!-- Fresh green leaf -->
+    <path
+        android:fillColor="#FF2E9E5B"
+        android:pathData="M24.6,13.4 C24.6,9.2 28.4,6.4 33.8,7.2 C33.8,11.6 30.2,14.6 24.6,13.4 Z" />
+    <!-- Leaf vein -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M25.6,12.6 C27.8,10.8 30.2,9.5 32.4,8.6"
+        android:strokeColor="#FF8CE0AC"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.2" />
+</vector>

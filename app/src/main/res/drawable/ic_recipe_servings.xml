@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Servings people icon for recipe_details.servings pill -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9.5,5.2 A3.2,3.2 0 1 0 9.5,11.6 A3.2,3.2 0 1 0 9.5,5.2 Z M3.8,19.2 C3.8,16.1 6.3,14.2 9.5,14.2 C12.7,14.2 15.2,16.1 15.2,19.2 M16.2,6.2 A2.5,2.5 0 0 1 16.2,11.0 M20.2,19.2 C20.2,16.9 18.7,15.2 16.5,14.6" />
+</vector>

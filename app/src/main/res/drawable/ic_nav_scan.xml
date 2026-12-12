@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- andrsrxn:plus-scan (FridgeWiseBottomBar: Scan) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.2"
+        android:pathData="M14.49 21.49c3.3 0 4.95 0 5.97-1.03c1.03-1.02 1.03-2.67 1.03-5.97V9.5c0-3.3 0-4.95-1.03-5.97C19.44 2.5 17.8 2.5 14.5 2.5h-5c-3.3 0-4.95 0-5.97 1.03C2.5 4.56 2.5 6.2 2.5 9.5v4.98c0 3.3 0 4.95 1.03 5.97C4.56 21.5 6.2 21.5 9.5 21.5z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M16 21.47c1.87 0 2.8 0 3.52-.34a3.5 3.5 0 0 0 1.64-1.63c.34-.72.34-1.66.34-3.53M16.03 2.56c1.84 0 2.76 0 3.47.33a3.5 3.5 0 0 1 1.67 1.67c.33.71.33 1.63.33 3.47M8 21.47c-1.87 0-2.8 0-3.52-.34a3.5 3.5 0 0 1-1.64-1.63c-.34-.72-.34-1.66-.34-3.54M8 2.56c-1.87 0-2.8 0-3.52.35a3.5 3.5 0 0 0-1.64 1.63c-.34.72-.34 1.66-.34 3.53M7.3 12h9.4M12 16.71V7.3" />
+</vector>
