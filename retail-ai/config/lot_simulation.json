@@ -1,0 +1,20 @@
+{
+  "seed": 20261212,
+  "lots_per_offer": [1, 2],
+  "near_expiry_days": 3,
+  "shares": {
+    "expired": 0.05,
+    "expires_today": 0.07,
+    "near_expiry": 0.18
+  },
+  "quantity": {
+    "Thịt": [3, 12],
+    "Hải sản": [2, 10],
+    "Rau lá": [5, 20],
+    "Trái cây": [4, 15],
+    "Sữa tươi": [6, 24],
+    "Sữa chua": [8, 30],
+    "Bánh mì": [5, 20],
+    "Trứng": [5, 15]
+  }
+}
