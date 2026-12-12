@@ -7,6 +7,8 @@ import scansRoutes from "./routes/scans.routes.js";
 import recipesRoutes from "./routes/recipes.routes.js";
 import fridgesRoutes from "./routes/fridges.routes.js";
 import favoritesRoutes from "./routes/favorites.routes.js";
+import { createRetailRoutes } from "./routes/retail.routes.js";
+import { createRetailApplication } from "./retail/application.js";
 
 export const app = express();
 app.use(cors());
@@ -21,6 +23,8 @@ app.use("/scans", scansRoutes);
 app.use("/recipes", recipesRoutes);
 app.use("/fridges", fridgesRoutes);
 app.use("/favorites", favoritesRoutes);
+const retailApplication = createRetailApplication();
+app.use("/retail", createRetailRoutes(retailApplication));
 
 // This module is the backend entry point (used by `tsx watch` and `node dist/server.js`).
 // Comparing import.meta.url with process.argv[1] is unreliable on Windows because

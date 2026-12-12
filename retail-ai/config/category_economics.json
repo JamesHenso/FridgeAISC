@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "currency": "VND",
+  "price_step_vnd": 500,
+  "bands": [
+    {
+      "band_id": "FRESH_AND_PREPARED",
+      "categories": [
+        "DAIRY", "EGG", "FRESH_BAKERY", "FRESH_PRODUCE", "FROZEN_FOOD",
+        "HOT_FOOD", "ICE_CREAM", "PROCESSED_MEAT", "READY_MEAL"
+      ],
+      "unit_cost_min_vnd": 10000,
+      "unit_cost_max_vnd": 30000,
+      "selling_price_min_vnd": 35000,
+      "selling_price_max_vnd": 60000
+    },
+    {
+      "band_id": "BEVERAGE",
+      "categories": [
+        "ENERGY_DRINK", "FRUIT_DRINK", "FUNCTIONAL_DRINK", "GRAIN_DRINK",
+        "JUICE", "MALTED_DRINK", "PLANT_DRINK", "READY_TO_DRINK_COFFEE",
+        "READY_TO_DRINK_TEA", "SOFT_DRINK", "SPARKLING_WATER", "SPORTS_DRINK",
+        "WATER"
+      ],
+      "unit_cost_min_vnd": 4000,
+      "unit_cost_max_vnd": 18000,
+      "selling_price_min_vnd": 22000,
+      "selling_price_max_vnd": 35000
+    },
+    {
+      "band_id": "SNACK_AND_BAKERY",
+      "categories": [
+        "BISCUIT", "CANDY", "CHOCOLATE", "CONFECTIONERY", "CRACKER",
+        "PACKAGED_BAKERY", "RICE_SNACK", "SEAWEED_SNACK", "SNACK"
+      ],
+      "unit_cost_min_vnd": 5000,
+      "unit_cost_max_vnd": 18000,
+      "selling_price_min_vnd": 22000,
+      "selling_price_max_vnd": 40000
+    },
+    {
+      "band_id": "CONDIMENT_AND_COOKING",
+      "categories": [
+        "CHILI_SAUCE", "COOKING_OIL", "COOKING_SAUCE", "FISH_SAUCE",
+        "KETCHUP", "MAYONNAISE", "OYSTER_SAUCE", "SALAD_DRESSING", "SALT",
+        "SEASONING", "SOY_SAUCE", "SUGAR"
+      ],
+      "unit_cost_min_vnd": 8000,
+      "unit_cost_max_vnd": 30000,
+      "selling_price_min_vnd": 35000,
+      "selling_price_max_vnd": 60000
+    },
+    {
+      "band_id": "PANTRY_MEAL",
+      "categories": ["CANNED_FOOD", "INSTANT_NOODLE", "INSTANT_PORRIDGE"],
+      "unit_cost_min_vnd": 6000,
+      "unit_cost_max_vnd": 20000,
+      "selling_price_min_vnd": 25000,
+      "selling_price_max_vnd": 45000
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+BENCHMARK GROUNDED GENERATION CHO MARKETING RAG
+
+Embedding: bge-m3
+Generation model: Qwen3-4B-Q5_K_M
+Hardware: NVIDIA GeForce RTX 4060 8 GB
+Runtime: llama.cpp b13129 CUDA 12.8; context 8192; GPU layers 99; flash attention on
+Top-k evidence: 3
+Số case thành công: 8/8
+Expected-source citation: 8/8
+Tổng thời gian toàn pipeline RAG: 28.943 giây
+
+Lưu ý: expected-source citation chỉ đo việc model trích dẫn ít nhất một nguồn đã được review cho query. Đây không phải điểm chất lượng ngôn ngữ hoặc bằng chứng production.
+
+========================================================================
+CASE 1: VI_NEAR_EXPIRY_MARKDOWN
+========================================================================
+Ngôn ngữ: vi
+Câu hỏi: Cửa hàng nên giảm giá thực phẩm còn hai ngày sử dụng như thế nào để vừa giảm lãng phí vừa bảo vệ lợi nhuận?
+Expected sources: EDEKA_WASTELESS_CASE, RESEARCH_PRICING_SALIENCE_WASTE, REFED_RETAILER_SOLUTIONS, REFED_RETAIL_ACTION_GUIDE, CARREFOUR_FOOD_WASTE_ACTIONS
+Thời gian toàn pipeline RAG: 8.544 giây
+Trạng thái: SUCCESS
+Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
+Cited expected source: YES
+
+CÂU TRẢ LỜI NGUYÊN VĂN
+Cửa hàng có thể giảm giá thực phẩm còn hai ngày sử dụng bằng cách quảng bá sản phẩm có ngày hết hạn gần đó, đồng thời sử dụng các chiến dịch truyền thông trong cửa hàng và mạng xã hội để khuyến khích người mua chọn các sản phẩm này. Điều này giúp giảm lãng phí thực phẩm mà vẫn bảo vệ lợi nhuận do việc bán sản phẩm với giá thấp hơn nhưng vẫn có thể bán được [CHK_ca28e19eb173b3e4fffc7dfc].
+
+CITATION ĐÃ XÁC THỰC
+- [CHK_ca28e19eb173b3e4fffc7dfc] source=CARREFOUR_FOOD_WASTE_ACTIONS; publisher=Carrefour Group; title=Tackling Food Waste - Carrefour 2022; url=https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf
+
+EVIDENCE ĐÃ RETRIEVE
+- Hạng 1; score=0.6560; chunk=CHK_4a8b98cee75f8a2d0851d901; source=REFED_RETAILER_SOLUTIONS; url=https://refed.org/stakeholders/retailers/
+  Trích đoạn: How Can Retailers Reduce Food Waste? Stakeholder Recommendations
+- Hạng 2; score=0.6257; chunk=CHK_ca28e19eb173b3e4fffc7dfc; source=CARREFOUR_FOOD_WASTE_ACTIONS; url=https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf
+  Trích đoạn: 3 2. The Group’s action plans 2.1 Reducing the quantity of markdown in stores In a drive to reduce in-store markdown – the quantity Promote damaged products of products that are withdrawn from sale – solutions are implemented to improve inventory and order In 2021, Carrefour France installed “zero waste chal- management, promote short expiry dates and sell lenge” furniture units in 30 of its stores: they are used products beyond their minimum best-before date, as to display unbroken eggs from damaged or soiled well as promoting damaged products. boxes, sold loose at low prices. In order not to lose healthy fruit and/or vegetables, packed in trays, nets or sachets, and withdrawn from sale due to just one or two products going off, products in all stores can 
+- Hạng 3; score=0.5927; chunk=CHK_9af709fa7e2f0b0150360be2; source=EU_CAP_NEAR_EXPIRY_CAMPAIGN; url=https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en
+  Trích đoạn: Encouraging Shoppers to Choose Near-Expiry Dairy Products: A Danish Awareness Campaign This intervention focuses on reducing food waste by using in-store communication and social media awareness campaign to create awareness of short-shelf-life dairy products. The activity focused on two main drivers of waste: over-production caused by retail forecasting requirements, and consumers avoiding products close to their use-by date despite them being safe and high quality. Through content shared on Facebook and Instagram and signs set-up in two different stores, the campaign encouraged shoppers to actively choose near-expiry dairy products, furthermore the online campaigns provided simple, practical ideas on how to use them at home. Consumer survey feedback was collected to assess perceptions of
+
+TOKEN USAGE
+Prompt tokens: 861
+Completion tokens: 151
+Total tokens: 1012
+
+========================================================================
+CASE 2: VI_DAIRY_AWARENESS
+========================================================================
+Ngôn ngữ: vi
+Câu hỏi: Có case thực tế nào khuyến khích khách mua sản phẩm sữa gần hết hạn không?
+Expected sources: EU_CAP_NEAR_EXPIRY_CAMPAIGN
+Thời gian toàn pipeline RAG: 3.119 giây
+Trạng thái: SUCCESS
+Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
+Cited expected source: YES
+
+CÂU TRẢ LỜI NGUYÊN VĂN
+Có, một case thực tế là chiến dịch nâng cao nhận thức về sản phẩm sữa gần hết hạn tại Đan Mạch [CHK_9af709fa7e2f0b0150360be2]. Chiến dịch này sử dụng truyền thông trong cửa hàng và mạng xã hội để tạo sự chú ý đến các sản phẩm sữa có thời hạn sử dụng ngắn. Mục tiêu là giảm thiểu lãng phí thực phẩm bằng cách khuyến khích người mua chọn các sản phẩm sữa gần hết hạn, đồng thời cung cấp các ý tưởng thực tế về cách sử dụng chúng tại nhà.
+
+CITATION ĐÃ XÁC THỰC
+- [CHK_9af709fa7e2f0b0150360be2] source=EU_CAP_NEAR_EXPIRY_CAMPAIGN; publisher=EU CAP Network; title=Encouraging Shoppers to Choose Near-Expiry Dairy Products; url=https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en
+
+EVIDENCE ĐÃ RETRIEVE
+- Hạng 1; score=0.6078; chunk=CHK_9af709fa7e2f0b0150360be2; source=EU_CAP_NEAR_EXPIRY_CAMPAIGN; url=https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en
+  Trích đoạn: Encouraging Shoppers to Choose Near-Expiry Dairy Products: A Danish Awareness Campaign This intervention focuses on reducing food waste by using in-store communication and social media awareness campaign to create awareness of short-shelf-life dairy products. The activity focused on two main drivers of waste: over-production caused by retail forecasting requirements, and consumers avoiding products close to their use-by date despite them being safe and high quality. Through content shared on Facebook and Instagram and signs set-up in two different stores, the campaign encouraged shoppers to actively choose near-expiry dairy products, furthermore the online campaigns provided simple, practical ideas on how to use them at home. Consumer survey feedback was collected to assess perceptions of
+- Hạng 2; score=0.5857; chunk=CHK_e6104f867428ef4a153b6961; source=CARREFOUR_FOOD_WASTE_ACTIONS; url=https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf
+  Trích đoạn: Proof of purchase Collection Collect at specified time time chosen 7 Examples of best-before dates being extended on Carrefour products: brioche toast, best-before date extended from 6 to 9 months; frozen tuna steak, best-before date extended from 24 to 30 months; multifruit drink, best-before date ex- tended from 6 to 8 months; Carrefour natural yogurt, use-by date extended from 33 to 40 days; chocolate mousse, use-by date extended from 32 to 35 days; raw smoked ham, use-by date extended from 25 to 33 days; veal blanquette, use-by date extended from 35 to 50 days.
+- Hạng 3; score=0.5607; chunk=CHK_18ec8ce6158b3fdaf9160cf2; source=CARREFOUR_FOOD_WASTE_ACTIONS; url=https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf
+  Trích đoạn: Proof of purchase Collection Collect at specified time time chosen 5 NOUS ANTI GASPI: In France, Carrefour was keen to Sandrine Saveurs: Since 2020, Sandrine Saveurs has change the way the retail sector operates, by exclu- been working with 30 hypermarkets in the Paris re- sively selling 30 “NOUS anti-gaspi” brand products in gion to create a range of eco-responsible jams. Un- its Paris-region supermarkets. On sale at up to 20% sold fruit is used to make jams, which are then sold cheaper, the NOUS anti-gaspi range features numer- at the store. ous everyday fresh products, including a number of organic ones. And all of them are made in France, or more specifically in their historical regions. Carrefour wants to bolster its customers' purchasing power, while at the same time changing the way
+
+TOKEN USAGE
+Prompt tokens: 1031
+Completion tokens: 173
+Total tokens: 1204
+
+========================================================================
+CASE 3: VI_LOYALTY_PROMOTION
+========================================================================
+Ngôn ngữ: vi
+Câu hỏi: Cửa hàng tiện lợi có thể dùng thành viên, tích tem hoặc nhân đôi điểm để chạy khuyến mãi như thế nào?
+Expected sources: CIRCLEK_CK_CLUB, GS25_MEMBERSHIP, GS25_DOUBLE_POINTS_CASE
+Thời gian toàn pipeline RAG: 4.361 giây
+Trạng thái: SUCCESS
+Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
+Cited expected source: YES
+
+CÂU TRẢ LỜI NGUYÊN VĂN
+Cửa hàng tiện lợi có thể sử dụng các chương trình như tích tem đổi quà, chương trình nhân đôi điểm thành viên và các hình thức khuyến mại khác để chạy khuyến mãi. Cụ thể, thành viên có thể tích tem để đổi quà, trong khi chương trình nhân đôi điểm thành viên cho phép mỗi 1.000 VND mua sản phẩm thuộc nhóm hàng của nhà tài trợ được quy đổi thành 02 điểm tích lũy. Ngoài ra, chương trình còn bao gồm các hình thức tặng thưởng dựa trên số lượng hoặc trị giá mua hàng hóa, dịch vụ của khách hàng [CHK_412314d5da29245528313559, CHK_568f624cfb96418779f5d364].
+
+CITATION ĐÃ XÁC THỰC
+- [CHK_412314d5da29245528313559] source=CIRCLEK_CK_CLUB; publisher=Circle K Vietnam; title=CK Club Loyalty Program; url=https://www.circlek.com.vn/vi/ck-club/
+- [CHK_568f624cfb96418779f5d364] source=GS25_DOUBLE_POINTS_CASE; publisher=GS25 Vietnam; title=Nhân Đôi Điểm Thành Viên; url=https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tai-tro
+
+EVIDENCE ĐÃ RETRIEVE
+- Hạng 1; score=0.6497; chunk=CHK_412314d5da29245528313559; source=CIRCLEK_CK_CLUB; url=https://www.circlek.com.vn/vi/ck-club/
+  Trích đoạn: ƯU ĐÃI CHO THÀNH VIÊN Tích tem đổi quà
+- Hạng 2; score=0.6406; chunk=CHK_d7d9fbb393c44ed3808b7e3a; source=GS25_DOUBLE_POINTS_CASE; url=https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tai-tro
+  Trích đoạn: Overview 1. Tên chương trình khuyến mại: NHÂN ĐÔI ĐIỂM THÀNH VIÊN ĐỐI VỚI CÁC SẢN PHẨM THAM GIA CHƯƠNG TRÌNH TỪ NHÀ TÀI TRỢ 2. Địa bàn (phạm vi) khuyến mại: Tất cả các cửa hàng tiện lợi GS 25 và CAFE25 của Công ty TNHH GS 25 Vietnam và của các đối tác nhận nhượng quyền của Công ty TNHH GS 25 Vietnam trên địa bàn Hồ Chí Minh (gồm Hồ Chí Minh trước đây, Bình Dương trước đây, Bà Rịa-Vũng Tàu trước đây), Hà Nội, Cần Thơ, Đồng Tháp (gồm: Tiền Giang trước đây, Đồng Tháp trước đây), Đồng Nai (sau đây gọi tắt là ‘‘hệ thống cửa hàng tiện lợi GS 25 Việt Nam’’). 3. Hình thức khuyến mại: Tổ chức chương trình khách hàng thường xuyên, theo đó việc tặng thưởng cho khách hàng căn cứ trên số lượng hoặc trị giá mua hàng hóa, dịch vụ mà khách hàng thực hiện được thể hiện dưới hình thức thẻ khách hàng, phiếu
+- Hạng 3; score=0.6242; chunk=CHK_568f624cfb96418779f5d364; source=GS25_DOUBLE_POINTS_CASE; url=https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tai-tro
+  Trích đoạn: Overview Trong thời gian khuyến mại tại Mục 4 của Thông báo này, mỗi 1.000 VND (một nghìn đồng Việt Nam) mua các sản phẩm thuôc nhóm hàng của nhà tài trợ theo danh mục đính kèm tại các cửa hàng tiện lợi GS 25 nêu tại Mục 2 sẽ được quy đổi thành 02 điểm tích lũy vào điểm thưởng thành viên trên Ứng Dụng GS 25 VN.
+
+TOKEN USAGE
+Prompt tokens: 978
+Completion tokens: 254
+Total tokens: 1232
+
+========================================================================
+CASE 4: VI_RETAIL_FOOD_WASTE_GUIDE
+========================================================================
+Ngôn ngữ: vi
+Câu hỏi: Hướng dẫn vận hành nào giúp nhà bán lẻ giảm thực phẩm bị lãng phí tại cửa hàng?
+Expected sources: REFED_RETAILER_SOLUTIONS, REFED_RETAIL_ACTION_GUIDE, EBRD_RETAILER_ROADMAP, CARREFOUR_FOOD_WASTE_ACTIONS
+Thời gian toàn pipeline RAG: 2.830 giây
+Trạng thái: SUCCESS
+Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
+Cited expected source: YES
+
+CÂU TRẢ LỜI NGUYÊN VĂN
+Hướng dẫn vận hành giúp nhà bán lẻ giảm thực phẩm bị lãng phí tại cửa hàng bao gồm việc phát triển văn hóa giảm lãng phí từ cấp quản lý đến nhân viên, tận dụng công nghệ mới để ngăn ngừa lãng phí, tận dụng các chính sách như PATH Act để cải thiện kinh tế của việc thu hồi thực phẩm, và sử dụng các công cụ mới từ việc tái chế để tạo ra lợi thế cạnh tranh và tăng doanh thu [CHK_25612a07b6d5ffdcb172a4f5].
+
+CITATION ĐÃ XÁC THỰC
+- [CHK_25612a07b6d5ffdcb172a4f5] source=REFED_RETAIL_ACTION_GUIDE; publisher=ReFED; title=Retail Food Waste Action Guide; url=https://assets.refed.org/files/downloads/retail-guide-web.pdf
+
+EVIDENCE ĐÃ RETRIEVE
+- Hạng 1; score=0.7089; chunk=CHK_4a8b98cee75f8a2d0851d901; source=REFED_RETAILER_SOLUTIONS; url=https://refed.org/stakeholders/retailers/
+  Trích đoạn: How Can Retailers Reduce Food Waste? Stakeholder Recommendations
+- Hạng 2; score=0.6413; chunk=CHK_25612a07b6d5ffdcb172a4f5; source=REFED_RETAIL_ACTION_GUIDE; url=https://assets.refed.org/files/downloads/retail-guide-web.pdf
+  Trích đoạn: USING REVERSE LOGISTICS TO PROVIDE ENERGY TO A RETAIL CHAIN ReFED | Retail Food Waste Action Guide 28 THE PATH AHEAD This Guide presents practical solutions for retailers to take action on reducing food waste. Activity on the three fronts of prevention, recovery, and recycling can be achieved by developing a top-down food waste reduction culture that flows from the executive suite to store employees and permeates every department in support of a defined strategy and goals. By delving into new prevention solutions enabled by emerging digital technologies, taking advantage of the PATH Act to improve the economics of recovery, and utilizing new tools and the outputs of recycling, retailers can create competitive cost advantages and build revenues. There is a major opportunity for the retail i
+- Hạng 3; score=0.6201; chunk=CHK_68133f6d26b16b4a4e4551f8; source=REFED_RETAIL_ACTION_GUIDE; url=https://assets.refed.org/files/downloads/retail-guide-web.pdf
+  Trích đoạn: THE CROWN FAMILY ABOUT THE RETAIL FOOD WASTE ACTION GUIDE This Guide is designed to help retail businesses understand the size of the food waste prize and provide industry-specific guidance on implementing food waste reduction solutions and recommendations. It is designed for sustainability directors and business function leaders in the U.S. retail industry responsible for creating and implementing food waste reduction strategies. The Guide aims to: • Provide an overview of the national food waste challenge and the retail industry’s opportunity to address it while improving business outcomes. • Present an array of proven prevention, recovery, and recycling solutions to help the industry prioritize and accelerate waste reduction activities.
+
+TOKEN USAGE
+Prompt tokens: 692
+Completion tokens: 163
+Total tokens: 855
+
+========================================================================
+CASE 5: EN_DYNAMIC_PRICING
+========================================================================
+Ngôn ngữ: en
+Câu hỏi: How can dynamic pricing for about-to-expire groceries reduce waste without destroying retail margins?
+Expected sources: EDEKA_WASTELESS_CASE, RESEARCH_PRICING_SALIENCE_WASTE, REFED_RETAILER_SOLUTIONS, CARREFOUR_FOOD_WASTE_ACTIONS
+Thời gian toàn pipeline RAG: 2.752 giây
+Trạng thái: SUCCESS
+Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
+Cited expected source: YES
+
+CÂU TRẢ LỜI NGUYÊN VĂN
+Dynamic pricing for about-to-expire groceries can reduce waste by encouraging customers to purchase products that are close to their expiry dates at a lower price, thus minimizing the amount of food that goes to waste. This approach can be implemented in a way that does not destroy retail margins by focusing on promoting products that are still in good condition but have a short shelf life, as seen in the case of Wasteless, a dynamic pricing engine designed to reduce food waste in retail [CHK_93c5507fa2bb5ca94079044d].
+
+CITATION ĐÃ XÁC THỰC
+- [CHK_93c5507fa2bb5ca94079044d] source=EDEKA_WASTELESS_CASE; publisher=Impulse Foundation; title=Wasteless Adopted by Edeka for Reducing Food Waste and Boosting Margins; url=https://impulse-foundation.com/solutions/solutions-explorer/portfolio/use-cases/wasteless-adopted-by-edeka-in-hamburg-for-reducing-food-waste-and-boosting-margins
+
+EVIDENCE ĐÃ RETRIEVE
+- Hạng 1; score=0.6808; chunk=CHK_93c5507fa2bb5ca94079044d; source=EDEKA_WASTELESS_CASE; url=https://impulse-foundation.com/solutions/solutions-explorer/portfolio/use-cases/wasteless-adopted-by-edeka-in-hamburg-for-reducing-food-waste-and-boosting-margins
+  Trích đoạn: Wasteless A dynamic pricing engine to reduce food waste in retail
+- Hạng 2; score=0.6162; chunk=CHK_ca28e19eb173b3e4fffc7dfc; source=CARREFOUR_FOOD_WASTE_ACTIONS; url=https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf
+  Trích đoạn: 3 2. The Group’s action plans 2.1 Reducing the quantity of markdown in stores In a drive to reduce in-store markdown – the quantity Promote damaged products of products that are withdrawn from sale – solutions are implemented to improve inventory and order In 2021, Carrefour France installed “zero waste chal- management, promote short expiry dates and sell lenge” furniture units in 30 of its stores: they are used products beyond their minimum best-before date, as to display unbroken eggs from damaged or soiled well as promoting damaged products. boxes, sold loose at low prices. In order not to lose healthy fruit and/or vegetables, packed in trays, nets or sachets, and withdrawn from sale due to just one or two products going off, products in all stores can 
+- Hạng 3; score=0.6132; chunk=CHK_4a8b98cee75f8a2d0851d901; source=REFED_RETAILER_SOLUTIONS; url=https://refed.org/stakeholders/retailers/
+  Trích đoạn: How Can Retailers Reduce Food Waste? Stakeholder Recommendations
+
+TOKEN USAGE
+Prompt tokens: 565
+Completion tokens: 162
+Total tokens: 727
+
+========================================================================
+CASE 6: EN_DAIRY_CAMPAIGN
+========================================================================
+Ngôn ngữ: en
+Câu hỏi: What real campaign encouraged shoppers to choose near-expiry dairy products?
+Expected sources: EU_CAP_NEAR_EXPIRY_CAMPAIGN
+Thời gian toàn pipeline RAG: 1.784 giây
+Trạng thái: SUCCESS
+Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
+Cited expected source: YES
+
+CÂU TRẢ LỜI NGUYÊN VĂN
+The campaign is called 'Encouraging Shoppers to Choose Near-Expiry Dairy Products: A Danish Awareness Campaign' [CHK_9af709fa7e2f0b0150360be2].
+
+CITATION ĐÃ XÁC THỰC
+- [CHK_9af709fa7e2f0b0150360be2] source=EU_CAP_NEAR_EXPIRY_CAMPAIGN; publisher=EU CAP Network; title=Encouraging Shoppers to Choose Near-Expiry Dairy Products; url=https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en
+
+EVIDENCE ĐÃ RETRIEVE
+- Hạng 1; score=0.6660; chunk=CHK_9af709fa7e2f0b0150360be2; source=EU_CAP_NEAR_EXPIRY_CAMPAIGN; url=https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en
+  Trích đoạn: Encouraging Shoppers to Choose Near-Expiry Dairy Products: A Danish Awareness Campaign This intervention focuses on reducing food waste by using in-store communication and social media awareness campaign to create awareness of short-shelf-life dairy products. The activity focused on two main drivers of waste: over-production caused by retail forecasting requirements, and consumers avoiding products close to their use-by date despite them being safe and high quality. Through content shared on Facebook and Instagram and signs set-up in two different stores, the campaign encouraged shoppers to actively choose near-expiry dairy products, furthermore the online campaigns provided simple, practical ideas on how to use them at home. Consumer survey feedback was collected to assess perceptions of
+- Hạng 2; score=0.5754; chunk=CHK_61fc5f5001b244da18bb6f73; source=EU_CAP_NEAR_EXPIRY_CAMPAIGN; url=https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en
+  Trích đoạn: Additional information A social media awareness campaign was developed to address two key causes of waste: retail over-forecasting and consumer avoidance of near-expiry products. Simple, non-technical messages reassured consumers about product safety, highlighted food waste impacts, and shared easy ideas for using dairy at home. The campaign was delivered through Facebook and Instagram using reels, posts and influencer content. Performance was assessed using platform analytics such as reach and views. In the two shops, signs were posted near the short-life products, one playing on emotional values, the other on financial motives. The signs were supported by a survey conducted in the two shops with 242 participants over 4 days in each shop. Data for the LCSA were provided to evaluate the ec
+- Hạng 3; score=0.5147; chunk=CHK_18ec8ce6158b3fdaf9160cf2; source=CARREFOUR_FOOD_WASTE_ACTIONS; url=https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf
+  Trích đoạn: Proof of purchase Collection Collect at specified time time chosen 5 NOUS ANTI GASPI: In France, Carrefour was keen to Sandrine Saveurs: Since 2020, Sandrine Saveurs has change the way the retail sector operates, by exclu- been working with 30 hypermarkets in the Paris re- sively selling 30 “NOUS anti-gaspi” brand products in gion to create a range of eco-responsible jams. Un- its Paris-region supermarkets. On sale at up to 20% sold fruit is used to make jams, which are then sold cheaper, the NOUS anti-gaspi range features numer- at the store. ous everyday fresh products, including a number of organic ones. And all of them are made in France, or more specifically in their historical regions. Carrefour wants to bolster its customers' purchasing power, while at the same time changing the way
+
+TOKEN USAGE
+Prompt tokens: 1015
+Completion tokens: 94
+Total tokens: 1109
+
+========================================================================
+CASE 7: EN_RETAIL_ACTION_GUIDE
+========================================================================
+Ngôn ngữ: en
+Câu hỏi: What actions should grocery retailers take to prevent and track food waste?
+Expected sources: REFED_RETAILER_SOLUTIONS, REFED_RETAIL_ACTION_GUIDE, EBRD_RETAILER_ROADMAP
+Thời gian toàn pipeline RAG: 3.118 giây
+Trạng thái: SUCCESS
+Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
+Cited expected source: YES
+
+CÂU TRẢ LỜI NGUYÊN VĂN
+Grocery retailers should develop a top-down food waste reduction culture that flows from the executive suite to store employees and permeates every department in support of a defined strategy and goals. They can also use digital technologies for prevention, take advantage of the PATH Act to improve the economics of recovery, and utilize new tools and the outputs of recycling. Additionally, retailers should educate consumers about how to reduce food waste in the home, provide clear guidance on the appropriate storage of food items, and advocate for strong food waste policies by engaging with relevant ministries and agencies [CHK_25612a07b6d5ffdcb172a4f5].
+
+CITATION ĐÃ XÁC THỰC
+- [CHK_25612a07b6d5ffdcb172a4f5] source=REFED_RETAIL_ACTION_GUIDE; publisher=ReFED; title=Retail Food Waste Action Guide; url=https://assets.refed.org/files/downloads/retail-guide-web.pdf
+
+EVIDENCE ĐÃ RETRIEVE
+- Hạng 1; score=0.7647; chunk=CHK_4a8b98cee75f8a2d0851d901; source=REFED_RETAILER_SOLUTIONS; url=https://refed.org/stakeholders/retailers/
+  Trích đoạn: How Can Retailers Reduce Food Waste? Stakeholder Recommendations
+- Hạng 2; score=0.6770; chunk=CHK_25612a07b6d5ffdcb172a4f5; source=REFED_RETAIL_ACTION_GUIDE; url=https://assets.refed.org/files/downloads/retail-guide-web.pdf
+  Trích đoạn: USING REVERSE LOGISTICS TO PROVIDE ENERGY TO A RETAIL CHAIN ReFED | Retail Food Waste Action Guide 28 THE PATH AHEAD This Guide presents practical solutions for retailers to take action on reducing food waste. Activity on the three fronts of prevention, recovery, and recycling can be achieved by developing a top-down food waste reduction culture that flows from the executive suite to store employees and permeates every department in support of a defined strategy and goals. By delving into new prevention solutions enabled by emerging digital technologies, taking advantage of the PATH Act to improve the economics of recovery, and utilizing new tools and the outputs of recycling, retailers can create competitive cost advantages and build revenues. There is a major opportunity for the retail i
+- Hạng 3; score=0.6568; chunk=CHK_172afcaa2e75920df46dfda3; source=EBRD_RETAILER_ROADMAP; url=https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/legal-reform/energy-and-climate-change/Roadmap%20for%20retailers%20-%20Final.pdf
+  Trích đoạn: customer education Retail sustainability & ESG Retail value chain food waste Finally, retailers should use their position ➔ Participate in local sector initiatives to drive of influence to advocate and educate. up standards and encourage better practice. Key actions & opportunities Significant FLW reduction will require Where these do not exist, consider promoting the development of new public-private platforms cross-sector action and changes to (for instance a voluntary agreement that targets 1. behaviours by consumers. Governance FLW). More information on the benefits of & strategy voluntary agreements is summarised by the EU ➔ Educate consumers about how to reduce food 2. REFRESH project12. waste in the home. This can be done on-pack, Transparency in-store and online. & targets ➔ Advoca
+
+TOKEN USAGE
+Prompt tokens: 841
+Completion tokens: 178
+Total tokens: 1019
+
+========================================================================
+CASE 8: EN_LOYALTY_POINTS
+========================================================================
+Ngôn ngữ: en
+Câu hỏi: Show a convenience-store campaign that rewards members with double loyalty points on sponsored products.
+Expected sources: GS25_DOUBLE_POINTS_CASE, GS25_MEMBERSHIP
+Thời gian toàn pipeline RAG: 2.435 giây
+Trạng thái: SUCCESS
+Model thực tế: retail-ai/models/Qwen3-4B-Q5_K_M.gguf
+Cited expected source: YES
+
+CÂU TRẢ LỜI NGUYÊN VĂN
+A convenience-store campaign that rewards members with double loyalty points on sponsored products is described in the text from GS25 Vietnam's "Nhân Đôi Điểm Thành Viên" [CHK_568f624cfb96418779f5d364]. The campaign states that for every 1.000 VND spent on products from the sponsor's category in GS25 stores, members earn 02 loyalty points.
+
+CITATION ĐÃ XÁC THỰC
+- [CHK_568f624cfb96418779f5d364] source=GS25_DOUBLE_POINTS_CASE; publisher=GS25 Vietnam; title=Nhân Đôi Điểm Thành Viên; url=https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tai-tro
+
+EVIDENCE ĐÃ RETRIEVE
+- Hạng 1; score=0.6063; chunk=CHK_568f624cfb96418779f5d364; source=GS25_DOUBLE_POINTS_CASE; url=https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tai-tro
+  Trích đoạn: Overview Trong thời gian khuyến mại tại Mục 4 của Thông báo này, mỗi 1.000 VND (một nghìn đồng Việt Nam) mua các sản phẩm thuôc nhóm hàng của nhà tài trợ theo danh mục đính kèm tại các cửa hàng tiện lợi GS 25 nêu tại Mục 2 sẽ được quy đổi thành 02 điểm tích lũy vào điểm thưởng thành viên trên Ứng Dụng GS 25 VN.
+- Hạng 2; score=0.6028; chunk=CHK_412314d5da29245528313559; source=CIRCLEK_CK_CLUB; url=https://www.circlek.com.vn/vi/ck-club/
+  Trích đoạn: ƯU ĐÃI CHO THÀNH VIÊN Tích tem đổi quà
+- Hạng 3; score=0.5658; chunk=CHK_4040bed73c19a6d0d5c56ccb; source=REFED_RETAIL_ACTION_GUIDE; url=https://assets.refed.org/files/downloads/retail-guide-web.pdf
+  Trích đoạn: 2. MEAL KITS BENEFITS INCLUDE • Increased revenue by providing a service of added convenience for customers.
+
+TOKEN USAGE
+Prompt tokens: 491
+Completion tokens: 144
+Total tokens: 635

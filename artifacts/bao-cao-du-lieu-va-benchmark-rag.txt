@@ -1,0 +1,412 @@
+BÁO CÁO DỮ LIỆU MARKETING VÀ BENCHMARK RETRIEVAL
+NEAR-EXPIRY RETAIL COPILOT
+
+Ngày lập báo cáo: 10/12/2026
+Nhánh triển khai: feat/agent
+Repository: https://github.com/JamesHenso/FridgeAISC
+
+======================================================================
+1. MỤC ĐÍCH CỦA PHẦN VIỆC
+======================================================================
+
+Phần việc này tạo nền tảng dữ liệu và retrieval cho ý tưởng số 2: sau khi
+Idea 1 phát hiện một lô hàng sắp hết hạn, hệ thống có thể tìm các hướng xử
+lý và case marketing thực tế có liên quan. Mục tiêu hiện tại chưa phải là
+để LLM tự quyết định giảm giá hoặc tự đăng bài. Mục tiêu là chứng minh được
+chuỗi xử lý sau:
+
+  dữ liệu cửa hàng synthetic
+  -> phát hiện gần hết hạn
+  -> truy vấn kho tri thức marketing
+  -> lấy ra bằng chứng phù hợp có nguồn dẫn
+  -> tool tính phương án giảm giá an toàn
+  -> tạo bản nháp PENDING_APPROVAL
+
+Mọi dữ liệu sản phẩm, cửa hàng, tồn kho và nhân viên do chương trình sinh ra
+đều được đánh dấu SYNTHETIC. Nội dung marketing thu thập từ website công khai
+không phải dữ liệu synthetic; mỗi đoạn đều giữ publisher, URL và mã hash để
+truy vết nguồn.
+
+======================================================================
+2. PHÂN BIỆT EMBEDDING, RETRIEVAL VÀ GENERATION
+======================================================================
+
+BGE-M3 chỉ được dùng ở bước embedding:
+
+- Chuyển từng đoạn tài liệu marketing thành vector.
+- Chuyển câu hỏi tiếng Việt hoặc tiếng Anh thành vector cùng không gian.
+
+FAISS được dùng ở bước retrieval:
+
+- So sánh vector câu hỏi với 357 vector tài liệu.
+- Trả về top-k đoạn tài liệu gần nghĩa nhất cùng điểm số và citation.
+
+Generation hiện tại không dùng BGE-M3 và chưa dùng LLM thật:
+
+- BGE-M3 là embedding model, không phải model sinh câu trả lời.
+- Phần demo đang dùng deterministic planner và template để kết quả lặp lại
+  được, không cần API key và không phụ thuộc mạng khi chạy test.
+- Những mục “rank 1”, “rank 2” trong báo cáo benchmark là kết quả retrieval,
+  tức các đoạn tài liệu tìm được; đó chưa phải câu trả lời do model sinh.
+- Adapter cho Qwen/llama.cpp đã được thiết kế theo hướng tùy chọn, nhưng nhóm
+  chưa chọn và chưa benchmark một model GGUF cụ thể. Vì vậy không được diễn
+  giải kết quả retrieval 8/8 thành chất lượng trả lời của chatbot.
+
+======================================================================
+3. DỮ LIỆU VẬN HÀNH SYNTHETIC ĐÃ CÓ
+======================================================================
+
+Generator dùng seed cố định 20261210 và mốc thời gian 10/12/2026. Kết quả
+hiện tại:
+
+- 3 cửa hàng.
+- 230 sản phẩm thuộc 47 category.
+- 600 inventory lots, mỗi cửa hàng 200 lots.
+- 9 nhân viên cửa hàng.
+- 30 lots đã hết hạn.
+- 42 lots hết hạn trong ngày.
+- 150 lots gần hết hạn trong 1-3 ngày.
+- 18 lots cố ý thiếu hạn sử dụng để kiểm tra chất lượng dữ liệu.
+- 360 lots ở trạng thái an toàn.
+
+Danh mục sản phẩm không chỉ có đồ ăn nhanh. Nó bao gồm sữa, nước uống, nước
+ngọt, cà phê và trà đóng chai, mì, cháo, bánh kẹo, snack, thực phẩm đông lạnh,
+đồ ăn chế biến sẵn, rau quả, trứng, thịt chế biến, gia vị, nước mắm, nước tương,
+tương ớt, dầu ăn, đường, muối và các nhóm hàng liên quan khác.
+
+Idea 1 xử lý bộ dữ liệu này và tạo:
+
+- 237 expiry alerts.
+- 190 label tasks cho nhân viên.
+- Phân loại alert: 30 EXPIRED, 42 EXPIRES_TODAY, 17 MISSING_EXPIRY và
+  148 NEAR_EXPIRY.
+
+Số alert có thể khác nhẹ số scenario được sinh vì tầng alert còn áp dụng
+validation/policy nghiệp vụ. Manifest lưu SHA-256 của input và output để kiểm
+tra một lần sinh lại có đúng cùng dữ liệu hay không.
+
+======================================================================
+4. KHO TRI THỨC MARKETING ĐÃ THU THẬP
+======================================================================
+
+Registry hiện có 11 nguồn đã được review, từ 9 host trong allowlist HTTPS.
+Không sử dụng Dunnhumby. Các nguồn được chọn để bao phủ ba nhóm: hướng dẫn
+giảm food waste, case near-expiry/dynamic pricing, và cơ chế membership hoặc
+loyalty của cửa hàng tiện lợi.
+
+01. ReFED - Solutions for Food Waste in Grocery Stores for Retailers
+    Loại: hướng dẫn; ngôn ngữ: Anh; số chunk: 92
+    https://refed.org/stakeholders/retailers/
+
+02. ReFED - Retail Food Waste Action Guide
+    Loại: hướng dẫn PDF; ngôn ngữ: Anh; số chunk: 129
+    https://assets.refed.org/files/downloads/retail-guide-web.pdf
+
+03. EU CAP Network - Encouraging Shoppers to Choose Near-Expiry Dairy
+    Products
+    Loại: case campaign sữa gần hết hạn; ngôn ngữ: Anh; số chunk: 7
+    https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en
+
+04. EBRD - Key Action and Investment Areas for Retailers
+    Loại: roadmap PDF; ngôn ngữ: Anh; số chunk: 29
+    https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/legal-reform/energy-and-climate-change/Roadmap%20for%20retailers%20-%20Final.pdf
+
+05. Carrefour Group - Tackling Food Waste 2022
+    Loại: case retailer PDF; ngôn ngữ: Anh; số chunk: 32
+    https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf
+
+06. Impulse Foundation - Wasteless Adopted by Edeka
+    Loại: case dynamic pricing; ngôn ngữ: Anh; số chunk: 1
+    Chỉ lấy section Wasteless đã review để tránh nội dung ngoài phạm vi.
+    https://impulse-foundation.com/solutions/solutions-explorer/portfolio/use-cases/wasteless-adopted-by-edeka-in-hamburg-for-reducing-food-waste-and-boosting-margins
+
+07. AEA RCT Registry - Pricing, Salience, and Waste: A Field Experiment
+    on About-to-Expire Goods
+    Loại: nghiên cứu; ngôn ngữ: Anh; số chunk: 12
+    https://www.socialscienceregistry.org/trials/17591
+
+08. Circle K Vietnam - CK Club Loyalty Program
+    Loại: case retailer; ngôn ngữ: Việt; số chunk: 6
+    Chỉ lấy hai section GIỚI THIỆU và ƯU ĐÃI CHO THÀNH VIÊN.
+    https://www.circlek.com.vn/vi/ck-club/
+
+09. GS25 Vietnam - Membership Program
+    Loại: case retailer; ngôn ngữ: Việt; số chunk: 11
+    https://gs25.com.vn/vi/membership
+
+10. GS25 Vietnam - Chăm Hoa Khoe Sắc - Chốt Đơn Rinh Quà
+    Loại: thể lệ campaign; ngôn ngữ: Việt; số chunk: 25
+    https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-cham-hoa-khoe-sac-chot-don-rinh-qua
+
+11. GS25 Vietnam - Nhân Đôi Điểm Thành Viên
+    Loại: thể lệ campaign; ngôn ngữ: Việt; số chunk: 13
+    https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tai-tro
+
+Tổng cộng: 357 chunks, gồm 302 chunks tiếng Anh và 55 chunks tiếng Việt.
+Theo publisher: ReFED 221, GS25 49, Carrefour 32, EBRD 29, AEA RCT Registry
+12, EU CAP 7, Circle K 6 và Impulse Foundation 1.
+
+Để thành viên nhóm có thể tái hiện cùng corpus, repository đã commit file
+chunks.jsonl của lần build BGE-M3 và 8 HTML snapshots. Ba PDF gốc, vector
+index, manifest build, hash corpus, model GGUF và cache vẫn không được commit.
+HTML/chunks là nội dung bên thứ ba nên nhóm phải review license/terms trước khi
+phân phối repository ra ngoài phạm vi nghiên cứu.
+
+======================================================================
+5. SAU KHI THU THẬP, HỆ THỐNG LÀM GÌ VỚI DỮ LIỆU?
+======================================================================
+
+Bước 1 - Kiểm tra nguồn
+
+- Chỉ cho phép URL HTTPS thuộc host đã review.
+- Giới hạn timeout, dung lượng tải và số lần retry.
+- Từ chối redirect sang host khác hoặc redirect bất thường về trang chủ.
+- Nếu crawl/parse/embed thất bại, không thay thế corpus hợp lệ trước đó.
+
+Bước 2 - Lưu snapshot để audit cục bộ
+
+- HTML/PDF gốc được lưu trong thư mục raw của lần build.
+- Mỗi file có SHA-256 trong manifest.
+- Snapshot giúp giải thích một chunk đã được tạo từ phiên bản tài liệu nào.
+
+Bước 3 - Parse và làm sạch
+
+- HTML được tách theo heading và loại navigation/nội dung thừa.
+- PDF được trích xuất text theo tài liệu.
+- Với trang có nhiều nội dung, include_headings giới hạn đúng section đã
+  review, ví dụ Wasteless và CK Club.
+
+Bước 4 - Chunk
+
+- Text sạch được chia thành các đoạn có chunk_id ổn định.
+- Mỗi chunk giữ source_id, title, publisher, URL, language, heading, text,
+  content hash và thời điểm retrieval.
+- Citation đi cùng chunk từ đầu đến cuối, không để LLM tự bịa nguồn.
+
+Bước 5 - Embedding và index
+
+- BGE-M3 mã hóa 357 chunks thành vector đa ngôn ngữ.
+- Vector được chuẩn hóa và lưu trong FAISS exact inner-product index.
+- Metadata được lưu song song để sau khi tìm kiếm có thể trả lại đúng text,
+  URL, source và heading.
+- Hash embedding vẫn tồn tại như adapter nhẹ để test pipeline, nhưng không
+  được xem là semantic model chất lượng thật.
+
+Bước 6 - Retrieval
+
+- Câu hỏi tiếng Việt hoặc tiếng Anh được BGE-M3 mã hóa thành vector.
+- FAISS tìm top-k chunks gần nhất.
+- Hệ thống trả về score, chunk_id, excerpt và citation.
+
+Bước 7 - Dùng evidence trong marketing coordinator
+
+- Alert gần hết hạn của Idea 1 là dữ liệu đầu vào.
+- Retriever đưa ra các chiến lược/case có bằng chứng.
+- Tool deterministic tính các mức giảm giá được phép từ giá bán, giá vốn,
+  policy và minimum margin; LLM không tự tạo con số giảm giá.
+- Planner chỉ được chọn một chunk đã retrieve, một mức giảm giá an toàn và
+  một campaign angle thuộc allowlist.
+- Customer-facing copy được render từ facts do tool sở hữu.
+- Proposal luôn dừng ở PENDING_APPROVAL; hệ thống không tự đăng bài, không
+  tự thực thi promotion và không sửa inventory.
+
+======================================================================
+6. THIẾT KẾ BENCHMARK
+======================================================================
+
+Môi trường chạy thực tế:
+
+- GPU: NVIDIA GeForce RTX 4060 8 GB.
+- Embedding model: BAAI/bge-m3.
+- FlagEmbedding: 1.4.2.
+- FAISS CPU: 1.16.1.
+- Index: exact inner product trên 357 vectors.
+- Top-k đánh giá: 5.
+
+Tập benchmark gồm 8 query đã review trước khi chạy:
+
+- 4 query tiếng Việt.
+- 4 query tiếng Anh.
+- Mỗi query có danh sách expected source dựa trên ý định tìm kiếm.
+- Một query được tính HIT nếu ít nhất một expected source xuất hiện trong
+  top 5; metric được dùng là Hit@5.
+
+Nhóm ý định được kiểm tra:
+
+- Giảm giá hàng còn hai ngày sử dụng.
+- Case campaign cho sản phẩm sữa gần hết hạn.
+- Membership, tích tem và nhân đôi điểm.
+- Hướng dẫn vận hành giảm food waste.
+- Dynamic pricing nhưng vẫn bảo vệ margin.
+- Retailer waste actions.
+
+Baseline dùng hash embedding để chứng minh pipeline chạy mà không cần model,
+nhưng nó không hiểu ngữ nghĩa tốt. BGE-M3 là phương án semantic thực tế cần
+được so sánh với baseline này.
+
+======================================================================
+7. KẾT QUẢ BENCHMARK
+======================================================================
+
+Kết quả tổng hợp:
+
+- BGE-M3: 8/8 Hit@5 = 100% trên tập smoke test.
+- Hash baseline: 4/8 Hit@5 = 50%.
+- Chênh lệch: BGE-M3 tìm đúng thêm 4 query, tăng 50 điểm phần trăm trên tập
+  đánh giá nhỏ này.
+
+Kết quả rank 1 tiêu biểu của BGE-M3:
+
+1. Query tiếng Việt về giảm giá hàng còn hai ngày
+   -> ReFED retailer recommendations, score 0.6560.
+
+2. Query tiếng Việt về campaign sữa gần hết hạn
+   -> EU CAP Danish awareness campaign, score 0.6078.
+
+3. Query tiếng Việt về thành viên/tích tem/nhân đôi điểm
+   -> Circle K CK Club member offers, score 0.6497.
+
+4. Query tiếng Việt về hướng dẫn vận hành giảm food waste
+   -> ReFED retailer solutions, score 0.7089.
+
+5. Query tiếng Anh về dynamic pricing và margin
+   -> Edeka/Wasteless dynamic pricing case, score 0.6808.
+
+6. Query tiếng Anh về near-expiry dairy campaign
+   -> EU CAP Danish awareness campaign, score 0.6660.
+
+7. Query tiếng Anh về retailer food-waste action guide
+   -> ReFED action guide/retailer guidance trong top kết quả phù hợp.
+
+8. Query tiếng Anh về double loyalty points
+   -> GS25 double-points campaign trong top kết quả phù hợp.
+
+Ý nghĩa của con số 8/8:
+
+- Nó chứng minh BGE-M3 có thể nối query tiếng Việt/Anh với nguồn phù hợp trong
+  corpus nhỏ hiện tại.
+- Nó chưa chứng minh hệ thống đạt 100% ngoài thực tế.
+- Tập 8 query là smoke benchmark được kiểm soát, chưa đủ lớn để đại diện cho
+  mọi câu hỏi marketing, mọi sản phẩm hoặc mọi cách diễn đạt của người dùng.
+- Metric hiện tại đo retrieval, không đo độ đúng, độ tự nhiên hay groundedness
+  của câu trả lời do LLM sinh.
+
+======================================================================
+8. DEMO MARKETING ĐÃ CHẠY
+======================================================================
+
+Coordinator được chạy trên alert synthetic của sản phẩm “Sữa đậu nành canxi”
+với BGE-M3 index thật. Kết quả:
+
+- Evidence được chọn: EU CAP campaign về sản phẩm sữa gần hết hạn.
+- Discount do tool/policy cho phép: 30%.
+- Giá sau giảm: 19.950 VND/đơn vị.
+- Unit margin: 6.950 VND.
+- Margin rate: 0,3484.
+- Trạng thái cuối: PENDING_APPROVAL.
+- Không có hành động publish hoặc execute.
+
+30% không phải con số do BGE-M3 sinh ra. BGE-M3 chỉ tìm evidence. Mức giảm
+được chọn trong tập ứng viên do deterministic pricing tool tính và kiểm tra
+margin policy.
+
+======================================================================
+9. CÁCH TÁI TẠO KẾT QUẢ
+======================================================================
+
+Từ thư mục gốc repository:
+
+1. Tạo môi trường và cài dependency benchmark:
+
+   python3 -m venv .venv
+   .venv/bin/python -m pip install -r retail-ai/requirements.txt
+   .venv/bin/python -m pip install -e retail-ai
+
+2. Build corpus và BGE-M3 index từ registry đã review:
+
+   .venv/bin/python -m retail_ai knowledge-build \
+     --sources retail-ai/config/marketing_sources.json \
+     --output retail-ai/data/knowledge-bge-m3 \
+     --embedding bge-m3
+
+3. Chạy benchmark BGE-M3:
+
+   HF_HUB_OFFLINE=1 .venv/bin/python -m retail_ai retrieval-eval \
+     --queries retail-ai/config/marketing_retrieval_queries.json \
+     --knowledge retail-ai/data/knowledge-bge-m3 \
+     --embedding bge-m3 \
+     --limit 5 \
+     --report artifacts/marketing-retrieval-evaluation.md
+
+Lưu ý: lần build đầu tiên cần mạng để tải tài liệu và model BAAI/bge-m3. Biến
+HF_HUB_OFFLINE=1 chỉ dùng khi model đã có trong cache. Tests của retail module
+không cần mạng, GPU, Supabase, token hay API key.
+
+4. Chạy toàn bộ retail tests:
+
+   PYTHONPATH=retail-ai/src python3 -m unittest discover \
+     -s retail-ai/tests -v
+
+5. Chạy compile check:
+
+   PYTHONPATH=retail-ai/src python3 -m compileall -q \
+     retail-ai/src retail-ai/tests
+
+Chi tiết từng query, top 5 chunks, score, URL, excerpt và HIT/MISS nằm tại:
+
+  artifacts/marketing-retrieval-evaluation.md
+
+======================================================================
+10. GIỚI HẠN VÀ RỦI RO
+======================================================================
+
+- Chỉ có 11 nguồn và 8 query benchmark; cần mở rộng tập đánh giá trước khi
+  kết luận chất lượng production.
+- Nguồn web có thể thay đổi nội dung, URL hoặc chặn bot. Registry và heading
+  filters cần human review định kỳ.
+- 8 HTML snapshots và BGE-M3 chunks đã được commit để nhóm dùng chung. Việc
+  public hoặc phân phối lại vẫn cần review license/terms của từng nguồn; ba
+  nguồn PDF hiện tiếp tục chỉ lưu local.
+- Corpus hiện thiên về tiếng Anh: 302/357 chunks. Cần thêm case tiếng Việt có
+  chất lượng nếu hệ thống phục vụ chủ yếu tại Việt Nam.
+- Chưa có reranker, hybrid BM25+dense retrieval hoặc query expansion.
+- Generation Qwen đã có smoke benchmark riêng, nhưng chưa có bộ chấm
+  faithfulness do con người gán nhãn ở quy mô đủ lớn. Xem
+  artifacts/bao-cao-generation-qwen.txt.
+- Qwen GGUF chỉ được tải local và được gitignore, không commit model weights.
+  Cấu hình Q5_K_M chạy được cùng BGE-M3 trên RTX 4060 8 GB trong benchmark,
+  nhưng cần đo thêm với context dài và tải đồng thời trước khi dùng production.
+- Chưa có dữ liệu bán hàng thật, conversion thật hay A/B test; vì vậy chưa
+  thể khẳng định một chiến lược sẽ tăng doanh thu hoặc giảm waste thực tế.
+
+======================================================================
+11. ĐỀ XUẤT BƯỚC TIẾP THEO CHO NHÓM
+======================================================================
+
+1. Mở rộng benchmark lên tối thiểu 50-100 query, tách train/dev/test query và
+   có người review expected sources độc lập.
+2. Bổ sung metric Recall@k, MRR/nDCG và kiểm tra citation correctness, không
+   chỉ Hit@5.
+3. Thêm query khó: phủ định, câu hỏi mơ hồ, sai chính tả, mixed Việt-Anh,
+   sản phẩm không có evidence và yêu cầu ngoài phạm vi.
+4. Mở rộng generation benchmark hiện tại bằng human grading cho groundedness,
+   faithfulness, citation coverage và chất lượng tiếng Việt.
+5. Giữ ranh giới an toàn: retrieval/LLM chỉ đề xuất; giá, margin, inventory và
+   approval tiếp tục do tool/state machine deterministic kiểm soát.
+6. Khi có đối tác cửa hàng, thay synthetic input bằng adapter POS/WMS nhưng
+   không thay business logic và retrieval pipeline.
+
+======================================================================
+12. KẾT LUẬN
+======================================================================
+
+Pipeline hiện đã chứng minh được việc thu thập nguồn marketing có kiểm soát,
+chuyển thành corpus có citation, embedding bằng BGE-M3 và retrieval song ngữ.
+BGE-M3 đạt Hit@5 8/8 so với hash baseline 4/8 trên smoke benchmark hiện tại.
+Kết quả này đủ để chứng minh hướng kỹ thuật khả thi, nhưng chưa phải bằng
+chứng production và chưa phải benchmark cho chatbot sinh câu trả lời.
+
+Điểm quan trọng nhất: dữ liệu sau khi crawl không được đưa thẳng cho LLM để
+“học” theo nghĩa fine-tune. Nó được parse, chunk, gắn provenance, embedding,
+index và retrieve theo từng câu hỏi. Tool deterministic vẫn chịu trách nhiệm
+cho discount/margin; proposal luôn cần con người phê duyệt trước mọi hành động.

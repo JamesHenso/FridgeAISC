@@ -56,6 +56,24 @@ env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Retail AI: keep generated indexes, model weights, caches, PDFs, and the hash
+# corpus local. The reviewed BGE-M3 chunks and HTML source snapshots are
+# committed for team reproducibility; review third-party terms before release.
+retail-ai/data/knowledge/
+retail-ai/data/knowledge-*/
+!retail-ai/data/knowledge-bge-m3/
+retail-ai/data/knowledge-bge-m3/*
+!retail-ai/data/knowledge-bge-m3/chunks.jsonl
+!retail-ai/data/knowledge-bge-m3/raw/
+retail-ai/data/knowledge-bge-m3/raw/*
+!retail-ai/data/knowledge-bge-m3/raw/*.html
+retail-ai/models/
+retail-ai/.cache/
+retail-ai/**/*.gguf
+retail-ai/data/index/
+retail-ai/data/posts/
+retail-ai/data/demo/
+retail-ai/src/*.egg-info/
 
 # Local debug / index
 output.json

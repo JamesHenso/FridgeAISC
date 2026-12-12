@@ -1,0 +1,44 @@
+{
+  "as_of": "2026-12-10",
+  "data_origin": "SYNTHETIC",
+  "dataset_version": "retail-expiry-v1",
+  "expiry_scenario_counts": {
+    "expired": 30,
+    "expires_today": 42,
+    "missing_expiry": 18,
+    "near_expiry": 150,
+    "safe": 360
+  },
+  "files": {
+    "inventory_lots.csv": {
+      "sha256": "a803b90bd2e69ef69118f8ff08592b18251a44ee4d49d78a8c20c9aff7888757"
+    },
+    "products.csv": {
+      "sha256": "e7321fcbbf457313d99a340d6502b240966c156fdd6a93afe7e67c1e1108f8c1"
+    },
+    "store_staff.csv": {
+      "sha256": "85e520afdda965217dc607b1e88f5349409a8566ec59d61508bb23f818a322d9"
+    },
+    "stores.csv": {
+      "sha256": "2e97c60d82a8b431ed0bdc5ffe7cc2b453419ae01e9c0dfe035389d189ba1d58"
+    }
+  },
+  "input_sha256": {
+    "category_economics": "5ca738ceb865cd4cba6d3faf3998b6330a3480f9affcc4c74c00446566795c2a",
+    "product_pool": "6dc2050a4366bd3497ca70b0464cf137e67e38097f5a775e14a5711366155948",
+    "settings": "1b8172400c7ef91b9c4a166eae7f95f19934454e101f9cb62f108c5f330b6442"
+  },
+  "near_expiry_day_counts": {
+    "1": 60,
+    "2": 53,
+    "3": 37
+  },
+  "row_counts": {
+    "inventory_lots": 600,
+    "products": 230,
+    "store_staff": 9,
+    "stores": 3
+  },
+  "schema_version": 1,
+  "seed": 20261210
+}

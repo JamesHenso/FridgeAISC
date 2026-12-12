@@ -1,0 +1,7 @@
+Dynamic Pricing and Markdowns
+
+Retailers can apply date-based markdowns to short-life products. Decisions should consider remaining shelf life, inventory, expected demand, and margin.
+
+Product Visibility
+
+Near-expiry products may be consolidated in a clearly marked area so customers can find them without confusing them with expired products.

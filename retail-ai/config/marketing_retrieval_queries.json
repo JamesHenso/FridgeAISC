@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "VI_NEAR_EXPIRY_MARKDOWN",
+      "language": "vi",
+      "query": "Cửa hàng nên giảm giá thực phẩm còn hai ngày sử dụng như thế nào để vừa giảm lãng phí vừa bảo vệ lợi nhuận?",
+      "expected_source_ids": [
+        "EDEKA_WASTELESS_CASE",
+        "RESEARCH_PRICING_SALIENCE_WASTE",
+        "REFED_RETAILER_SOLUTIONS",
+        "REFED_RETAIL_ACTION_GUIDE",
+        "CARREFOUR_FOOD_WASTE_ACTIONS"
+      ]
+    },
+    {
+      "case_id": "VI_DAIRY_AWARENESS",
+      "language": "vi",
+      "query": "Có case thực tế nào khuyến khích khách mua sản phẩm sữa gần hết hạn không?",
+      "expected_source_ids": [
+        "EU_CAP_NEAR_EXPIRY_CAMPAIGN"
+      ]
+    },
+    {
+      "case_id": "VI_LOYALTY_PROMOTION",
+      "language": "vi",
+      "query": "Cửa hàng tiện lợi có thể dùng thành viên, tích tem hoặc nhân đôi điểm để chạy khuyến mãi như thế nào?",
+      "expected_source_ids": [
+        "CIRCLEK_CK_CLUB",
+        "GS25_MEMBERSHIP",
+        "GS25_DOUBLE_POINTS_CASE"
+      ]
+    },
+    {
+      "case_id": "VI_RETAIL_FOOD_WASTE_GUIDE",
+      "language": "vi",
+      "query": "Hướng dẫn vận hành nào giúp nhà bán lẻ giảm thực phẩm bị lãng phí tại cửa hàng?",
+      "expected_source_ids": [
+        "REFED_RETAILER_SOLUTIONS",
+        "REFED_RETAIL_ACTION_GUIDE",
+        "EBRD_RETAILER_ROADMAP",
+        "CARREFOUR_FOOD_WASTE_ACTIONS"
+      ]
+    },
+    {
+      "case_id": "EN_DYNAMIC_PRICING",
+      "language": "en",
+      "query": "How can dynamic pricing for about-to-expire groceries reduce waste without destroying retail margins?",
+      "expected_source_ids": [
+        "EDEKA_WASTELESS_CASE",
+        "RESEARCH_PRICING_SALIENCE_WASTE",
+        "REFED_RETAILER_SOLUTIONS",
+        "CARREFOUR_FOOD_WASTE_ACTIONS"
+      ]
+    },
+    {
+      "case_id": "EN_DAIRY_CAMPAIGN",
+      "language": "en",
+      "query": "What real campaign encouraged shoppers to choose near-expiry dairy products?",
+      "expected_source_ids": [
+        "EU_CAP_NEAR_EXPIRY_CAMPAIGN"
+      ]
+    },
+    {
+      "case_id": "EN_RETAIL_ACTION_GUIDE",
+      "language": "en",
+      "query": "What actions should grocery retailers take to prevent and track food waste?",
+      "expected_source_ids": [
+        "REFED_RETAILER_SOLUTIONS",
+        "REFED_RETAIL_ACTION_GUIDE",
+        "EBRD_RETAILER_ROADMAP"
+      ]
+    },
+    {
+      "case_id": "EN_LOYALTY_POINTS",
+      "language": "en",
+      "query": "Show a convenience-store campaign that rewards members with double loyalty points on sponsored products.",
+      "expected_source_ids": [
+        "GS25_DOUBLE_POINTS_CASE",
+        "GS25_MEMBERSHIP"
+      ]
+    }
+  ]
+}

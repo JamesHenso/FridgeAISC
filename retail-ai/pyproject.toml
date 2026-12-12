@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fridgeaisc-retail-ai"
+version = "0.1.0"
+description = "Deterministic synthetic data generator for retail expiry scenarios"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+rag = [
+  "FlagEmbedding>=1.3,<2",
+  "faiss-cpu>=1.9,<2",
+]
+llm = [
+  "llama-cpp-python>=0.3,<1",
+]
+claude = [
+  "anthropic",
+]
+
+[tool.setuptools.package-data]
+retail_ai = ["post_web.html"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

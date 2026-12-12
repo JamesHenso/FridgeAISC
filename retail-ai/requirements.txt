@@ -1,0 +1,16 @@
+# Cài từ thư mục retail-ai:
+#   python -m pip install -r requirements.txt
+#
+# Mã nguồn lõi, generator, alert agent và hash retrieval chỉ dùng Python
+# standard library. Hai dependency dưới đây tái tạo benchmark semantic
+# retrieval bằng BAAI/bge-m3 và FAISS.
+FlagEmbedding==1.4.2
+faiss-cpu==1.16.1
+
+# Grounded generation gọi một llama.cpp server local qua HTTP loopback bằng
+# Python standard library, do đó không cần thêm package Python. Benchmark dùng
+# binary CUDA chính thức của llama.cpp và model Qwen GGUF lưu local/gitignored.
+#
+# llama-cpp-python vẫn là dependency tùy chọn cho planner GGUF cũ. Nếu dùng
+# trực tiếp planner đó trong cùng process, cài bằng:
+#   python -m pip install "llama-cpp-python>=0.3,<1"

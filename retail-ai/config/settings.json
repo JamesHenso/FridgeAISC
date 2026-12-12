@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset_version": "retail-expiry-v1",
+  "seed": 20261210,
+  "as_of": "2026-12-10",
+  "scale": {
+    "store_count": 3,
+    "staff_per_store": 3,
+    "product_count": 230,
+    "lots_per_store": 200
+  },
+  "expiry_distribution": {
+    "missing_expiry": 0.03,
+    "expired": 0.05,
+    "expires_today": 0.07,
+    "near_expiry": 0.25,
+    "safe": 0.60
+  },
+  "near_expiry_days": {
+    "1": 0.40,
+    "2": 0.35,
+    "3": 0.25
+  },
+  "expired_days_ago": {
+    "minimum": 1,
+    "maximum": 30
+  },
+  "quantity": {
+    "minimum": 1,
+    "maximum": 30,
+    "zero_quantity_rate": 0.03
+  }
+}

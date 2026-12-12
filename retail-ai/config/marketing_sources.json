@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "allowed_hosts": [
+    "assets.refed.org",
+    "eu-cap-network.ec.europa.eu",
+    "gs25.com.vn",
+    "impulse-foundation.com",
+    "refed.org",
+    "www.socialscienceregistry.org",
+    "www.circlek.com.vn",
+    "www.carrefour.com",
+    "www.ebrd.com"
+  ],
+  "sources": [
+    {
+      "source_id": "REFED_RETAILER_SOLUTIONS",
+      "title": "Solutions for Food Waste in Grocery Stores for Retailers",
+      "publisher": "ReFED",
+      "url": "https://refed.org/stakeholders/retailers/",
+      "format": "html",
+      "language": "en",
+      "source_type": "GUIDANCE",
+      "published_at": null
+    },
+    {
+      "source_id": "REFED_RETAIL_ACTION_GUIDE",
+      "title": "Retail Food Waste Action Guide",
+      "publisher": "ReFED",
+      "url": "https://assets.refed.org/files/downloads/retail-guide-web.pdf",
+      "format": "pdf",
+      "language": "en",
+      "source_type": "GUIDANCE",
+      "published_at": null
+    },
+    {
+      "source_id": "EU_CAP_NEAR_EXPIRY_CAMPAIGN",
+      "title": "Encouraging Shoppers to Choose Near-Expiry Dairy Products",
+      "publisher": "EU CAP Network",
+      "url": "https://eu-cap-network.ec.europa.eu/projects/practice-abstracts/encouraging-shoppers-choose-near-expiry-dairy-products-danish-awareness_en",
+      "format": "html",
+      "language": "en",
+      "source_type": "RETAILER_CASE",
+      "published_at": null
+    },
+    {
+      "source_id": "EBRD_RETAILER_ROADMAP",
+      "title": "Key Action and Investment Areas for Retailers",
+      "publisher": "European Bank for Reconstruction and Development",
+      "url": "https://www.ebrd.com/content/dam/ebrd_dxp/assets/pdfs/legal-reform/energy-and-climate-change/Roadmap%20for%20retailers%20-%20Final.pdf",
+      "format": "pdf",
+      "language": "en",
+      "source_type": "GUIDANCE",
+      "published_at": null
+    },
+    {
+      "source_id": "CARREFOUR_FOOD_WASTE_ACTIONS",
+      "title": "Tackling Food Waste - Carrefour 2022",
+      "publisher": "Carrefour Group",
+      "url": "https://www.carrefour.com/sites/default/files/2023-06/Tackling%20food%20waste%20Carrefour%202022.pdf",
+      "format": "pdf",
+      "language": "en",
+      "source_type": "RETAILER_CASE",
+      "published_at": "2023-06-01"
+    },
+    {
+      "source_id": "EDEKA_WASTELESS_CASE",
+      "title": "Wasteless Adopted by Edeka for Reducing Food Waste and Boosting Margins",
+      "publisher": "Impulse Foundation",
+      "url": "https://impulse-foundation.com/solutions/solutions-explorer/portfolio/use-cases/wasteless-adopted-by-edeka-in-hamburg-for-reducing-food-waste-and-boosting-margins",
+      "format": "html",
+      "language": "en",
+      "source_type": "RETAILER_CASE",
+      "published_at": "2021-05-01",
+      "include_headings": [
+        "Wasteless"
+      ]
+    },
+    {
+      "source_id": "RESEARCH_PRICING_SALIENCE_WASTE",
+      "title": "Pricing, Salience, and Waste: A Field Experiment on About-to-Expire Goods",
+      "publisher": "AEA RCT Registry",
+      "url": "https://www.socialscienceregistry.org/trials/17591",
+      "format": "html",
+      "language": "en",
+      "source_type": "RESEARCH",
+      "published_at": null
+    },
+    {
+      "source_id": "CIRCLEK_CK_CLUB",
+      "title": "CK Club Loyalty Program",
+      "publisher": "Circle K Vietnam",
+      "url": "https://www.circlek.com.vn/vi/ck-club/",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": null,
+      "include_headings": [
+        "GIỚI THIỆU",
+        "ƯU ĐÃI CHO THÀNH VIÊN"
+      ]
+    },
+    {
+      "source_id": "GS25_MEMBERSHIP",
+      "title": "GS25 Vietnam Membership Program",
+      "publisher": "GS25 Vietnam",
+      "url": "https://gs25.com.vn/vi/membership",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": null
+    },
+    {
+      "source_id": "GS25_BEAUTY_FAIR_CASE",
+      "title": "Chăm Hoa Khoe Sắc - Chốt Đơn Rinh Quà",
+      "publisher": "GS25 Vietnam",
+      "url": "https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-cham-hoa-khoe-sac-chot-don-rinh-qua",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": "2026-10-14"
+    },
+    {
+      "source_id": "GS25_DOUBLE_POINTS_CASE",
+      "title": "Nhân Đôi Điểm Thành Viên",
+      "publisher": "GS25 Vietnam",
+      "url": "https://gs25.com.vn/vi/tin-tuc/the-le-chuong-trinh-nhan-doi-diem-thanh-vien-doi-voi-cac-san-pham-tham-gia-chuong-trinh-tu-nha-tai-tro",
+      "format": "html",
+      "language": "vi",
+      "source_type": "RETAILER_CASE",
+      "published_at": "2026-06-30"
+    }
+  ]
+}
