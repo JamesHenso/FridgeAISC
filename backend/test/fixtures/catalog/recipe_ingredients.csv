@@ -1,0 +1,685 @@
+id,recipe_id,ingredient_id,name,quantity_text,quantity_num,unit_text,qty_base,base_unit,conversion_status,is_estimate,step_group,sort_order
+175dbc63-2a0f-42d3-b5d7-675543cf34f7,00579874-b814-4d55-be62-91028b7d5975,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực tươi,100,100,g,100,g,EXACT,false,,3
+8a476526-2126-4717-8255-58fb970d280a,00579874-b814-4d55-be62-91028b7d5975,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,8
+27200423-3655-47b5-ad52-76e67e0def2a,00a06544-141f-4ee1-9954-0fb48e3d1a17,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,3
+78a78b58-7ab4-476e-93f1-2b0d2a9f229f,00a06544-141f-4ee1-9954-0fb48e3d1a17,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,5
+ae053c01-94eb-4d50-bbbe-d3e99d1cf435,00a06544-141f-4ee1-9954-0fb48e3d1a17,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+c0a527c2-1e94-4589-83a0-4cab9a949a33,00a06544-141f-4ee1-9954-0fb48e3d1a17,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,9
+c58d3a26-4f8d-4854-88b3-56bdcc31f997,00a06544-141f-4ee1-9954-0fb48e3d1a17,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,nước hành tỏi,,,,,,UNKNOWN,true,,10
+8314b3c8-cf62-4ced-885b-dedc383b04ca,00c96c89-cbe0-4c78-9e17-838eb97e013b,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,50,50,g,50,g,EXACT,false,,3
+c25369bb-2a14-49ed-9f34-c3de5c193241,00c96c89-cbe0-4c78-9e17-838eb97e013b,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,50,50,g,50,g,EXACT,false,,7
+e0b98079-4c85-4862-853b-54ab9454cff8,00c96c89-cbe0-4c78-9e17-838eb97e013b,225aa181-2a36-4cb3-a96d-93546539788f,Miến,80,80,g,80,g,EXACT,false,,8
+e83303f7-1cb3-4977-9244-30e877bf8ca1,00c96c89-cbe0-4c78-9e17-838eb97e013b,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước,,,,,,UNKNOWN,true,,10
+0d0e6ab7-96d0-40d9-9f13-00e0d6f4c4a1,015b6b60-59e7-4edd-93c2-0207aab80e6c,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+3a0fbc7b-49e1-4814-8ca3-169d563096ad,015b6b60-59e7-4edd-93c2-0207aab80e6c,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,30,30,g,30,g,EXACT,false,,4
+9fcec4de-c2a9-4ab8-ae17-4428d02b7f69,015b6b60-59e7-4edd-93c2-0207aab80e6c,1ebdcc30-207e-4c25-9649-e824cb712d67,Gốc ngò,5,5,cây,,,UNKNOWN,false,,8
+c50e435f-70b8-4ec5-ac0a-1c30da248758,015b6b60-59e7-4edd-93c2-0207aab80e6c,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,12
+83e93a6b-f204-4ab0-8090-44725bd122bf,020c42f7-e9e0-4770-b203-ed110cdd934b,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+d1669eb9-60e2-4f75-829f-17552ca8c2b0,020c42f7-e9e0-4770-b203-ed110cdd934b,1f8a6df4-9de7-471b-99b1-c46a1ea9b7d6,Bột ngũ vị hương,,,,,,UNKNOWN,true,,10
+1b79b30a-4ba9-4f59-8af8-de1198f32029,0343c482-3a4d-46d6-92c2-7f3316936c62,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,3
+44cd6050-b7a3-4cf4-aabd-7c8596894312,0343c482-3a4d-46d6-92c2-7f3316936c62,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua chín đỏ: 2 quả,,,,,,UNKNOWN,true,,5
+27af61bf-4516-4bf8-9510-081d939a92a4,035db8ce-f0a3-4524-ab80-54372169a241,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,3
+533c7edd-452e-4c18-b2ff-470a991ad625,035db8ce-f0a3-4524-ab80-54372169a241,1b048369-1673-4ba2-84b7-2ca5f54425b4,bột ngọt,,,,,,UNKNOWN,true,,4
+7ca0a3b5-1fc9-43a7-818a-dce86c07bed7,035db8ce-f0a3-4524-ab80-54372169a241,190b57f1-d917-41e5-b08f-714f21f1e072,Nấm đùi gà,1,1,cây,,,UNKNOWN,false,,7
+d584a5a4-9a5e-442b-ba15-35f2e420a7d0,035db8ce-f0a3-4524-ab80-54372169a241,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu xay,1/2,0.5,m,,,UNKNOWN,false,,14
+27cd1686-4f0d-4668-ad29-79adfefc9f81,046b6b5b-b597-4ec7-ae7a-66c94d8cf29f,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,4
+4d499af7-6a5a-4770-a379-a22efac41bc6,046b6b5b-b597-4ec7-ae7a-66c94d8cf29f,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,5
+ef882265-f34e-4fc8-81fc-c6548605fb60,046b6b5b-b597-4ec7-ae7a-66c94d8cf29f,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu bi đông lạnh,30,30,g,30,g,EXACT,false,,11
+fb3b55e5-980b-4fa6-8851-2a26da3c2f25,046b6b5b-b597-4ec7-ae7a-66c94d8cf29f,21e07a1e-93d6-4d44-8298-cd41775068c5,sữa đặc,,,,,,UNKNOWN,true,,14
+2d2ae124-b11e-43bd-ab9d-7b44336a89dd,065bb8d0-4415-4b60-8bb0-2f4a0114a2c1,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,50,50,g,50,g,EXACT,false,,4
+26dfd5df-9665-4946-8ac2-eb03e7d13360,0684651a-0ba3-41cb-8aa3-8eb3f4e50576,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,2
+608877ce-1f79-44c3-9740-c5a3ec4abfe0,0684651a-0ba3-41cb-8aa3-8eb3f4e50576,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,20,20,g,20,g,EXACT,false,,7
+8892317b-c79a-466d-b3eb-910e2b565f62,0684651a-0ba3-41cb-8aa3-8eb3f4e50576,239d6a59-e5c1-4c02-b125-b5544b99f821,hành băm nhuyễn,,,,,,UNKNOWN,true,,10
+bd48966d-d466-4d6f-8659-1939778fd698,0684651a-0ba3-41cb-8aa3-8eb3f4e50576,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,30,30,g,30,g,EXACT,false,,15
+eca670d2-c14e-4ed5-aba3-d3075fedab47,0684651a-0ba3-41cb-8aa3-8eb3f4e50576,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu xay,,,,,,UNKNOWN,true,,17
+8da8d15f-35e3-46c9-9b7e-7fe209c753f6,07235d0a-bd98-4e9f-8150-e7ea9064326d,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,4
+b8c4da5a-1a54-45f5-8282-b1fc56933b80,07235d0a-bd98-4e9f-8150-e7ea9064326d,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,1/3,0.3333,m,,,UNKNOWN,false,,5
+ed358e15-c1d2-49d9-ae9d-2e6e30361774,07235d0a-bd98-4e9f-8150-e7ea9064326d,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước hành tỏi,1,1,M,15,ml,ESTIMATED,false,,9
+fcf3f692-15e5-4d39-ad89-2efd31eda78c,07235d0a-bd98-4e9f-8150-e7ea9064326d,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,10
+38865909-8774-43b6-adca-e003d20cf484,084d16d5-0f52-4542-8a8c-7f5e9f2d7664,10600542-7e57-4e37-9315-19ed5db98e73,Mỡ hành,4,4,M,,,UNKNOWN,false,,4
+eef14c7a-3909-43a1-8407-ce7d24104d2e,084d16d5-0f52-4542-8a8c-7f5e9f2d7664,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi đỏ và vàng,6,6,trái,,,UNKNOWN,false,,15
+20dc35e8-c077-4b22-b278-d1767f911dc5,090e0ea6-264f-45b9-9eb8-162d4bfc89de,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,2
+85f44388-5970-4f3f-b909-833f2371d1bb,090e0ea6-264f-45b9-9eb8-162d4bfc89de,0c050d6a-73f6-497c-9592-e6967a94630b,Lòng trắng trứng,1,1,quả,1,pcs,EXACT,false,,7
+42d2d485-5fb6-4b64-8326-d7ba88f02a56,0ad7b573-710c-44a6-b481-1d30eaa18b33,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,3
+a1dad634-1210-47ca-be0f-bec9b3c934c8,0ad7b573-710c-44a6-b481-1d30eaa18b33,27bf1454-9e32-4841-8419-70774dfe0254,Ức gà không da,250,250,g,250,g,EXACT,false,,6
+d02db43f-0acd-4a1f-b8bc-717e2b1dcb76,0ad7b573-710c-44a6-b481-1d30eaa18b33,047b0f28-eabd-4329-b9ab-e4d56475d6a6,Bột bắp,1/2,0.5,m,,,UNKNOWN,false,,12
+ec230864-a85b-4617-8225-b83b95b6617e,0ad7b573-710c-44a6-b481-1d30eaa18b33,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,25,25,g,25,g,EXACT,false,,16
+ea9fa3ac-ede9-4ad2-b966-d130b9e0a577,0cab4ff4-377c-4d82-932e-1e88d251dfb0,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,8
+549c9112-e07a-48e3-ba5f-97e265a6bf0a,0e069798-ee61-41fd-afab-610b8f3c2938,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo,,,,,,UNKNOWN,true,,5
+79552d0c-72dc-4f39-b0de-416453b0eb05,0e069798-ee61-41fd-afab-610b8f3c2938,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,6
+c1b960c1-f48d-44ca-bf4f-7d31eae2b66b,0e069798-ee61-41fd-afab-610b8f3c2938,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,11
+da469a0f-42c8-43aa-a613-80d6655f3f96,0e069798-ee61-41fd-afab-610b8f3c2938,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,12
+ed8ec62b-3605-4363-96b6-914941839f4d,0e069798-ee61-41fd-afab-610b8f3c2938,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,cà chua,,,,,,UNKNOWN,true,,14
+9fc7b1e7-5bdc-4548-b3b8-f8e1dd91bf64,0fcfbb63-2653-49ae-a979-ad0a53a29d0c,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,9
+b219457c-f11c-4214-9549-fd33e8b19ffd,0fcfbb63-2653-49ae-a979-ad0a53a29d0c,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,2,2,trái,,,UNKNOWN,false,,10
+c2895b48-5f14-4728-8587-753a77e491f5,0fcfbb63-2653-49ae-a979-ad0a53a29d0c,02493497-cca5-419b-b44e-ffce3fa5ce42,Su hào,150,150,g,150,g,EXACT,false,,12
+fd3fe3bb-03d1-4658-bab3-cbb62671aae9,0fcfbb63-2653-49ae-a979-ad0a53a29d0c,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,13
+1ce19fe1-260d-4c27-b875-dadce20ad95d,1036bd52-f4a1-4653-876a-802f9b118d7d,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo,,,,,,UNKNOWN,true,,2
+4760a7c3-9cc9-4a7f-8d9a-b0c1042f3872,1036bd52-f4a1-4653-876a-802f9b118d7d,1e8dd959-81d8-4ace-81e1-9394a6291f79,Lá chúc,5,5,lá,,,UNKNOWN,false,,5
+618b5b01-8a01-457f-bf44-7fcf0445cc39,1036bd52-f4a1-4653-876a-802f9b118d7d,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,1,1,trái,,,UNKNOWN,false,,7
+7653acce-7993-4127-b45a-e08619e94863,1036bd52-f4a1-4653-876a-802f9b118d7d,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,10
+f34bdbd6-e363-4a8f-b729-1837f98d410d,1036bd52-f4a1-4653-876a-802f9b118d7d,3587d798-d90d-4e0e-9ae6-9d73ff855bad,Thịt ba chỉ rút sườn,300,300,g,300,g,EXACT,false,,15
+fa850b07-badf-45e6-b328-4a41d7297a57,1036bd52-f4a1-4653-876a-802f9b118d7d,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,16
+d18caafc-83f9-4ad6-bbf1-ae6f7df8019f,1037d537-fae0-48c7-a168-6d05e5d58f01,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,4
+93f181ce-9962-41de-a42c-45e6b087a1d8,10c4a93c-1f8e-4b99-98be-05d6bf573f17,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,6
+fefd46d1-36fc-4e50-a0be-8c87a1eb0cb8,10c4a93c-1f8e-4b99-98be-05d6bf573f17,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,8
+3a947e22-1560-45c0-896f-83429b46dc8d,1107d5b0-825b-4234-8d1d-b37f933e33ca,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,4
+3af9ab17-9b2f-49a9-8b7b-3a452dce4505,1107d5b0-825b-4234-8d1d-b37f933e33ca,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng,,,,,,UNKNOWN,true,,5
+8fab22cb-e94f-46fd-93b3-968a86dedaf8,1107d5b0-825b-4234-8d1d-b37f933e33ca,09b70d2b-6187-4a9e-b9d5-0d90ef657900,nấm,1 1/2,1.5,m,,,UNKNOWN,false,,11
+bac64400-d848-4986-bb12-678ae58eff54,1107d5b0-825b-4234-8d1d-b37f933e33ca,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,1,1,m,5,ml,ESTIMATED,false,,13
+d347b9c2-d4ec-4774-a00e-2845fad9b4c1,1107d5b0-825b-4234-8d1d-b37f933e33ca,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1/2,0.5,củ,,,UNKNOWN,false,,14
+d5e33e6b-326f-49f2-865b-8a0ff5a72c22,1107d5b0-825b-4234-8d1d-b37f933e33ca,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,15
+06e59193-c3cf-4fa1-b881-00a8d27bcb36,113a7685-5065-4c81-a301-6511970f5f33,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+6061b038-ae96-4353-942d-c7ffa7fecc08,113a7685-5065-4c81-a301-6511970f5f33,112e615a-e8ec-4dc4-87a4-40486559fb52,Hành phi,2,2,M,,,UNKNOWN,false,,4
+4166fadd-5f7f-41b2-a2e5-a6e036af6b76,11e40d1f-e55e-478c-9d7c-e1b6bad90c25,13d25684-1451-4d27-9017-02e74f2ddb27,ngò cắt khúc,,,,,,UNKNOWN,true,,5
+54185eea-b8ec-4694-8513-44a385764979,11e40d1f-e55e-478c-9d7c-e1b6bad90c25,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,7
+f6e88148-fc0a-4c9f-b537-832a7b69c426,11e40d1f-e55e-478c-9d7c-e1b6bad90c25,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,13
+4e48a631-46bd-49c5-8e16-05cd047dd4f1,11f3afc6-a239-4bbb-93f9-d590536274ae,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1,1,trái,,,UNKNOWN,false,,5
+65731f46-7584-42c4-b7fc-a450434fcec3,11f3afc6-a239-4bbb-93f9-d590536274ae,239d6a59-e5c1-4c02-b125-b5544b99f821,hành băm,,,,,,UNKNOWN,true,,7
+954abf49-88c8-40e1-a16b-c4182d4b80f8,11f3afc6-a239-4bbb-93f9-d590536274ae,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,11
+b0475a84-e053-4c68-a348-c8496420b382,11f3afc6-a239-4bbb-93f9-d590536274ae,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng,50,50,g,50,g,EXACT,false,,15
+2956c231-e196-490c-9ff6-c5a8054ba12f,1202e7f3-9026-42c8-a25f-c7704b29239c,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,50,50,g,50,g,EXACT,false,,1
+a0188297-0b2b-4c94-b3c6-9d9067efbe84,1202e7f3-9026-42c8-a25f-c7704b29239c,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,50,50,g,50,g,EXACT,false,,5
+dc56c79c-a0ea-4c8e-b460-49cfc512e9ee,1202e7f3-9026-42c8-a25f-c7704b29239c,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,8
+9e72ff39-b887-4d6d-b42f-925b668c4f81,12de16b6-fd91-4baf-a9f8-0d1ad01517db,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,6
+9798731d-7dbb-4e00-b888-3b3e353ad773,13293064-8a13-45dd-8ac0-dde36e8bbbdb,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,9
+ae83cd6f-8e03-407e-a696-0ac54b37fd61,13293064-8a13-45dd-8ac0-dde36e8bbbdb,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,10
+5ee5c6c3-adaa-448e-9198-1a68a123a8b6,137c08ce-b0d6-43b4-b758-7f545635c555,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,100,100,g,100,g,EXACT,false,,3
+7ca0d6cf-8669-4e3a-bf8a-0f947b3203f8,137c08ce-b0d6-43b4-b758-7f545635c555,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,100,100,g,100,g,EXACT,false,,4
+1ed3d3ac-9579-4877-bd92-8281dd4e823f,13bf456c-cbe0-4bb8-af29-27e1fb15b42a,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+30105a1e-75d8-448e-bed4-6f0e0018c467,13bf456c-cbe0-4bb8-af29-27e1fb15b42a,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,6
+424f5047-99c5-49aa-bb04-7e1434feb120,13bf456c-cbe0-4bb8-af29-27e1fb15b42a,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,9
+de8f7edb-854f-42e0-a4bb-be4b275c4cc5,13bf456c-cbe0-4bb8-af29-27e1fb15b42a,0612be29-d30d-4144-9db0-b33303107cac,Thịt gấc,60,60,g,60,g,EXACT,false,,15
+169585d8-5367-4820-86bf-90168b60d037,179568b8-d15b-4e76-9f76-db13ec00d1f6,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang giã bể,1,1,M,,,UNKNOWN,false,,4
+4b90fdaa-f8df-4a91-a765-8e4e7b9ebfe4,179568b8-d15b-4e76-9f76-db13ec00d1f6,22cd2a6a-5e4c-4972-8e9e-24299ff25d68,Cá thác lác nạo,130,130,g,130,g,EXACT,false,,7
+5e1d62f1-42e8-448c-a227-c1b603328c4b,179568b8-d15b-4e76-9f76-db13ec00d1f6,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,10
+3be3759e-2ae9-4dae-9681-fdb9bb04706a,1856b6b4-2f88-4a85-b99c-217d72a32e38,1b048369-1673-4ba2-84b7-2ca5f54425b4,bột ngọt,,,,,,UNKNOWN,true,,6
+7c694ad4-1c9a-4701-a4d6-026eb361c8b8,1856b6b4-2f88-4a85-b99c-217d72a32e38,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm mối đen,50,50,g,50,g,EXACT,false,,13
+10bc76c2-f259-4e2d-a61d-1f0047a8f797,1870b725-f596-4d73-835b-87b4e9693a9a,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm hủ đùi gà,200,200,g,200,g,EXACT,false,,2
+2f0dcc44-2a0b-4c20-a995-4cfa276b339f,1870b725-f596-4d73-835b-87b4e9693a9a,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu hạt Hà Lan,100,100,g,100,g,EXACT,false,,5
+3c142649-c035-47d0-867f-291620050d7e,1870b725-f596-4d73-835b-87b4e9693a9a,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,,,,,,UNKNOWN,true,,7
+b69f2863-322b-4126-b3f0-5594c6e1924e,1870b725-f596-4d73-835b-87b4e9693a9a,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,15
+d0ce9830-ef74-40f6-8a48-51b93c5f012b,1870b725-f596-4d73-835b-87b4e9693a9a,2435dd23-a044-4f9c-b193-404b9638ac32,Cánh gà xào ớt xiêm,,,,,,UNKNOWN,true,,17
+029626c3-e673-4735-8a94-3a550c2b8cad,18cbc162-1c41-4503-8d13-82c025b5192e,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm đông cô,,,,,,UNKNOWN,true,,1
+157e75f9-46e0-4c31-ad2e-05e256600961,18cbc162-1c41-4503-8d13-82c025b5192e,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang,3,3,M,,,UNKNOWN,false,,4
+7488a53f-169c-4d6c-b088-503277337d7d,18cbc162-1c41-4503-8d13-82c025b5192e,115a2153-c054-408b-a9cb-a5a1fe4e7996,Bánh mì ăn kèm 3 ổ,,,,,,UNKNOWN,true,,9
+8daf48ea-a6b9-41a6-bce6-44b68046c6f0,18cbc162-1c41-4503-8d13-82c025b5192e,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước gião dừa,2,2,chén,400,ml,ESTIMATED,false,,14
+b90307bf-724f-42a1-91e2-dc91a993280f,18cbc162-1c41-4503-8d13-82c025b5192e,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,16
+14c77a83-02f8-483e-abff-5ee963f2459d,19cbb848-c09d-4992-86a3-a9f27fdff754,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+2d88f381-7860-4d3d-a3a6-3d1945ab8071,19cbb848-c09d-4992-86a3-a9f27fdff754,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,5
+376b9093-cce0-4bdf-8171-af1cbca1ce2d,19cbb848-c09d-4992-86a3-a9f27fdff754,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,,,,,,UNKNOWN,true,,6
+40347a99-c27d-4e9f-b233-191da302052c,19cbb848-c09d-4992-86a3-a9f27fdff754,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,7
+803f8f73-772b-4b48-9f7b-4049c1714e96,19cbb848-c09d-4992-86a3-a9f27fdff754,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang,1,1,M,,,UNKNOWN,false,,11
+3d8deb70-c581-40a7-aeac-75adb6844b1d,1a549a42-a475-4d0b-8614-ea7139d89992,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,3
+5747dd10-60eb-43b8-b165-4f14c0d890e6,1a549a42-a475-4d0b-8614-ea7139d89992,139ad3d1-fb63-4e9b-9d64-dd172c230a52,Cá cơm than làm sạch,200,200,g,200,g,EXACT,false,,6
+8536288e-505b-46be-89eb-4c5a8e7558c7,1a549a42-a475-4d0b-8614-ea7139d89992,0c050d6a-73f6-497c-9592-e6967a94630b,Lòng trắng trứng,1,1,quả,1,pcs,EXACT,false,,10
+ae77d10a-15cd-4804-9454-45e5b0cde646,1a549a42-a475-4d0b-8614-ea7139d89992,22b0f994-c689-426a-878a-6c05f036ddd7,Bột mì,100,100,g,100,g,EXACT,false,,14
+b0c4f183-2acb-4e03-b130-cda6444b4868,1a549a42-a475-4d0b-8614-ea7139d89992,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,15
+4651c67b-792d-458e-8aa5-cdc4375a0654,1b415e87-95a9-4c45-a7c7-3dacefdeb034,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,5
+51591332-cbce-4fb4-9413-b7e2a5bc0d8e,1b415e87-95a9-4c45-a7c7-3dacefdeb034,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,6
+544a07ad-d5f7-424b-b6bc-ce0834d1951d,1b415e87-95a9-4c45-a7c7-3dacefdeb034,01cd4362-200c-4b6f-ad0f-09117657668f,Măng chua,300,300,g,300,g,EXACT,false,,7
+581437e8-f7fb-427f-9a69-5fe153630551,1b415e87-95a9-4c45-a7c7-3dacefdeb034,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,2,2,trái,,,UNKNOWN,false,,8
+6b06bc13-b55e-4dfb-b55c-6af92fd7bad0,1b415e87-95a9-4c45-a7c7-3dacefdeb034,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,10
+afb4184b-cc93-4d41-9dc8-3295bfd9675c,1b415e87-95a9-4c45-a7c7-3dacefdeb034,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,100,100,g,100,g,EXACT,false,,15
+02dab2f5-ee4e-4cd7-aa2a-2241f280307c,1c924cf2-4ef2-40c1-9adc-c0b9e83b2a7a,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,,,,,,UNKNOWN,true,,2
+c3abdab5-100c-59f6-9739-2bd5adde7508,1c924cf2-4ef2-40c1-9adc-c0b9e83b2a7a,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,10
+4e755a26-60f8-421d-96e3-355bebf4b205,1d9ddd72-688c-4a02-823d-c134580adb0b,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,5
+a00bcd5d-d785-4468-a2c8-c1560d92d350,1d9ddd72-688c-4a02-823d-c134580adb0b,199e2eb4-f49d-4d2e-a1b2-65d258e14183,Lươn,300,300,g,300,g,EXACT,false,,10
+a90441b2-07f7-4511-901d-14334e001346,1d9ddd72-688c-4a02-823d-c134580adb0b,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,,,,,,UNKNOWN,true,,11
+c45af9ab-f275-4284-830e-6734eecb378e,1d9ddd72-688c-4a02-823d-c134580adb0b,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,14
+15378684-f4dc-41cc-a9e7-358352c59de6,1d9f758c-cc73-4f19-b478-909a3ba096b9,93ded6ac-a453-44e3-9176-1f502e8b64f2,rau muống,,,,,,UNKNOWN,true,,2
+1eac68cc-aac2-4376-a046-37d59cedbd2a,1d9f758c-cc73-4f19-b478-909a3ba096b9,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,5
+26e9e316-0a5e-4b90-9f78-4e9dcd76311c,1d9f758c-cc73-4f19-b478-909a3ba096b9,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,7
+72fdc9c7-0714-4314-b1f8-180f36720187,1d9f758c-cc73-4f19-b478-909a3ba096b9,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,100,100,g,100,g,EXACT,false,,13
+c36e2d53-a366-4f6a-aa8a-78150b274673,1d9f758c-cc73-4f19-b478-909a3ba096b9,13d25684-1451-4d27-9017-02e74f2ddb27,ngò,,,,,,UNKNOWN,true,,18
+f25bd4ae-6e6e-4051-87be-bf104f11b930,1d9f758c-cc73-4f19-b478-909a3ba096b9,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,2,2,trái,,,UNKNOWN,false,,23
+22865ab5-3b0b-4517-a1e2-5cb3a1989f8e,1eaf1d76-f761-41b7-a5f7-b10bd517efa9,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực sữa,250,250,g,250,g,EXACT,false,,2
+378f42a9-3899-4455-8d88-065e4fea5ddf,1eaf1d76-f761-41b7-a5f7-b10bd517efa9,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,4
+5fa26a26-a807-4d30-a519-2c9beb4fbc96,1eaf1d76-f761-41b7-a5f7-b10bd517efa9,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+aaf6a70a-a0b0-4ff7-8532-b6e30e0a3cb0,1eaf1d76-f761-41b7-a5f7-b10bd517efa9,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu Hà Lan,200,200,g,200,g,EXACT,false,,12
+d77e5cf8-7d5e-4ce6-977c-8aa7ed0b8aa9,1eaf1d76-f761-41b7-a5f7-b10bd517efa9,160db501-7a64-4435-91d9-4f2c97a45772,Rau răm,20,20,g,20,g,EXACT,false,,13
+52f2412b-8bf7-42f5-b029-ca2cf9f0ca78,1f639ec5-ec3d-4350-8730-5bcd15ab4382,254fd684-a8c7-458e-aaae-9cf26f49e151,Tỏi tép,7,7,tép,,,UNKNOWN,false,,8
+8439c24c-f856-4c74-9d45-70929c0ab210,1f639ec5-ec3d-4350-8730-5bcd15ab4382,1f8a6df4-9de7-471b-99b1-c46a1ea9b7d6,bột ngũ vị hương,,,,,,UNKNOWN,true,,10
+890a9e89-ee1b-4454-bc7a-834032861f4d,1f639ec5-ec3d-4350-8730-5bcd15ab4382,115a2153-c054-408b-a9cb-a5a1fe4e7996,Bánh mì & cơm trắng,,,,,,UNKNOWN,true,,11
+975a8cae-6760-4966-b097-559e31ed1894,1f639ec5-ec3d-4350-8730-5bcd15ab4382,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1,1,trái,,,UNKNOWN,false,,12
+e112838e-9181-4472-91a8-103dff20997a,1f639ec5-ec3d-4350-8730-5bcd15ab4382,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,16
+e9d4fb0f-785b-485d-ac33-16bbbda7233e,1f639ec5-ec3d-4350-8730-5bcd15ab4382,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo,,,,,,UNKNOWN,true,,17
+86ec68d0-fed0-4f4d-8dd5-af447e412171,1f6ef9dd-8564-4a87-b191-488724df7477,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,9
+957847b4-0611-4ea7-9f84-dd2eff468180,1f6ef9dd-8564-4a87-b191-488724df7477,254fd684-a8c7-458e-aaae-9cf26f49e151,Tỏi tép,5,5,tép,,,UNKNOWN,false,,10
+c41bce0f-7b0b-4ae4-96bc-069531a8ef29,1f6ef9dd-8564-4a87-b191-488724df7477,21e07a1e-93d6-4d44-8298-cd41775068c5,Sữa đặc,2,2,M,30,ml,ESTIMATED,false,,11
+db055b96-694d-4f92-a240-e666752dcec4,1f6ef9dd-8564-4a87-b191-488724df7477,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt ngâm chua,50,50,g,50,g,EXACT,false,,14
+ecc6758d-d845-4767-8c59-bf7d52a128f7,1f6ef9dd-8564-4a87-b191-488724df7477,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,1,1,m,5,ml,ESTIMATED,false,,15
+0a6014ed-7864-4d0f-ae4d-e2bc1eae1472,2345c64f-9ab6-4f0c-b829-2e32ea5fe8f5,1de1004f-22e4-492c-8af7-2ba3614504f0,Mực trứng (mực sữa),300,300,g,300,g,EXACT,false,,1
+e688a57f-5781-4519-918b-d2103c0422bd,2345c64f-9ab6-4f0c-b829-2e32ea5fe8f5,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,10
+4452d90e-5771-4951-bc4a-17287ff067f9,254c9439-f155-467a-b840-a70fa23626b0,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+5873d4b4-8734-413e-bd6c-03cc8ab6511a,254c9439-f155-467a-b840-a70fa23626b0,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng sống,50,50,g,50,g,EXACT,false,,6
+88025fd5-33ef-4c21-863b-609ae80f1850,254c9439-f155-467a-b840-a70fa23626b0,0ba06be5-b250-4bb2-82ca-e1520226aac9,Xá bấu,2,2,cây,,,UNKNOWN,false,,10
+da284b29-01db-471a-b6c2-5e3914fcc650,254c9439-f155-467a-b840-a70fa23626b0,1b048369-1673-4ba2-84b7-2ca5f54425b4,bột ngọt,,,,,,UNKNOWN,true,,11
+4e8c54d0-8e22-4544-b85b-e58ed787f55b,25def220-9a58-4ff2-a74c-8ce53e76bf45,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+4fae1905-d69f-4b16-9115-e24041ea7886,25def220-9a58-4ff2-a74c-8ce53e76bf45,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,8
+98476ef4-39c6-4628-83cc-50def73f57c2,25def220-9a58-4ff2-a74c-8ce53e76bf45,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,12
+8d36371b-9141-43ce-adee-d7cb3af78f14,2633a1af-e0f3-4503-a8ff-a27d3ec0bf47,13d25684-1451-4d27-9017-02e74f2ddb27,ngò,,,,,,UNKNOWN,true,,8
+ea928ce6-7bb8-46d4-a380-ba98faa2ce60,2633a1af-e0f3-4503-a8ff-a27d3ec0bf47,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực,150,150,g,150,g,EXACT,false,,13
+ee374aa8-4edd-4b05-b6e2-4833f9f66932,2633a1af-e0f3-4503-a8ff-a27d3ec0bf47,21ac8376-bcc6-4a94-b56e-ec79c3e457cc,Nấm linh chi,50,50,g,50,g,EXACT,false,,14
+391f48be-741f-4d13-af15-ff44cccae05d,26b8ae3c-3886-437c-94bd-88adefa1d21b,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,4
+1e01bb9f-2135-4500-a2ae-b36c242dd60f,272509e9-b043-4844-a8fd-1b48eb9f56a4,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,2
+618ae7c4-100a-4535-b8a8-de5f4309aaa0,272509e9-b043-4844-a8fd-1b48eb9f56a4,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+b10a352d-6954-4dd2-948b-e4cdeb3304c4,272509e9-b043-4844-a8fd-1b48eb9f56a4,047b0f28-eabd-4329-b9ab-e4d56475d6a6,Bột bắp,4,4,g,4,g,EXACT,false,,13
+f4ac481f-b4e0-40aa-9d9e-6c0d6211fca5,272509e9-b043-4844-a8fd-1b48eb9f56a4,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,16
+e02ee236-83cd-4abb-9a37-a90945cea646,273253b2-2802-454d-9732-4f85d76e999f,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,50,50,g,50,g,EXACT,false,,12
+3ed0ebac-7645-4389-8099-13ca11363734,27330a14-61a8-4b12-86cc-757f2680e273,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,2
+7d1eca54-a2b5-4bbf-ba21-ae5117be72e1,27330a14-61a8-4b12-86cc-757f2680e273,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm (,,,,,,UNKNOWN,true,,5
+66be96ff-27f0-4736-adf5-f13529a6bc4f,2868ea69-6ce9-4d66-b4c3-992e17879c4a,0418fc0e-3bda-4657-94a4-6b090bce1a82,Xúc xích Đức,400,400,g,400,g,EXACT,false,,8
+cebb87bf-ad4c-46ca-90f8-9b115d5ab183,2868ea69-6ce9-4d66-b4c3-992e17879c4a,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,14
+100c65a5-4c4e-41d4-9a0e-dd89253865b8,296cd33e-b8aa-4ab8-ad05-221c2eacda47,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,4
+ad5e8837-3a04-4764-a20c-97c3835167ad,296cd33e-b8aa-4ab8-ad05-221c2eacda47,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,13
+b06715d9-62f3-4407-8285-84a2a7c61456,296cd33e-b8aa-4ab8-ad05-221c2eacda47,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,14
+4b9d189d-80fa-431f-9d3f-4e5cad502dbd,2b5f4df2-b2f1-4f4c-b50d-1bef8ba342ae,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,4
+6c05b677-c0a9-4e3f-bfb1-373d135f3f9a,2b5f4df2-b2f1-4f4c-b50d-1bef8ba342ae,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,7
+740ca116-d2d9-4f7c-909a-8ca41b6bb6ee,2b5f4df2-b2f1-4f4c-b50d-1bef8ba342ae,23dbe71e-2d26-4516-a195-f41a21792c19,dưa chuột,,,,,,UNKNOWN,true,,8
+99d9bb8a-0247-47ae-b24a-b29465197d5c,2b5f4df2-b2f1-4f4c-b50d-1bef8ba342ae,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,14
+d3422db2-759d-427e-b864-30f5cce1399b,2bcf0b30-27d1-4203-8fe8-cf9059684fb6,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,100,100,g,100,g,EXACT,false,,11
+fe26794c-9a72-44c1-976c-6e6ea781599a,2bcf0b30-27d1-4203-8fe8-cf9059684fb6,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,30,30,g,30,g,EXACT,false,,12
+ad352741-fcec-4b73-9362-f1d0c42a6e98,2f17f771-d52a-4752-ad5a-1e532b9baa6d,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,20,20,g,20,g,EXACT,false,,6
+e9e5cd1d-9718-4a4f-873b-b92c04017c0c,2f17f771-d52a-4752-ad5a-1e532b9baa6d,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm nút,20,20,g,20,g,EXACT,false,,7
+01835c89-b8f5-4b52-bca2-394bd389a9be,30f53e95-c735-4627-a1a3-26ad1570193f,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+9f4350e8-a35c-5546-9ba5-39f2845e585f,30f53e95-c735-4627-a1a3-26ad1570193f,11f84cf1-5284-4b9d-823f-b307c619adc8,Bơ đậu phộng mịn,,,,,,UNKNOWN,true,,9
+6f722d5f-c563-5e4b-97c8-91acd40202e5,30f53e95-c735-4627-a1a3-26ad1570193f,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,11
+4adc1812-2189-470f-ab83-1aaa2c311ab1,30f9a1dd-28d1-446d-afed-57d9aaedb032,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,7
+50c1a0f2-c1ed-465f-87e3-faec49038505,30f9a1dd-28d1-446d-afed-57d9aaedb032,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,8
+8af07fe1-63c7-4d72-aff8-a9368b791650,30f9a1dd-28d1-446d-afed-57d9aaedb032,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,cà chua,,,,,,UNKNOWN,true,,12
+9f69d8d6-a369-4431-a3e6-dfc58c884658,30f9a1dd-28d1-446d-afed-57d9aaedb032,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,15
+220c74c3-cff4-48f1-9b5d-06a652ebf79e,34a829c8-3a43-4aa7-bd4d-ac073ee545b9,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,2
+6c085073-d4d2-45d9-9156-53cd741dd59f,34a829c8-3a43-4aa7-bd4d-ac073ee545b9,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,6
+c3de3520-2c1f-4694-86f1-342181bc34cc,34a829c8-3a43-4aa7-bd4d-ac073ee545b9,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,9
+0a3b490e-363a-4771-8a21-756d1493b4ec,34c99a42-dc36-490d-b9f9-b543cd1749fa,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,1,1,M,15,ml,ESTIMATED,false,,1
+618cf02f-c8e0-4671-afbb-0d5901da5fa1,34c99a42-dc36-490d-b9f9-b543cd1749fa,1d483142-a990-4f00-91f8-c1029e525054,Mía lau : khoảng 15cm (cắt khúc vừa nồi),,,,,,UNKNOWN,true,,7
+693dc6ae-66b2-49e7-b2b8-7d7d48045bbf,34c99a42-dc36-490d-b9f9-b543cd1749fa,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,8
+a3c45218-a889-48b1-8751-3478438f7a14,34c99a42-dc36-490d-b9f9-b543cd1749fa,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,11
+e9b834d8-a7eb-4f00-aff6-decb05d839be,34c99a42-dc36-490d-b9f9-b543cd1749fa,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,12
+42959df5-07ee-407a-a4b8-fbe8ba9cd606,36331b66-89fd-4488-a36d-8fe4cbb9ca36,21ac8376-bcc6-4a94-b56e-ec79c3e457cc,nấm linh chi,,,,,,UNKNOWN,true,,9
+aedf5efb-317c-4446-88c6-8f3255121b28,36331b66-89fd-4488-a36d-8fe4cbb9ca36,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước lạnh,700,700,ml,700,ml,EXACT,false,,16
+34e61c9f-a401-4ee7-a441-94113a431a4f,373a8ca4-9e66-446b-b3e6-96f1aeeca681,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,2
+a0e84a82-eecf-4edb-8688-1bd69435d495,373a8ca4-9e66-446b-b3e6-96f1aeeca681,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,1,1,m,,,UNKNOWN,false,,7
+a94b81d0-bd83-440b-92a7-3e0730f0a6bf,373a8ca4-9e66-446b-b3e6-96f1aeeca681,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,9
+14e12201-b4bb-4e28-a29a-06ee028d2b46,3803c669-560a-4fbc-b27c-0518a50f997a,160db501-7a64-4435-91d9-4f2c97a45772,rau răm,,,,,,UNKNOWN,true,,1
+9ea0c7d2-45ad-4c82-a48e-75c9ea4b7b00,3803c669-560a-4fbc-b27c-0518a50f997a,112e615a-e8ec-4dc4-87a4-40486559fb52,hành phi,,,,,,UNKNOWN,true,,5
+a462a0a1-44c7-4385-818c-9d034662c690,3803c669-560a-4fbc-b27c-0518a50f997a,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Ca rốt cắt sợi,80,80,g,80,g,EXACT,false,,6
+b4967d4c-d9de-46ea-ad12-bae5931c19c4,3803c669-560a-4fbc-b27c-0518a50f997a,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo cắt sợi,100,100,g,100,g,EXACT,false,,8
+cae64de2-a2a7-46cc-bd28-c7cb40f51c92,3803c669-560a-4fbc-b27c-0518a50f997a,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,10
+21851fb0-b80f-4161-905c-bd54a14fa0f3,386ea769-45ea-4529-8b29-6139161b921e,10373012-1cc6-405a-be26-8dc7a087c99b,xốt cà chua,,,,,,UNKNOWN,true,,2
+4012813f-7a8a-4937-990f-8519d23b8c4e,386ea769-45ea-4529-8b29-6139161b921e,0294d36d-7a00-4e79-be05-f26428c871a3,Húng quế,,,,,,UNKNOWN,true,,5
+5cfa8c4d-35b0-48c2-bc9f-0e87d73cf827,386ea769-45ea-4529-8b29-6139161b921e,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang giã sơ,,,,,,UNKNOWN,true,,6
+65b392c6-599d-4a8b-81ff-9728beb96efc,386ea769-45ea-4529-8b29-6139161b921e,10effd13-fa16-4b9e-bb7f-0f7cba771064,dầu hào chay,,,,,,UNKNOWN,true,,7
+f2530b0c-1459-453c-889e-371c16f8cfb8,386ea769-45ea-4529-8b29-6139161b921e,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,21
+482f042b-b408-457f-96cb-f9e5981d4f6b,39e1eac7-0483-43f3-9b9c-4525f0f2e4f8,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,9
+82fca818-1ef4-4d23-bffd-79b99839e08c,39e1eac7-0483-43f3-9b9c-4525f0f2e4f8,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo,,,,,,UNKNOWN,true,,11
+9627959c-42aa-4658-b197-e54451165106,39e1eac7-0483-43f3-9b9c-4525f0f2e4f8,0294d36d-7a00-4e79-be05-f26428c871a3,Húng quế,,,,,,UNKNOWN,true,,12
+9aeb22fb-1cd4-48fc-afff-aeae2e125353,39e1eac7-0483-43f3-9b9c-4525f0f2e4f8,2435dd23-a044-4f9c-b193-404b9638ac32,Cánh gà,4,4,cái,,,UNKNOWN,false,,14
+b5e3f3a1-dd01-4f1d-a997-c9836aa67ca2,39e1eac7-0483-43f3-9b9c-4525f0f2e4f8,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,1,1,trái,,,UNKNOWN,false,,15
+d35cf1df-022b-4b64-9136-b5a3eeded9c9,39e1eac7-0483-43f3-9b9c-4525f0f2e4f8,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,17
+30c710e1-cfc6-4cc3-bee5-f1bf780fb201,3b2c0d98-3ea6-4ff0-92e8-b0d1cd00c073,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng trắng,1/5,0.2,kg,200,g,EXACT,false,,4
+42d8ca01-3089-4c49-8c30-3ca76704f4c8,3b2c0d98-3ea6-4ff0-92e8-b0d1cd00c073,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,7
+4336a63a-b13c-4b0f-b644-e7427fba5e58,3b2c0d98-3ea6-4ff0-92e8-b0d1cd00c073,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1/2,0.5,củ,,,UNKNOWN,false,,8
+6f8dc9ec-2e80-4830-9799-c6c0642b7722,3b2c0d98-3ea6-4ff0-92e8-b0d1cd00c073,12ab9605-3097-4cc7-b0d1-d419338a1944,Kỷ tử đỏ khô,10,10,g,10,g,EXACT,false,,13
+f0116a33-6815-45a1-ac0a-b85e938cc3ae,3b2c0d98-3ea6-4ff0-92e8-b0d1cd00c073,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,20
+1528f269-5d54-42aa-ab25-8d994ee3df77,3bcc9131-497b-4613-8f4d-8b4aa03816df,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,1
+15f3b562-c26e-44b8-aacc-7f0ef4d5dca1,3bcc9131-497b-4613-8f4d-8b4aa03816df,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,2
+19d09d9c-e55e-4076-8ce8-703e809bfb73,3bcc9131-497b-4613-8f4d-8b4aa03816df,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu đập dập,,,,,,UNKNOWN,true,step_2,3
+29dda327-3f76-436d-8cb9-ee386c78ac7c,3bcc9131-497b-4613-8f4d-8b4aa03816df,112e615a-e8ec-4dc4-87a4-40486559fb52,Hành phi,2,2,M,,,UNKNOWN,false,,4
+3e54cda4-54d8-410a-ad6d-c22b972a721d,3bcc9131-497b-4613-8f4d-8b4aa03816df,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu sọ đập dập,1,1,M,,,UNKNOWN,false,,6
+9ce513b9-cbf5-4205-95b4-c081a468ebcd,3bcc9131-497b-4613-8f4d-8b4aa03816df,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,cà rốt,,,,,,UNKNOWN,true,,16
+77143f85-b675-4867-9011-94dde728414c,3cb3d4b5-3c3d-4c3c-bec4-3e712bdf3170,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,6
+dd9faaa5-1259-47c8-b565-cec49d4948ef,3cb3d4b5-3c3d-4c3c-bec4-3e712bdf3170,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,14
+430538f5-8694-4020-a7fc-66799aa5f2cf,3ef4336e-7ebf-4860-98d9-da348166ff0b,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu trắng,,,,,,UNKNOWN,true,,3
+79497a7c-409a-4d23-b407-d537b7a26ce6,3ef4336e-7ebf-4860-98d9-da348166ff0b,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi nhiều màu,100,100,g,100,g,EXACT,false,,6
+3812179f-d043-4ece-86ed-8cfe48cff990,40012324-26c2-47b5-b94c-238ffe6f7094,0c0c4163-e992-4c16-97c9-40078f35db61,ớt sợi,3,3,m,,,UNKNOWN,false,,2
+780c8c66-572c-4d79-bab4-58ecbcf73a25,40012324-26c2-47b5-b94c-238ffe6f7094,4d88e5a6-601f-48cd-be9d-49806c1b8466,cà chua bi,3,3,m,,,UNKNOWN,false,,7
+8180059e-9759-47e1-a1d0-5bc1afb05a9b,40012324-26c2-47b5-b94c-238ffe6f7094,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,25,25,g,25,g,EXACT,false,,8
+d5f99cf4-320e-4426-a431-bfbbcbb1c94b,403528f6-c809-42d6-8b68-f3a12290aec2,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,50,50,g,50,g,EXACT,false,,10
+36aeda52-efdf-4c60-af81-2b705a001339,4092ac91-9240-45fb-a918-1700e53f1089,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,2
+4dc7aba1-8f2d-437c-86cc-5a2b75c08974,4092ac91-9240-45fb-a918-1700e53f1089,0c88295a-fb99-466a-8652-dafedcf4a7ea,Cá lóc bông phi lê,,,,,,UNKNOWN,true,,4
+7dfd4b9a-6f90-407a-b23a-b0653d72e37c,4092ac91-9240-45fb-a918-1700e53f1089,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,8
+c63b4997-dc38-45a2-9309-9cce5bb15cc7,41d9bb78-91fa-4030-a30b-a3ed0f6a58ab,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,9
+ded79209-2912-4f4c-a186-da2b41625b63,41d9bb78-91fa-4030-a30b-a3ed0f6a58ab,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu xay,1/2,0.5,g,0.5,g,EXACT,false,,11
+9994a816-28c5-4ce3-8378-fa5c39d3f187,42f209f5-ad9e-4900-83a2-c1c0124a8264,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực muối,150,150,g,150,g,EXACT,false,,6
+c6591b1b-fdc5-43fa-8393-a778acee7802,42f209f5-ad9e-4900-83a2-c1c0124a8264,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,150,150,g,150,g,EXACT,false,,8
+e67883d1-3b8b-498f-8dca-10f615fd6d52,42f209f5-ad9e-4900-83a2-c1c0124a8264,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,9
+ec294752-fd95-42c1-ae6e-6ded97e3646c,42f209f5-ad9e-4900-83a2-c1c0124a8264,254fd684-a8c7-458e-aaae-9cf26f49e151,Tỏi tép,4,4,tép,,,UNKNOWN,false,,10
+edf5e7bc-0ecd-42be-a990-b6e5b255c5f5,42f209f5-ad9e-4900-83a2-c1c0124a8264,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1,1,chén,200,ml,ESTIMATED,false,,11
+c21aa0fb-1f98-4528-bbfc-24939fe82f0c,4330627e-a74b-4617-9397-edf94f0e80b8,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,6
+196c7c17-d4c7-492a-82e8-bd687867e3cc,43a00323-e59d-4385-9dc9-99de03866495,021e4c08-e70a-4013-9532-cce52d715938,Nho Mỹ nâu,200,200,g,200,g,EXACT,false,,1
+4d827c59-da52-46a7-9fd3-b58d7bc1ab56,43a00323-e59d-4385-9dc9-99de03866495,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,2
+7038e11e-990d-48bd-8e0e-b008193fbf56,43a00323-e59d-4385-9dc9-99de03866495,1a6e84b9-0649-4a0f-a8e0-18670ccb2e6c,Hạt óc chó ( walnut ),150,150,g,150,g,EXACT,false,,5
+c290ae75-0828-4956-8a2e-d54864311f3f,43a00323-e59d-4385-9dc9-99de03866495,115a2153-c054-408b-a9cb-a5a1fe4e7996,Bánh mì nướng,,,,,,UNKNOWN,true,,8
+cfcc3b58-c527-4a45-a426-0077ddd91264,43a00323-e59d-4385-9dc9-99de03866495,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,9
+237b4e7a-10c8-42de-ac5d-30bc7bad6511,4486ed31-5797-496c-bd62-f36223dee644,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+3e2ab935-269a-4cdc-8fb5-8d568bdc6c22,451bc733-76de-4035-9514-8b306127dde8,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+66ae201e-0424-45de-b44b-b6b6148df09e,451bc733-76de-4035-9514-8b306127dde8,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+e7608388-9155-4a3f-8d77-a76123b158c8,451bc733-76de-4035-9514-8b306127dde8,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,,,,,,UNKNOWN,true,,15
+ffcdb0b0-dab5-40f8-820b-702a90072b86,4715464f-eec0-40de-8c9b-2472cee9b48b,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,200,200,g,200,g,EXACT,false,,10
+1e3cd3b8-4ab4-460e-8662-c35a28cc5fd8,47b1bc58-cfda-4f46-bacf-f5ac850faa75,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,100,100,g,100,g,EXACT,false,,2
+e50b0613-75d0-4b9b-ac07-1ba436790e11,47b1bc58-cfda-4f46-bacf-f5ac850faa75,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,11
+9f1939a1-52ac-49a1-bd43-b1c214126a90,49c252a2-14e3-4deb-a57c-25dc2ad366a0,09745e18-4e07-44b2-99a3-06aa365d65ca,"Dầu điều, dầu ăn, muối, đường, nước mắm",,,,,,UNKNOWN,true,,7
+c7ed9a77-533b-43c6-bacf-ee8261e65f7f,49c252a2-14e3-4deb-a57c-25dc2ad366a0,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,8
+6ae448f0-c183-44e2-abf8-f2bd2524631f,4a282c2d-0c97-4aeb-a2c4-fd075808ea33,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,,,,,,UNKNOWN,true,,4
+b576ec79-ed0e-41f6-b763-d1b84349d957,4a282c2d-0c97-4aeb-a2c4-fd075808ea33,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,9
+c336179c-1c5f-43fa-bcb1-b97b31c7a5a5,4a282c2d-0c97-4aeb-a2c4-fd075808ea33,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm nút hộp,120,120,g,120,g,EXACT,false,,11
+7e62674c-d70f-4fe2-9fda-dfaa70ca5d53,4acb090d-656a-43f2-9d41-59c6c6a3c684,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,1,1,m,5,ml,ESTIMATED,false,,6
+9ae8e1a6-5e26-4966-9720-3247ffdfbccc,4acb090d-656a-43f2-9d41-59c6c6a3c684,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+2a3b097e-3188-4d11-9194-3d1faee594f6,4c1eee1e-ca80-4326-9190-85000b358a0e,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,4
+2f1616fd-a427-4c93-920f-09a0afc4269c,4c1eee1e-ca80-4326-9190-85000b358a0e,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1,1,củ,,,UNKNOWN,false,,5
+52e146af-6c21-44f6-9034-6faacd78febd,4c1eee1e-ca80-4326-9190-85000b358a0e,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,6
+80c55d27-62e8-4c45-a960-15b2e685687b,4c1eee1e-ca80-4326-9190-85000b358a0e,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,10
+91ff118b-7670-4b3b-9464-d027123a7f38,4ca7f531-b06c-49f3-8b53-6df177e4ff67,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,1,1,m,5,ml,ESTIMATED,false,,10
+77f717c3-1b3a-41a8-86fd-1afdf312d522,4eb430dd-52a3-4372-8809-1a2e9993b6d9,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,100,100,g,100,g,EXACT,false,,9
+f1ab29bf-5f9c-4a16-9b38-557cb87c4e08,4eb430dd-52a3-4372-8809-1a2e9993b6d9,1b048369-1673-4ba2-84b7-2ca5f54425b4,bột ngọt,,,,,,UNKNOWN,true,,14
+00a80185-305d-4473-b280-42dfcccb04b9,50bfbba5-ba28-45ec-823e-df463a71ed33,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+3c55b76d-7fd8-4297-b058-c2d5f280e93c,50bfbba5-ba28-45ec-823e-df463a71ed33,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1/2,0.5,củ,,,UNKNOWN,false,,7
+40906bd5-9259-4b1f-a8ad-ef7922012af8,50bfbba5-ba28-45ec-823e-df463a71ed33,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,8
+12b4c6b1-035f-4471-898d-deb4dc88ab5c,51eeb5ab-c390-4640-a51d-5326c4e9bdcf,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,1
+6269478f-74cd-4188-ad4a-315f124f25de,51eeb5ab-c390-4640-a51d-5326c4e9bdcf,01735082-2eeb-4679-b717-8a3d485f5058,Thăn lưng bò mềm,200,200,g,200,g,EXACT,false,,5
+c9fa91ea-857a-4762-ba1f-5b381ca9425b,51eeb5ab-c390-4640-a51d-5326c4e9bdcf,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo Nhật,,,,,,UNKNOWN,true,,7
+e9a5dbb1-7961-4f66-8521-ace6b0c2ab27,51eeb5ab-c390-4640-a51d-5326c4e9bdcf,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi nhiều màu,,,,,,UNKNOWN,true,,10
+fb60b995-4bef-4436-996f-5194826e95b8,51eeb5ab-c390-4640-a51d-5326c4e9bdcf,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt Đà lạt,,,,,,UNKNOWN,true,,11
+0cd784d4-6ccc-47d7-8203-22b09657f46f,570e2171-c765-4746-b54d-bcbf06e830ed,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ bò cắt lát sẵn,150,150,g,150,g,EXACT,false,,2
+8d1def2d-844f-4f25-afaa-65030d98c71b,570e2171-c765-4746-b54d-bcbf06e830ed,82de1a34-cd5f-497a-b5c8-95570fe5a6f6,Thịt ba chỉ heo cắt lát sẵn,150,150,g,150,g,EXACT,false,,6
+0cd6ab31-8922-4136-9bd7-f6a0d96cc1a5,57114c63-2b6b-4d9f-af05-24fc5b5085ec,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,1
+674113e1-62e7-4ab6-a051-7b0d6ed2903d,57f0282c-81cc-4967-af2e-bf31c380f811,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,6
+d6eb3494-c0fc-469a-955c-3afd2ecff214,57f0282c-81cc-4967-af2e-bf31c380f811,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,50,50,g,50,g,EXACT,false,,15
+f1713367-bf86-40aa-8f01-1f97c6ea796d,57f0282c-81cc-4967-af2e-bf31c380f811,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,18
+2f7bd6a7-c4dc-4df5-839a-0b4690127855,595d57a2-a331-43ce-9f9e-9611b0aa0684,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+50a3e520-1bf2-428f-9eb4-e48746408b5b,595d57a2-a331-43ce-9f9e-9611b0aa0684,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,50,50,g,50,g,EXACT,false,,5
+84911351-4165-4ef5-8890-baa41fbfed36,595d57a2-a331-43ce-9f9e-9611b0aa0684,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,150,150,g,150,g,EXACT,false,,7
+8dfefad8-a67f-46aa-ba0a-171c825bf57d,595d57a2-a331-43ce-9f9e-9611b0aa0684,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,8
+bd723f25-5be9-4d2a-9457-6067997aea78,595d57a2-a331-43ce-9f9e-9611b0aa0684,01ccade8-b41e-47aa-a303-6e0e550bc9ef,"Đậu phộng rang, giã dập",20,20,g,20,g,EXACT,false,,11
+de4fc511-316e-40c0-b1ff-b9f88efa61a2,595d57a2-a331-43ce-9f9e-9611b0aa0684,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,14
+b72c7a1e-eb71-49dd-a866-45ea85378374,5ae0cf64-4864-4556-a460-c2afd5bfe699,190b57f1-d917-41e5-b08f-714f21f1e072,Nấm đùi gà,80,80,g,80,g,EXACT,false,,11
+0a5bb8b9-b19d-4477-ae94-32411aa33565,5c85026a-a11f-4920-b82f-740931fad6a0,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,50,50,g,50,g,EXACT,false,,1
+3e8b5618-adda-4d41-9166-ee992e3d1c6f,5c85026a-a11f-4920-b82f-740931fad6a0,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,3
+bd9f8d7d-b54f-4497-bba6-f0703c32fb5f,5c85026a-a11f-4920-b82f-740931fad6a0,21e07a1e-93d6-4d44-8298-cd41775068c5,sữa đặc,,,,,,UNKNOWN,true,,9
+04344185-3752-440e-a1ac-faccaf0e93f6,5cdade79-c844-4cb0-9622-b269be813629,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,2
+19b3284d-afaa-4ed1-a74c-fb71ce320df8,5cdade79-c844-4cb0-9622-b269be813629,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,4
+5409bdbf-9a6d-4ab3-a638-0c4f83d4e939,5cdade79-c844-4cb0-9622-b269be813629,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,,,,,,UNKNOWN,true,,7
+812c4f55-585a-497c-9870-168ece1e5e54,5cdade79-c844-4cb0-9622-b269be813629,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,10
+8f63fb73-abc9-4a3b-884f-60b81803236b,5cdade79-c844-4cb0-9622-b269be813629,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,11
+25d49a0f-7797-4c55-beb4-2db117920441,5da3921d-cf51-45b2-b5cb-a0e27931cd6f,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+afc0f4fa-02ff-485d-918d-2bb35cb17002,5da3921d-cf51-45b2-b5cb-a0e27931cd6f,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,150,150,g,150,g,EXACT,false,,3
+56a3b6d5-5aef-43ff-87f0-83a42183c2ce,5dc52288-6ca2-44f3-80ed-2ca62057e5c2,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+a2926922-352c-449f-909b-436331f61030,5dc52288-6ca2-44f3-80ed-2ca62057e5c2,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,13
+f92b9907-1ccc-4283-91c8-6536cd07d0c6,5dc52288-6ca2-44f3-80ed-2ca62057e5c2,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,50,50,g,50,g,EXACT,false,,18
+5f5c8a45-bd66-4b87-ac48-71e0dfe7cf68,5dcf7342-b886-4484-b1d5-4870cfbb2fed,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,100,100,g,100,g,EXACT,false,,4
+83d9210c-fa8b-4f30-97d1-ca0bb47a2af4,5dcf7342-b886-4484-b1d5-4870cfbb2fed,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,6
+aa1d561d-0f9b-44af-83ea-85ff80305337,5dcf7342-b886-4484-b1d5-4870cfbb2fed,06383dbd-3fa2-43fe-994e-1a4fdbaee454,Tép bạc ruộng,200,200,g,200,g,EXACT,false,,10
+e41c5066-4e52-4477-8b7e-eca08b66745b,5dcf7342-b886-4484-b1d5-4870cfbb2fed,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,15
+0cbf486d-8a7e-4538-94fb-d5c2c08e1e56,5eb12b55-bda5-41b3-ad10-c78e6a10abc3,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,1
+46937b6d-35d8-4a57-a34f-e971853b07ca,5eb12b55-bda5-41b3-ad10-c78e6a10abc3,160db501-7a64-4435-91d9-4f2c97a45772,Rau răm,50,50,g,50,g,EXACT,false,,3
+eb3373ad-2e7e-4344-a4f3-c41429a0377a,5eb12b55-bda5-41b3-ad10-c78e6a10abc3,0012fa7d-2e61-490e-8424-ddf2ea8eed61,"Tiêu, nước mắm",,,,,,UNKNOWN,true,,11
+03b49868-b077-4925-9086-39575ef0db40,60381683-f97a-4d0a-9b21-df913ea900f4,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm truyền thống 30oN,,,,,,UNKNOWN,true,,1
+04757142-d578-452e-98c9-eb64b0110970,60381683-f97a-4d0a-9b21-df913ea900f4,047b0f28-eabd-4329-b9ab-e4d56475d6a6,Bột bắp,1,1,M,,,UNKNOWN,false,,2
+664b40a6-066b-449d-91ff-1c1a62cfd4b1,60381683-f97a-4d0a-9b21-df913ea900f4,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,4
+97cf91dd-e886-488a-adee-8e4d83c35469,60381683-f97a-4d0a-9b21-df913ea900f4,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,10
+99e6d51d-2a5c-451d-b294-471173621d4b,60381683-f97a-4d0a-9b21-df913ea900f4,115a2153-c054-408b-a9cb-a5a1fe4e7996,bánh mì,,,,,,UNKNOWN,true,,11
+12cd4e00-cc47-4179-a84e-ddf59e8e28dd,6371fc06-eb0b-4547-b9bc-ee7896d5a74f,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,50,50,g,50,g,EXACT,false,,2
+47614261-fbd9-4ba5-b3d4-145712671a83,6371fc06-eb0b-4547-b9bc-ee7896d5a74f,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+e247b9a5-d742-41db-9e86-8536e6b89a59,6487d1ab-110d-4a0a-8666-5919292ff64c,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,4,4,g,4,g,EXACT,false,,9
+0d358d74-fc12-466b-883e-4a82d93be4ac,680b2bf9-ed40-471c-8ba8-320911d6c81d,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,,,,,,UNKNOWN,true,,2
+334f0fda-86dd-4ac7-b205-ef05ef2cd59e,680b2bf9-ed40-471c-8ba8-320911d6c81d,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,1/3,0.3333,m,,,UNKNOWN,false,,5
+1e0e7e52-59d8-446b-a782-887b2762b8f3,6874918d-2e44-4e71-a2f9-5d21f78c55ae,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu trắng hạt,,,,,,UNKNOWN,true,,1
+b371d1a7-e12d-466a-a1dc-8a3b744127f0,6874918d-2e44-4e71-a2f9-5d21f78c55ae,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,12
+c3492bb1-1eea-44e6-a4fa-c66a318f6e5e,6874918d-2e44-4e71-a2f9-5d21f78c55ae,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1,1,trái,,,UNKNOWN,false,,13
+def34c4a-6026-4bf1-af0d-e334a535e1a0,6874918d-2e44-4e71-a2f9-5d21f78c55ae,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,cà chua,,,,,,UNKNOWN,true,,17
+f2d90f17-099a-4d5b-b921-85b87889e860,6874918d-2e44-4e71-a2f9-5d21f78c55ae,115a2153-c054-408b-a9cb-a5a1fe4e7996,Bánh mì,,,,,,UNKNOWN,true,,20
+bda0b526-3e04-45e9-9a21-33b560d274ab,6c94ea91-50c8-46b4-aebd-2b0999d4ae32,18c38f31-c92f-4545-85e4-5b886edfee6b,Nghêu tươi,1/2,0.5,kg,500,g,EXACT,false,,9
+cea4165b-245b-4bfd-b9af-e62109231f77,6c94ea91-50c8-46b4-aebd-2b0999d4ae32,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm búp,50,50,g,50,g,EXACT,false,,12
+f78816b0-cc48-4287-b1a5-d70b2caf78f3,6c94ea91-50c8-46b4-aebd-2b0999d4ae32,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực,100,100,g,100,g,EXACT,false,,14
+bb3fbea3-6d4d-43eb-a23b-2c8fed302cd8,6d0ac011-cb23-4aea-8bc1-14181fdc83aa,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,10
+2bce3c2a-e720-4502-8dac-66da8d34d37d,6d0c1e1d-ddd0-48c0-b381-c993c34910ec,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,80,80,g,80,g,EXACT,false,,2
+06941ac3-360a-45b2-a6fa-03bcd37e2394,6d46347e-0ae1-40b2-90ca-20e6fbbd38f3,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo Nhật,,,,,,UNKNOWN,true,,1
+0704b189-f4da-4ce6-995c-0611b715ac82,6d46347e-0ae1-40b2-90ca-20e6fbbd38f3,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu đen,1,1,M,,,UNKNOWN,false,,3
+3b5aedbc-3910-44a2-a7f7-15e013782df7,6d46347e-0ae1-40b2-90ca-20e6fbbd38f3,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,,,,,,UNKNOWN,true,,6
+2728268f-709f-480a-afde-c5d3f7c09260,6e4f82d8-860b-44b3-82e9-e2ef9346828a,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,5
+2e7b7897-0a2f-4995-be29-4e5261088bbf,6e4f82d8-860b-44b3-82e9-e2ef9346828a,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,,,,,,UNKNOWN,true,,7
+8ff9acb4-95c7-441b-8c37-aeea35ca901a,6e4f82d8-860b-44b3-82e9-e2ef9346828a,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,9
+e803ced7-737d-44b3-bcb8-22281c4a3db3,6e4f82d8-860b-44b3-82e9-e2ef9346828a,14566361-fcba-4853-b0b1-51720e85241e,Ớt trái khô,10,10,g,10,g,EXACT,false,,13
+0bd1f5fa-7dc6-436f-ada2-9cd97e78ef62,73e65983-f19e-414e-864b-0d3728adf969,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực nang làm sạch,600,600,g,600,g,EXACT,false,,1
+2c81f5c4-9bfc-4b75-a76a-33db3be067d0,73e65983-f19e-414e-864b-0d3728adf969,93ded6ac-a453-44e3-9176-1f502e8b64f2,rau muống,,,,,,UNKNOWN,true,,3
+5199ddda-0b93-4b7d-9ab5-aeb88754eedb,73e65983-f19e-414e-864b-0d3728adf969,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,6
+542b554a-3e85-4e24-95f2-155b34881738,73e65983-f19e-414e-864b-0d3728adf969,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+f77b8075-8586-4b7b-a2e4-b0a3da3f1f39,73e65983-f19e-414e-864b-0d3728adf969,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1,1,trái,,,UNKNOWN,false,,21
+1af9ca9a-514c-49bc-98d6-c0a2a42b4773,745e1b9f-ecbd-43b9-8dbb-612923f55f95,1e8dd959-81d8-4ace-81e1-9394a6291f79,Lá chúc,10,10,lá,,,UNKNOWN,false,,1
+9ecc3283-693f-48df-8112-1cd3b8e04dcc,745e1b9f-ecbd-43b9-8dbb-612923f55f95,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,6
+3a7c34fc-a95e-40d6-a553-23954bf31b97,75735bd5-143a-4474-a235-d1438480d68d,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,4
+3cc0d7b9-35c0-4ae6-bced-f9e3ee191d9a,75735bd5-143a-4474-a235-d1438480d68d,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,5
+55319570-01a9-44aa-8e7f-b8ea69e07676,75735bd5-143a-4474-a235-d1438480d68d,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,7
+5dd88d43-bfd1-4aca-afec-b3c954147ee9,75735bd5-143a-4474-a235-d1438480d68d,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,2,2,chén,400,ml,ESTIMATED,false,,8
+20447b12-589e-4e5b-b56a-5a71a6490c33,75879dff-b4c9-4817-8752-11a64ffcc1aa,21e07a1e-93d6-4d44-8298-cd41775068c5,Sữa đặc,20,20,g,,,UNKNOWN,false,,1
+4feb6019-a430-4ec7-8f03-24e81c9b8cba,75879dff-b4c9-4817-8752-11a64ffcc1aa,22b0f994-c689-426a-878a-6c05f036ddd7,Bột mì,40,40,g,40,g,EXACT,false,,3
+adbceef1-816a-45f0-92ba-5392acf795ee,75879dff-b4c9-4817-8752-11a64ffcc1aa,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,5
+04ce8b95-b1ec-4cc6-9766-9659499958e7,768225c9-70d5-4cd5-9414-6452d2bf2876,0c0c4163-e992-4c16-97c9-40078f35db61,"Ớt sợi, gừng sợi, ngò rí",,,,,,UNKNOWN,true,,1
+3b5644bf-edb0-4fed-917c-9dad38db4d78,768225c9-70d5-4cd5-9414-6452d2bf2876,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,2,2,trái,,,UNKNOWN,false,,2
+61337e3d-0f0a-48bb-871c-fb3c39985e0d,768225c9-70d5-4cd5-9414-6452d2bf2876,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,4
+70162d77-8a0d-49db-978c-16aa8c195e3a,768225c9-70d5-4cd5-9414-6452d2bf2876,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo,,,,,,UNKNOWN,true,,6
+e32fd77a-7f90-44de-b47c-658c9587c923,768225c9-70d5-4cd5-9414-6452d2bf2876,10373012-1cc6-405a-be26-8dc7a087c99b,xốt cà chua,,,,,,UNKNOWN,true,,12
+e624ff43-ed05-4321-a58a-1f8a75e122d0,768225c9-70d5-4cd5-9414-6452d2bf2876,2435dd23-a044-4f9c-b193-404b9638ac32,Cánh gà,500,500,g,500,g,EXACT,false,,13
+1b15bc1f-bdbc-492d-a167-fda8f479a190,769d65df-d30f-4d14-94ab-8a66c15ec7b3,1e8dd959-81d8-4ace-81e1-9394a6291f79,Lá chúc nguyên lá,2,2,lá,,,UNKNOWN,false,step_1,2
+400e4e84-d3cd-4e28-a248-4c1869f81028,769d65df-d30f-4d14-94ab-8a66c15ec7b3,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,6
+6ff5472b-8129-416b-b0e6-3ad2d81fbebb,769d65df-d30f-4d14-94ab-8a66c15ec7b3,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu đen,,,,,,UNKNOWN,true,,12
+a9063929-93d7-4d24-ba17-8dc114cc5ec6,769d65df-d30f-4d14-94ab-8a66c15ec7b3,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,,,,,,UNKNOWN,true,,17
+ab11a991-25ff-470f-8a75-f052f0324cf2,769d65df-d30f-4d14-94ab-8a66c15ec7b3,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,18
+aba1bccb-704a-47c9-a897-8ef7e2f9ba7c,769d65df-d30f-4d14-94ab-8a66c15ec7b3,1e8dd959-81d8-4ace-81e1-9394a6291f79,Lá chúc cắt sợi nhuyễn,1,1,M,,,UNKNOWN,false,step_2,19
+b851c7b1-2761-456c-883a-a373223d287e,769d65df-d30f-4d14-94ab-8a66c15ec7b3,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước tắc,2,2,M,30,ml,ESTIMATED,false,,21
+e949fab4-6fe1-404b-800d-1b40c91f22e8,769d65df-d30f-4d14-94ab-8a66c15ec7b3,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,cà rốt muối xổi,,,,,,UNKNOWN,true,,25
+3059f94e-7f8b-4bc1-8e39-015f6625981a,7ac6c23a-9e1f-4119-adfc-da0619b86e4f,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt Cắt nhỏ,1,1,M,,,UNKNOWN,false,,3
+69471c1d-b7c9-4c52-afc0-6b6c3904eccc,7ac6c23a-9e1f-4119-adfc-da0619b86e4f,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng luộc,40,40,g,40,g,EXACT,false,,6
+7f5b30a9-0fdc-4e86-82e5-e034d4c086fd,7ac6c23a-9e1f-4119-adfc-da0619b86e4f,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,9
+8027b924-44b2-484d-b341-c227f707fc4d,7ac6c23a-9e1f-4119-adfc-da0619b86e4f,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,10
+64c7eeca-3b4d-49bd-a71a-29a8ac10efcb,7adef6cc-0d8f-42fe-b45c-c765a0340ecf,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng,50,50,g,50,g,EXACT,false,,5
+a47fa35b-b60e-4ab8-8bd7-7fbdcd28c5ab,7adef6cc-0d8f-42fe-b45c-c765a0340ecf,1b048369-1673-4ba2-84b7-2ca5f54425b4,bột ngọt,,,,,,UNKNOWN,true,,7
+f1952431-6514-417b-abf1-5ff3b8473993,7adef6cc-0d8f-42fe-b45c-c765a0340ecf,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,200,200,g,200,g,EXACT,false,,14
+4312097c-c1d0-4aba-bca6-36583af2b332,7c7b12d2-2b29-4949-8d95-c92a46773650,0294d36d-7a00-4e79-be05-f26428c871a3,húng quế,,,,,,UNKNOWN,true,,5
+61453d89-19a9-440c-be2b-7bd2fc7cd70b,7c7b12d2-2b29-4949-8d95-c92a46773650,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,6
+d887d502-54bb-49b2-8a0c-174db81d5e7e,7c7b12d2-2b29-4949-8d95-c92a46773650,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm búp,100,100,g,100,g,EXACT,false,,17
+f1a9ca08-4816-45ba-84f9-5f60a72f6c87,7c7b12d2-2b29-4949-8d95-c92a46773650,22cd2a6a-5e4c-4972-8e9e-24299ff25d68,Cá thác lác,300,300,g,300,g,EXACT,false,,19
+3c9f46a6-8cba-419c-a271-394056214256,80fab012-3288-49e0-b617-f2053e36b730,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+6060ea5b-6072-4842-8090-6b48b83fac31,80fab012-3288-49e0-b617-f2053e36b730,112e615a-e8ec-4dc4-87a4-40486559fb52,"Hành phi, đậu phộng, tương xí muội",,,,,,UNKNOWN,true,,6
+0feab0c5-1d85-4661-9bcb-b886758b605f,83c1db80-2f40-498e-9a7f-327c15b74a06,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo,,,,,,UNKNOWN,true,,1
+641f5d18-6fad-4aca-b38a-6d9d4e7a12e3,83c1db80-2f40-498e-9a7f-327c15b74a06,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,4
+73bcc620-583b-4da0-a360-500d2164e4ca,83c1db80-2f40-498e-9a7f-327c15b74a06,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,5
+2564e55b-dd37-43c2-b5da-7f0aa5b69975,8441f9cb-fa8b-4849-a5ce-28b4edff1e45,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,4
+71b832aa-43e6-4fbe-9a95-c84f9ecf27bb,8441f9cb-fa8b-4849-a5ce-28b4edff1e45,132802e9-26db-4f57-8984-53c0007165b8,Cọng ngò rí,1,1,M,,,UNKNOWN,false,,11
+4c745e81-957d-4a85-836d-a814536e0758,84d83768-06e1-4f9c-b4f5-79f139d42c67,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi nâu,100,100,g,100,g,EXACT,false,,3
+64fe4ad5-fc22-4e98-a83d-509a32464c34,85e45fde-7f79-4546-8dbf-ad3988b8af97,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1,1,trái,,,UNKNOWN,false,,4
+93de2f34-c38a-419d-9e74-0afe5c348b74,85e45fde-7f79-4546-8dbf-ad3988b8af97,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,50,50,g,50,g,EXACT,false,,7
+cdd74db1-3f89-4379-8086-4f68c4b08fd5,85e45fde-7f79-4546-8dbf-ad3988b8af97,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,11
+6326dc19-52e8-4c15-998c-caec9e6c9bd6,88414bbd-623a-4ddc-91d6-b262ef5cf490,1fce6aa6-b00b-477c-bbf7-65cf00089d16,Đùi gà góc tư,1,1,cái,,,UNKNOWN,false,,3
+730d453e-0df9-405c-8415-a36ea7674779,88414bbd-623a-4ddc-91d6-b262ef5cf490,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,40,40,g,40,g,EXACT,false,,4
+8f93f20d-698f-40ad-a2bb-0a81a17484c0,88414bbd-623a-4ddc-91d6-b262ef5cf490,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,6
+ef53cf78-69f9-4310-8cae-a903f3ddd341,88414bbd-623a-4ddc-91d6-b262ef5cf490,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,14
+45a4a6ad-ebb4-4890-be5f-c7bd6fa15353,8921d091-bee5-4529-a2aa-1a3a94046c12,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+72a11f2d-511a-4703-ad73-a1f55e0841d7,8921d091-bee5-4529-a2aa-1a3a94046c12,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,100,100,g,100,g,EXACT,false,,6
+802cac5c-3785-428c-8701-f107ce7942a8,8921d091-bee5-4529-a2aa-1a3a94046c12,21ac8376-bcc6-4a94-b56e-ec79c3e457cc,Nấm linh chi,50,50,g,50,g,EXACT,false,,7
+855d84bd-1711-4eec-8433-6ea4d65b902c,894c6ec7-f634-4225-9d24-61c542a4be60,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,10
+92be1555-720b-49ec-9d37-641275d7aaa9,894c6ec7-f634-4225-9d24-61c542a4be60,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,50,50,g,50,g,EXACT,false,,12
+e1a19185-ddd7-42be-8c85-feda432c34b8,894c6ec7-f634-4225-9d24-61c542a4be60,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,15
+35e78125-516c-4745-a188-b87a3196e731,8998791e-3bd1-445a-8e5d-c0a421cd6b9a,1b048369-1673-4ba2-84b7-2ca5f54425b4,bột ngọt,,,,,,UNKNOWN,true,,2
+f9ba2f2f-cf0b-40a9-af97-a7b37e5d6129,8998791e-3bd1-445a-8e5d-c0a421cd6b9a,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu xay,,,,,,UNKNOWN,true,,18
+33f75251-4dfb-408e-9d7b-ca6f3b976d3e,8b1c42d7-d42a-48d5-8dff-5458e766835d,09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,,,,,,UNKNOWN,true,,5
+8f43cb83-da46-462a-9fcd-5c65f53eca1e,8b1c42d7-d42a-48d5-8dff-5458e766835d,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,6
+025413a7-ab7d-4bbb-99ed-be615552150a,8c902130-7913-4899-a4d7-ccb86676e1c0,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,1
+4c1c785b-02f1-48b4-8439-17c716a4b0d4,8c902130-7913-4899-a4d7-ccb86676e1c0,160db501-7a64-4435-91d9-4f2c97a45772,rau răm,,,,,,UNKNOWN,true,,3
+67761790-b01e-44bd-b614-5dcac2f7d7b9,8c902130-7913-4899-a4d7-ccb86676e1c0,93ded6ac-a453-44e3-9176-1f502e8b64f2,rau muống bào,,,,,,UNKNOWN,true,,4
+8bceffb2-ee71-40b1-8310-aacff3ec3fe3,8c902130-7913-4899-a4d7-ccb86676e1c0,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+e653130c-7b79-4b0c-9333-4554ad3fcf82,8c902130-7913-4899-a4d7-ccb86676e1c0,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,13
+fe45bf80-9716-4fba-8d45-28afe01bc4d7,8ce41c43-f1e6-4790-983a-f0ec692a929e,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,13
+17aba818-14b3-4569-867b-402c1f5aa588,91ec21b6-8b3c-4729-be39-f6b04721f7ab,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,3
+909afe2f-9689-48e3-b733-9e1ff8989199,91ec21b6-8b3c-4729-be39-f6b04721f7ab,160db501-7a64-4435-91d9-4f2c97a45772,rau răm,,,,,,UNKNOWN,true,,8
+a50790d8-b030-496a-bbfb-faffbec36343,91ec21b6-8b3c-4729-be39-f6b04721f7ab,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,30,30,g,30,g,EXACT,false,,9
+d415874a-6e6c-4b67-8949-787f20d647d1,91ec21b6-8b3c-4729-be39-f6b04721f7ab,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,12
+d42a8990-7a3b-4bcf-a746-648dd1384642,91ec21b6-8b3c-4729-be39-f6b04721f7ab,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,13
+00b510d6-3d28-4ce1-a1ab-ea15ffd04ce7,936e2fa6-2f70-43a0-9c07-b54b3d5c044a,0012fa7d-2e61-490e-8424-ddf2ea8eed61,"Tiêu, dầu ăn",,,,,,UNKNOWN,true,,1
+4656fa18-2802-460c-a659-aadfff94da65,98c2dbc0-e3d7-4185-935f-7a938c2b0242,01ccade8-b41e-47aa-a303-6e0e550bc9ef,đậu phông rang,,,,,,UNKNOWN,true,,4
+e338a2de-af4c-4d2e-9dd8-fa9b44ba2004,98c2dbc0-e3d7-4185-935f-7a938c2b0242,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,15
+50ed68a8-f669-4ecf-afa8-6012192c5a30,9a195f61-3634-432d-9a72-b805d1a5de93,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,2
+6a985d8b-64dd-404a-81c3-c2f10a3258c7,9a195f61-3634-432d-9a72-b805d1a5de93,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,7
+bc24b5fd-d34a-47f1-9c78-dd04f64d44a9,9a195f61-3634-432d-9a72-b805d1a5de93,22cd2a6a-5e4c-4972-8e9e-24299ff25d68,Cá thác lác,50,50,g,50,g,EXACT,false,,10
+c1560319-fc9c-4fc5-ae3c-89b9c06cf087,9a195f61-3634-432d-9a72-b805d1a5de93,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,11
+fd1fd4b8-05d5-4165-bdc8-7222e420d0f4,9a195f61-3634-432d-9a72-b805d1a5de93,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,14
+051a6f96-d123-4c18-b936-590a15972165,9a20141e-2bf1-43c5-b7cc-ce0b260ffd86,112e615a-e8ec-4dc4-87a4-40486559fb52,hành phi,,,,,,UNKNOWN,true,,1
+54eb5c06-e858-4495-8d98-be441c98c63f,9a20141e-2bf1-43c5-b7cc-ce0b260ffd86,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,5
+574520dc-1d4e-4706-85b9-e410af3606d1,9a20141e-2bf1-43c5-b7cc-ce0b260ffd86,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1,1,củ,,,UNKNOWN,false,,6
+8421c04d-ad9e-47b4-9985-cad38d5bed32,9a20141e-2bf1-43c5-b7cc-ce0b260ffd86,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực khô,20,20,g,20,g,EXACT,false,,9
+a695ef30-9213-492c-aa74-3d0738d57846,9a20141e-2bf1-43c5-b7cc-ce0b260ffd86,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,15
+e14bb135-257c-4344-98b8-e749e7889830,9a20141e-2bf1-43c5-b7cc-ce0b260ffd86,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,19
+196ed862-666c-4940-8874-d63a53139bb5,9a9e980c-3c0e-4ddd-9e9a-c3526bc722c5,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,2
+a5a1cd86-5485-4082-a623-cbf07da56d9b,9a9e980c-3c0e-4ddd-9e9a-c3526bc722c5,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1,1,trái,,,UNKNOWN,false,,13
+1a64b89a-d85d-46ac-bf3b-daa5ebf813d2,9b763515-26b6-4c72-984d-8f2bf56e6d6e,0eff8633-cff5-4b48-8ada-7c1904f3e730,Bí đỏ hạt đậu,300,300,g,300,g,EXACT,false,,1
+3699878b-4ad5-4582-b007-dc066e74f10e,9b763515-26b6-4c72-984d-8f2bf56e6d6e,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt baby,50,50,g,50,g,EXACT,false,,4
+4a98b345-e1fd-475e-b63a-2b0dca1bad7d,9b763515-26b6-4c72-984d-8f2bf56e6d6e,254fd684-a8c7-458e-aaae-9cf26f49e151,Tỏi tép,50,50,g,50,g,EXACT,false,,8
+8dc5cbd8-e705-425e-a4ca-edfc460c3cf3,9b763515-26b6-4c72-984d-8f2bf56e6d6e,1fe41b50-2241-492d-92fc-6e352d015538,Gốc hành lá,10,10,g,10,g,EXACT,false,,12
+2a572f24-f529-42ee-a60d-7c57fc99c59d,9bfcaf94-d1e8-4f8d-baa4-ac997061f927,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+5f03cdf4-cdca-4093-bbfb-16a03cb38312,9bfcaf94-d1e8-4f8d-baa4-ac997061f927,0f4dce04-bd2b-4890-b6b8-7eb66511949e,lá oregano khô,,,,,,UNKNOWN,true,,10
+ab03296d-5398-4a35-95c2-bf24e50cda1e,9bfcaf94-d1e8-4f8d-baa4-ac997061f927,0ab6105d-56c3-4e7d-a71c-331c7c10ec95,"Rau xà lách, đồ chua",,,,,,UNKNOWN,true,,15
+670cf8ec-b813-4b24-b6eb-a8d771a9de74,9c6b93ff-d8a7-439d-9539-5a573e71b267,1470b0d8-4b08-4521-b01e-432cb5c0b12f,Cải thìa,150,150,g,150,g,EXACT,false,,6
+6ca0c9c7-166f-4f66-9daa-2231db8828d4,9c6b93ff-d8a7-439d-9539-5a573e71b267,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,7
+d5e5ad75-0d3a-4fb6-b92c-ae3bd16975fd,9c6b93ff-d8a7-439d-9539-5a573e71b267,1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực,,,,,,UNKNOWN,true,,11
+fb27f9e7-af15-4092-b7b5-33a1c5f5fe79,9c6b93ff-d8a7-439d-9539-5a573e71b267,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,13
+0bca6540-68d8-44d1-a185-5aa9277c07f3,9c94fea5-7d27-41cf-8abd-85a8b6f0f014,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,1
+19e4b74d-9a38-4c84-be97-fa7b80076fe5,9c94fea5-7d27-41cf-8abd-85a8b6f0f014,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm ớt cắt lát,,,,,,UNKNOWN,true,variant_2,4
+2a611894-3184-406c-a1f0-4bc3a281b7ea,9c94fea5-7d27-41cf-8abd-85a8b6f0f014,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,100,100,g,100,g,EXACT,false,,6
+60e32c28-d39d-4b16-b910-021c75e822dc,9c94fea5-7d27-41cf-8abd-85a8b6f0f014,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,12,12,trái,,,UNKNOWN,false,,10
+bcc18500-111f-4e99-a2f6-1b76c6823148,9e12a834-4ea2-419d-9be7-fc1113d1ba83,2019df76-b86f-485d-9b15-926d11a0d65d,Bí đao,1,1,trái,,,UNKNOWN,false,,3
+0bd5d963-eba8-4fe4-a688-52a73ffbdd7c,9e5517af-aafa-46b3-a7bb-a347cce8d40f,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,1
+0d31e541-b2f1-461d-a7e7-36bac8bd020a,9e5517af-aafa-46b3-a7bb-a347cce8d40f,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang,1,1,m,,,UNKNOWN,false,,2
+18ebaf6e-4d14-4570-8aef-ed1c3de114c3,9e5517af-aafa-46b3-a7bb-a347cce8d40f,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+7cfb42f1-eaa8-4b23-8cf5-20384b12e8f7,9e5517af-aafa-46b3-a7bb-a347cce8d40f,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,150,150,g,150,g,EXACT,false,,10
+0194aa8b-6e0a-4886-a7d9-454adc963196,9f17fc97-68fb-4831-833c-6905924f688d,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,1
+1cc954e6-61b8-4b01-8e7a-bf79ad4bf70c,9f17fc97-68fb-4831-833c-6905924f688d,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1/2,0.5,chén,100,ml,ESTIMATED,false,,2
+1003ef75-475f-473b-9909-0b6e7effee0b,9f661c37-8825-4bd5-8798-a2c308124e47,08b3fa38-a6b6-4cf6-91ce-cd4fd52011f7,Xốt Mayonnaise Vị Ngọt Dịu,,,,,,UNKNOWN,true,,1
+9fad269e-a9c9-4eeb-a442-853ae9986edf,9f661c37-8825-4bd5-8798-a2c308124e47,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1/3,0.3333,củ,,,UNKNOWN,false,,5
+26c3232f-5322-4e1b-9eea-da329e5fafc5,a0615cca-fa13-4d88-9ca0-4bfa43b72569,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu xay,1/2,0.5,m,,,UNKNOWN,false,,2
+4038a87e-bf94-4af3-a32e-860417fdefa7,a0615cca-fa13-4d88-9ca0-4bfa43b72569,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,30,30,g,30,g,EXACT,false,,3
+93be606e-a7ad-451d-9806-7592a9d41c90,a0615cca-fa13-4d88-9ca0-4bfa43b72569,1b048369-1673-4ba2-84b7-2ca5f54425b4,bột ngọt,,,,,,UNKNOWN,true,,9
+d59be03a-7083-4222-b4a1-516019036dc3,a0615cca-fa13-4d88-9ca0-4bfa43b72569,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,12
+a830cbd1-1dd2-42e6-8d92-47425866776c,a402ebfd-377a-4372-85bd-f7fb2ee5769a,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,9
+bbd7e7ad-6f7e-454a-84e9-e5a0380cbd24,a402ebfd-377a-4372-85bd-f7fb2ee5769a,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,2,2,trái,,,UNKNOWN,false,,10
+0014a936-255c-4387-9e3b-6f7324b4cf6f,a4cf1e2d-da0b-4946-ad74-19a04cf50f7d,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+0714205e-a66c-49e7-be7c-c25ea040f50a,a4cf1e2d-da0b-4946-ad74-19a04cf50f7d,190b57f1-d917-41e5-b08f-714f21f1e072,Nấm đùi gà,150,150,g,150,g,EXACT,false,,3
+2036ca36-130f-4076-b097-15551c7a4f82,a4cf1e2d-da0b-4946-ad74-19a04cf50f7d,09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm đông cô (đã luộc),,,,,,UNKNOWN,true,,7
+504a6a60-e423-450a-975b-2c7ef7b39e86,a4cf1e2d-da0b-4946-ad74-19a04cf50f7d,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu đen,,,,,,UNKNOWN,true,,11
+979bdfd0-c7cd-4b52-84eb-4b2dad941ac4,a4cf1e2d-da0b-4946-ad74-19a04cf50f7d,0dee5156-7c5d-4d5b-9d8b-19015a47fbeb,Hạt sen,30,30,g,30,g,EXACT,false,,14
+9b21db66-c042-479f-b21e-aedd5d9bb194,a4cf1e2d-da0b-4946-ad74-19a04cf50f7d,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,30,30,g,30,g,EXACT,false,,15
+82966bc5-85e3-4143-a3d4-9656646b8eec,a7ce965c-c91c-443f-a553-0505e69ee358,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,6
+f6178c88-ca46-4e56-a53d-2dea495151dc,a7ce965c-c91c-443f-a553-0505e69ee358,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,2,2,quả,,,UNKNOWN,false,,14
+000cb658-92b0-4232-bdd3-2aaa3446464c,af90c9aa-a4bc-40ab-98dc-98c86344da43,1c56e380-ff79-412d-8bc0-a16bdd6d5870,Nếp Bắc,1,1,kg,1000,g,EXACT,false,,1
+5ddd609f-3f95-412e-9418-918806184336,af90c9aa-a4bc-40ab-98dc-98c86344da43,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh chanh,,,,,,UNKNOWN,true,,6
+70f0d235-59c3-4e4a-851e-9f349cbf8e1b,af90c9aa-a4bc-40ab-98dc-98c86344da43,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,variant_2,8
+fea3cc9b-7c7b-4aa8-a4e0-a8ab063c0f1e,af90c9aa-a4bc-40ab-98dc-98c86344da43,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,14
+3c9eb4f0-52a6-4d32-adeb-41ecf864356f,b2da7be2-0b49-4f69-9f83-be3f35865c89,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,1/2,0.5,m,,,UNKNOWN,false,,5
+581c8082-e84d-48f4-90c3-984adee92df5,b2da7be2-0b49-4f69-9f83-be3f35865c89,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,1,1,M,15,ml,ESTIMATED,false,,6
+6376a39e-7d22-41e5-a4d3-b5ad4491c714,b2da7be2-0b49-4f69-9f83-be3f35865c89,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,,,,,,UNKNOWN,true,,7
+6af8bac6-747d-4634-b8af-5cb1484f6922,b3018707-7231-40ba-af2b-fa89333d8f17,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,6
+36e273a7-5d5e-46e8-9e66-7451af3aade5,b3f4eb3f-b2de-44ff-8745-315bba99bbe4,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,50,50,g,50,g,EXACT,false,,3
+d956012d-8ce4-4655-8ec8-7151fbeb2f4f,b3f4eb3f-b2de-44ff-8745-315bba99bbe4,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,10
+961ad022-87de-4923-baee-2640aa5bbcb1,b494cbd0-b97c-48cf-b971-1e3c5f880db9,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo. Cơm trắng,,,,,,UNKNOWN,true,,7
+ac655683-f3fc-4d81-b4b1-1cca0c0f15ee,b494cbd0-b97c-48cf-b971-1e3c5f880db9,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,9
+d64d2872-b0dc-4009-86a9-10a5d3576249,b494cbd0-b97c-48cf-b971-1e3c5f880db9,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,400,400,g,400,g,EXACT,false,,10
+a4ef5d89-3257-47f8-8c7c-9f03aea50aaa,b5acc9ef-2317-43ea-be18-98275108b60b,0012fa7d-2e61-490e-8424-ddf2ea8eed61,"Tiêu, đường",,,,,,UNKNOWN,true,,7
+c32ecea9-4bbd-4131-9868-172daa586ec7,b5acc9ef-2317-43ea-be18-98275108b60b,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua nhỏ,,,,,,UNKNOWN,true,,9
+1ab8c0b6-2ce4-476c-a38e-a6daf12b1c5b,b5e7473b-f604-488a-9d6d-476bc8ee6f47,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,2
+55af9f8f-75c6-4258-a9d4-9bfd53c63b0c,b5e7473b-f604-488a-9d6d-476bc8ee6f47,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,100,100,g,100,g,EXACT,false,,5
+8c6eda2d-fccb-4a24-9dca-5d530ecb7832,b5e7473b-f604-488a-9d6d-476bc8ee6f47,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,2,2,quả,,,UNKNOWN,false,,9
+436e5307-418f-4337-a1d8-81b80cd912ae,b8b29639-03dc-42fb-bd0f-0f4bfa2c8427,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,100,100,g,100,g,EXACT,false,,2
+b41f1a7e-4c13-4f8b-9ce5-b04f29617711,b8b29639-03dc-42fb-bd0f-0f4bfa2c8427,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,100,100,g,100,g,EXACT,false,,8
+fefe159e-97f3-4638-be6e-ae6506840145,b8b29639-03dc-42fb-bd0f-0f4bfa2c8427,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,9
+1c001001-48b5-4886-a0bc-06257ea9c7e0,b9e2e18f-37cc-4155-8b7b-115b7ef52ce2,190b57f1-d917-41e5-b08f-714f21f1e072,Nấm đùi gà,50,50,g,50,g,EXACT,false,,2
+43dd31ee-ce62-4c1e-9762-817e456f6fe5,b9e2e18f-37cc-4155-8b7b-115b7ef52ce2,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,50,50,g,50,g,EXACT,false,,8
+447c091f-7452-49b6-84b5-1681d47cb1e8,b9e2e18f-37cc-4155-8b7b-115b7ef52ce2,22cd2a6a-5e4c-4972-8e9e-24299ff25d68,Cá thác lác,350,350,g,350,g,EXACT,false,,9
+d1acf5f6-8370-4f20-a7a6-acfb7bd03f12,b9e2e18f-37cc-4155-8b7b-115b7ef52ce2,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,1,1,M,15,ml,ESTIMATED,false,,14
+e8d86e30-a4b6-4538-b6f7-0b43efcd737a,b9e2e18f-37cc-4155-8b7b-115b7ef52ce2,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,15
+898c28e0-3642-4a75-a79b-6df76245b665,ba0344ce-2fc8-40da-8ab7-cae58a91024d,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,300,300,g,300,g,EXACT,false,,4
+18b183f9-5785-4de6-9d0b-da1c430f93d7,ba0db5bf-a93f-4f5a-8644-9fd3a0649ade,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,200,200,g,200,g,EXACT,false,,3
+b2ac489a-f39f-429f-8d2c-9bb58e7ae341,ba0db5bf-a93f-4f5a-8644-9fd3a0649ade,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,10
+354dcea9-a65f-4143-a5a7-046c98ce2dd7,bdf634fa-866e-49c5-aba9-291987abde00,0012fa7d-2e61-490e-8424-ddf2ea8eed61,"Tiêu, nước mắm, dầu ăn",,,,,,UNKNOWN,true,,5
+e9c57313-b9fc-47a1-b514-19d2f3f48179,bdf634fa-866e-49c5-aba9-291987abde00,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1/2,0.5,củ,,,UNKNOWN,false,,7
+9d67d3de-6563-4633-9fec-0eccb438af6c,bdf9fda3-2379-4b05-93d9-03084592af07,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,100,100,g,100,g,EXACT,false,,3
+a137a53b-52aa-42d2-9307-f895ab582f19,bdf9fda3-2379-4b05-93d9-03084592af07,160db501-7a64-4435-91d9-4f2c97a45772,"Rau răm, hành phi, mè rang",,,,,,UNKNOWN,true,,4
+b60b76fc-dde9-43e6-9428-5a4134714e22,bdf9fda3-2379-4b05-93d9-03084592af07,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,5
+212a7386-fe67-400a-9cd2-6bdb34195065,bf27db4c-1e3b-49be-969d-6d52366de550,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,20,20,g,20,g,EXACT,false,,5
+8b08a61b-e862-4e4d-ade2-a4c3764ea6da,bf27db4c-1e3b-49be-969d-6d52366de550,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,1,1,g,1,g,EXACT,false,,11
+6b87b1a8-cee7-415e-b334-b9bd44f56443,bf7429e9-a319-48df-90e8-f107ea96ef22,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+8057fcba-ebb7-4d97-967b-4d7f879d9935,bf7429e9-a319-48df-90e8-f107ea96ef22,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,1/4,0.25,m,,,UNKNOWN,false,,10
+d729b38c-0f4f-497a-b81a-2e0cf0aea2f5,bf7429e9-a319-48df-90e8-f107ea96ef22,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,13
+0db31df5-b742-4881-ade2-db0a41494e4d,bfd658bd-80a3-46c2-8171-8ce14dbd346f,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,2,2,quả,,,UNKNOWN,false,,3
+1c645e27-2f38-475f-a5b6-fe4f74a09d68,bfd658bd-80a3-46c2-8171-8ce14dbd346f,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,7
+246b194f-e07c-45ac-aae3-e5c3410e6294,bfd658bd-80a3-46c2-8171-8ce14dbd346f,93ded6ac-a453-44e3-9176-1f502e8b64f2,rau muống,,,,,,UNKNOWN,true,,9
+5da81bb4-0843-44b6-b1f4-d6e33e31671a,bfd658bd-80a3-46c2-8171-8ce14dbd346f,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,12
+8a507939-acde-4870-9114-6e6e14d376ec,bfd658bd-80a3-46c2-8171-8ce14dbd346f,027e3278-62d1-4354-ba92-6670ba278b88,Cá kèo,500,500,g,500,g,EXACT,false,,15
+8d08599b-7b43-4378-b739-f7233c34c0e3,bfd658bd-80a3-46c2-8171-8ce14dbd346f,0294d36d-7a00-4e79-be05-f26428c871a3,húng quế,,,,,,UNKNOWN,true,,17
+15f94160-87f2-4434-94b1-86d90ed584db,c134dc87-e24e-47b0-abe6-d71acc3e4c77,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu xay,,,,,,UNKNOWN,true,,2
+72f9568e-babf-4b96-8034-6a3f8896e8b8,c134dc87-e24e-47b0-abe6-d71acc3e4c77,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,8
+a376e1e1-ef69-4ee9-b921-d22c11108d3a,c134dc87-e24e-47b0-abe6-d71acc3e4c77,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1,1,củ,,,UNKNOWN,false,,12
+c3d0f401-f836-4919-a45d-c957c8667ea7,c134dc87-e24e-47b0-abe6-d71acc3e4c77,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,13
+4aee8cee-9ae5-4973-8dfa-6d540793ce20,c1818841-c602-4c97-9396-2f9d43f75e8b,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,1/4,0.25,m,,,UNKNOWN,false,,5
+aca99fbe-54da-4d4b-bbf4-d1678d7e9f67,c1818841-c602-4c97-9396-2f9d43f75e8b,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,cà chua,,,,,,UNKNOWN,true,,12
+c18ff85c-189a-4130-92aa-aa47b0a1ab0f,c1818841-c602-4c97-9396-2f9d43f75e8b,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu hà lan,30,30,g,30,g,EXACT,false,,14
+e094fac4-8193-47f8-96ce-aaa8b6b9d4e8,c1818841-c602-4c97-9396-2f9d43f75e8b,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,1/3,0.3333,m,1.6665,ml,ESTIMATED,false,,18
+e1fbf609-a473-4c60-8118-e61b8eba44c8,c1818841-c602-4c97-9396-2f9d43f75e8b,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,,,,,,UNKNOWN,true,,19
+0a4c1aaa-00e0-4ccc-a589-90cc781505ad,c2be7182-fc00-4553-adf9-ba377e6c7068,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,2
+0fd6fd80-7c84-4ee4-ba72-39d5d89d48bf,c2be7182-fc00-4553-adf9-ba377e6c7068,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang gi,,,,,,UNKNOWN,true,,3
+5014dfa4-5c89-4bb7-9a05-4a99e5c90163,c2be7182-fc00-4553-adf9-ba377e6c7068,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,7
+c3aa735f-dbb3-4ea2-90b5-1716c2221a74,c2be7182-fc00-4553-adf9-ba377e6c7068,01ccade8-b41e-47aa-a303-6e0e550bc9ef,đậu phộng rang,,,,,,UNKNOWN,true,variant_2,15
+c5ab369f-be1b-4730-b933-da972be6fdce,c2be7182-fc00-4553-adf9-ba377e6c7068,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,16
+dbaca0d5-b3bf-471e-a9a6-1e966eae830c,c2be7182-fc00-4553-adf9-ba377e6c7068,23b9563b-9b97-485d-920c-aa6077ce4c28,dầu tỏi phi,,,,,,UNKNOWN,true,,19
+ee0e4ab6-779b-46c8-8e33-5fde1c737955,c2be7182-fc00-4553-adf9-ba377e6c7068,112e615a-e8ec-4dc4-87a4-40486559fb52,hành phi,,,,,,UNKNOWN,true,,20
+066384eb-7b0b-4a16-a0cd-c5636a4f850e,c367134f-48fd-4665-9a85-7f883962c616,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,1
+6dff7c14-985b-4acf-92ae-7e3d335eded7,c367134f-48fd-4665-9a85-7f883962c616,1ac53ee9-9cb6-488a-90f5-cd719c1c4206,rau muống/ cải bẹ xanh,,,,,,UNKNOWN,true,,6
+8541ee2e-8b7e-413f-8a22-bc0beb4b1951,c367134f-48fd-4665-9a85-7f883962c616,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,8
+ca68dd8a-690a-4c74-907c-5e162a2babd1,c367134f-48fd-4665-9a85-7f883962c616,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,500,500,ml,500,ml,EXACT,false,,13
+2f425d74-506c-4a48-b5db-22891056b3c1,c4878886-108c-4a9d-b988-09816c397165,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+05b10d0e-c282-4a43-a2ad-17600f68da08,c7bcfb39-c410-493e-98df-2ef9ab7326d7,23dbe71e-2d26-4516-a195-f41a21792c19,dưa leo,,,,,,UNKNOWN,true,,1
+216f0521-d426-4735-9a0a-212f21f758bf,c7bcfb39-c410-493e-98df-2ef9ab7326d7,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,cà rốt,,,,,,UNKNOWN,true,,4
+6c9b71fb-cea3-4d20-89be-f03e3f9c5544,c7bcfb39-c410-493e-98df-2ef9ab7326d7,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,11
+fdd8dc4d-9e51-4f8f-b871-6677fed78109,c7bcfb39-c410-493e-98df-2ef9ab7326d7,1345e5b5-4880-4810-b197-8301d05351fe,lá húng quế cắt rối,,,,,,UNKNOWN,true,,17
+fe397aea-d9c7-4564-b4c6-d664b9d80454,c7bcfb39-c410-493e-98df-2ef9ab7326d7,05e82793-dfa6-49ff-91d1-24fb08063143,Mỡ vịt,2,2,M,,,UNKNOWN,false,,18
+1e6ccba5-6774-44bc-b653-f02840b57fef,c856b087-fd39-4bf9-8bee-efbc42ad54b2,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt cắt hạt lựu,40,40,g,40,g,EXACT,false,,1
+52cf8087-89dc-4ed8-96b2-61b21c902298,c856b087-fd39-4bf9-8bee-efbc42ad54b2,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,2
+568e2baf-b72e-4334-87db-71503a2ae5b3,ca6fe441-8aef-415c-aea4-9793130fc5da,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,cà chua,,,,,,UNKNOWN,true,,2
+64559de1-7370-4451-860f-5da4be369621,ca6fe441-8aef-415c-aea4-9793130fc5da,0012fa7d-2e61-490e-8424-ddf2ea8eed61,"Tiêu, dầu ăn, rượu trắng",,,,,,UNKNOWN,true,,3
+d8c252df-5411-4c1a-8c1a-0e4cb81c1902,ca6fe441-8aef-415c-aea4-9793130fc5da,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,8
+eea4c298-0218-48db-86d2-b2f5c3defd74,ca6fe441-8aef-415c-aea4-9793130fc5da,10c0c640-56b3-4040-86d4-7331e9c6128f,Ốc hương,200,200,g,200,g,EXACT,false,,10
+fce537ad-9ec6-4ae0-a7ce-4a9f5f5d0a58,ca6fe441-8aef-415c-aea4-9793130fc5da,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,12
+45b7cbd5-80d8-4092-992f-7ad7fcc9c7ed,ccae2b71-adbe-4b67-a1d4-72384e84e3c2,13d25684-1451-4d27-9017-02e74f2ddb27,Ngò cắt khúc,,,,,,UNKNOWN,true,,3
+52e756e3-5c5b-413f-ae45-4732020242f9,ccae2b71-adbe-4b67-a1d4-72384e84e3c2,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,1,1,trái,,,UNKNOWN,false,,5
+6c1f9196-1755-400f-98aa-0de67b7faf2a,ccae2b71-adbe-4b67-a1d4-72384e84e3c2,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,6
+d8298914-a71f-4275-8b94-b2b94c8ff058,ccae2b71-adbe-4b67-a1d4-72384e84e3c2,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,1,1,trái,,,UNKNOWN,false,,14
+f3806b07-edd0-484c-8c42-153ddc6d3863,ccae2b71-adbe-4b67-a1d4-72384e84e3c2,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,16
+1ffe471d-57a4-4cc7-b94d-1d5fd9b89d91,ce0f2c53-7039-40be-8cfe-f382190492ea,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,4
+4fa9f3c0-b099-4819-af07-bff7b8c83841,ce0f2c53-7039-40be-8cfe-f382190492ea,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,6
+fd8c36f4-b32b-4a05-8b51-e0068a6e078b,ce0f2c53-7039-40be-8cfe-f382190492ea,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,21
+11edc396-f9b9-42c5-ab35-e1830c9e6100,cea928fc-7683-4f6b-a203-0e3b0964ca5c,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,1,1,m,5,ml,ESTIMATED,false,,1
+4d919b47-9329-49ff-b140-04d610bf241d,cea928fc-7683-4f6b-a203-0e3b0964ca5c,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+50109679-d3ac-452e-b3cc-bd11fb94687d,cea928fc-7683-4f6b-a203-0e3b0964ca5c,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,1,1,m,,,UNKNOWN,false,,8
+bf22ef71-1f64-4ddf-b13c-aea6571bfc82,cea928fc-7683-4f6b-a203-0e3b0964ca5c,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,14
+4bdef624-3161-497d-a4ef-56a39e07488d,d3e5545b-765f-4794-873d-c246cb491589,11d3b990-2a90-453a-aa84-b6ea3edbb290,Mắm ruốc,5,5,g,5,g,EXACT,false,,6
+822cb1fa-7a54-4e47-b27b-0f01d336cba5,d3e5545b-765f-4794-873d-c246cb491589,76f99d33-12ee-4505-9abc-56d2effe664a,Nước lọc,1 1/2,1.5,lít,1500,ml,EXACT,false,,7
+b4d747a8-2d9c-4d15-b204-84d8bfffba2e,d3e5545b-765f-4794-873d-c246cb491589,21ac8376-bcc6-4a94-b56e-ec79c3e457cc,Nấm linh chi,100,100,g,100,g,EXACT,false,,12
+d30c0e82-4ffa-4340-a312-ed48336e67ae,d3e5545b-765f-4794-873d-c246cb491589,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,13
+2842fe71-156a-4054-9e42-7c78e2f08d8f,d57993b0-a53f-41de-9c0d-34aabe1a5b1d,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,4
+5c612e9c-41db-4fcd-9567-dff345bb6b7d,d57993b0-a53f-41de-9c0d-34aabe1a5b1d,8520330c-9ad5-4580-a899-ef38b46ba7b4,Ba chỉ bò Úc,200,200,g,200,g,EXACT,false,,5
+6040934a-73bd-4519-b381-6d597a72c3a8,d8998b22-05ac-4fec-b794-28ce71005bb8,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,6
+7c9cbbd6-3e19-40ef-b3a0-e0752b075eb3,d8998b22-05ac-4fec-b794-28ce71005bb8,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,100,100,g,100,g,EXACT,false,,8
+c769f489-4d98-46d8-888a-cf59328f8cd3,d8998b22-05ac-4fec-b794-28ce71005bb8,02bcda5e-d670-4f22-9047-eddcaab5c488,Bóng bì lợn,40,40,g,40,g,EXACT,false,,10
+c943211a-2818-4d02-946a-83f8f8c47bfc,d8998b22-05ac-4fec-b794-28ce71005bb8,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,11
+5c47131b-c9a3-4f1c-8e2e-c71ab392ab74,d90b3d0b-4d2f-43ee-938c-322e9af74c9e,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm búp,150,150,g,150,g,EXACT,false,,4
+89b03498-1c0d-4a86-943b-441970953896,d90b3d0b-4d2f-43ee-938c-322e9af74c9e,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,5
+0b482688-17f8-4460-9f70-68ccc87d24cb,d958d5e2-ec19-4115-93cb-f1bdaa81e30b,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,2
+70285fa1-c712-498f-a43e-0bdbe0ad1ce3,d958d5e2-ec19-4115-93cb-f1bdaa81e30b,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,5
+aaa954ff-8fc6-4cf6-95f9-b660b0423aba,d958d5e2-ec19-4115-93cb-f1bdaa81e30b,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,1,1,trái,,,UNKNOWN,false,,9
+d6e9d533-425f-4ddd-8eec-fc4488f34044,d9c29cbd-480a-459b-8656-0486b9ee3d79,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,6
+7fd63924-dc80-4996-8bfc-ff49ec7e3cee,dc6d5fce-5ed9-47d4-bf72-94c1cde2cb1e,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+e051a87b-adb2-4c8e-9a99-5ca441a74a83,dc6d5fce-5ed9-47d4-bf72-94c1cde2cb1e,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,6
+04f55abf-aeb3-4539-8f91-85880198304a,dd1b1d4d-5b4c-4d87-a126-71e38b16b29c,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,1
+07c36445-58d2-4674-87f8-650a26515fcf,dd1b1d4d-5b4c-4d87-a126-71e38b16b29c,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,2
+21991b2c-c645-4314-89ae-01f2fd22ac1b,dd1b1d4d-5b4c-4d87-a126-71e38b16b29c,13d25684-1451-4d27-9017-02e74f2ddb27,Ngò om,2,2,cây,,,UNKNOWN,false,,5
+65f77cee-e98e-4d05-8f14-b2b759ed9cd7,dd1b1d4d-5b4c-4d87-a126-71e38b16b29c,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua lớn,,,,,,UNKNOWN,true,,7
+6861856e-ed81-41ae-9a88-b9beb16b75fb,dd1b1d4d-5b4c-4d87-a126-71e38b16b29c,1c689988-5929-4b20-9b07-d2f5d47c3e8b,Cá khoai tươi,250,250,g,250,g,EXACT,false,,8
+8294e7db-5137-4b20-9650-4ab880e56c36,dd1b1d4d-5b4c-4d87-a126-71e38b16b29c,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,11
+3d63662a-91d2-4fef-8c33-09a64e73738d,dd2569b2-e782-4ec6-9d75-54f9f4a6c89b,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt băm nhỏ,2,2,M,,,UNKNOWN,false,,4
+5669d66d-bf1d-4959-8090-4692781b2d08,dd2569b2-e782-4ec6-9d75-54f9f4a6c89b,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,5
+94d22df0-d12e-46cd-ad23-ae7f71ac6243,dd2569b2-e782-4ec6-9d75-54f9f4a6c89b,10effd13-fa16-4b9e-bb7f-0f7cba771064,dầu hào chay,,,,,,UNKNOWN,true,,12
+29e7e44c-70b7-4a91-87f2-88cd636c5d91,dde89158-3458-472f-ba04-3d60fe3812ed,160db501-7a64-4435-91d9-4f2c97a45772,Rau răm,50,50,g,50,g,EXACT,false,,4
+61ab357d-0175-4cf4-8486-3aca22de12b9,dde89158-3458-472f-ba04-3d60fe3812ed,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,6
+16fe1640-0878-4f49-a814-4950b9255be0,debb9549-0eda-47a2-bbae-c1bf86c722a5,1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,,,,,,UNKNOWN,true,,4
+32621213-334b-4bf4-ab84-bc7041dcc7ce,debb9549-0eda-47a2-bbae-c1bf86c722a5,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,6
+783d25ab-0bc5-4901-993f-d5197140428f,debb9549-0eda-47a2-bbae-c1bf86c722a5,01ccade8-b41e-47aa-a303-6e0e550bc9ef,đậu phộng rang giã bể,,,,,,UNKNOWN,true,,8
+9f4946c0-48d0-4292-ba10-3961fdd6144c,debb9549-0eda-47a2-bbae-c1bf86c722a5,160db501-7a64-4435-91d9-4f2c97a45772,Rau răm,,,,,,UNKNOWN,true,,12
+b9971926-373e-4f2c-a4fd-c1cc2511c14d,debb9549-0eda-47a2-bbae-c1bf86c722a5,1cec7159-6034-426e-87ca-9fc0d58c77a7,Bạch tuộc baby,8,8,con,,,UNKNOWN,false,,15
+d59326c2-89f2-4fc6-9a52-b437fbf5541f,debb9549-0eda-47a2-bbae-c1bf86c722a5,10600542-7e57-4e37-9315-19ed5db98e73,mỡ hành,,,,,,UNKNOWN,true,,17
+3bf4e821-7e01-40c7-95d9-9ebbc5c73cf1,df3fdb55-edbe-4997-8661-c117526f1b76,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,2,2,M,,,UNKNOWN,false,,1
+70ae89c0-75a3-4f9a-99f9-ae8f86a7040b,df3fdb55-edbe-4997-8661-c117526f1b76,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,2,2,M,30,ml,ESTIMATED,false,,4
+ce43b5f3-3be4-49cd-a525-25d246f75764,df3fdb55-edbe-4997-8661-c117526f1b76,13d25684-1451-4d27-9017-02e74f2ddb27,ngò,2,2,M,,,UNKNOWN,false,,9
+ed594d5c-6d0b-4d21-833e-847422f18a22,df3fdb55-edbe-4997-8661-c117526f1b76,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm búp,200,200,g,200,g,EXACT,false,,11
+bfe9a1ce-9641-4050-8584-6f71bf183d86,df4843a2-403d-442b-a164-2aeff5ea466d,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,12
+cb893d9d-8f96-4582-8795-91d160f167c1,df4843a2-403d-442b-a164-2aeff5ea466d,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,14
+8ce8e623-8796-474b-b2f0-a45d71b80bf8,e18ed8bb-fa9c-47b4-bc9b-131ffb5dcc04,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt cắt sợi,1/4,0.25,củ,,,UNKNOWN,false,,6
+e5ad4cb1-d075-4cde-a24a-5346c9fd51be,e18ed8bb-fa9c-47b4-bc9b-131ffb5dcc04,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,11
+a94eb985-267c-46aa-9d64-1921491e4c08,e2ea760b-ac7f-43c9-a674-0de8915eecdf,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước cốt tầm bóp,30,30,ml,30,ml,EXACT,false,,9
+1b015c1d-b903-4013-89ff-73bf5146695c,e50598ec-b613-4673-8747-50e6aaf4641b,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,4
+35bba477-c647-49f8-987f-f409a2c55c27,e50598ec-b613-4673-8747-50e6aaf4641b,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,7
+7d49ce3a-1b1a-4940-afc1-a43e8ca30d3f,e862e6c6-c73a-48d9-a86d-ba5c4ead4ba9,2435dd23-a044-4f9c-b193-404b9638ac32,Cánh gà,400,400,g,400,g,EXACT,false,,6
+adb4652c-d636-4310-bada-d8b1702d9d2b,e862e6c6-c73a-48d9-a86d-ba5c4ead4ba9,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,100,100,g,100,g,EXACT,false,,8
+fc8a0194-bab6-4435-8a89-bada4e0aafbb,e862e6c6-c73a-48d9-a86d-ba5c4ead4ba9,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,12
+680adb0c-6639-46c1-a48b-22da93a865fd,ea553f20-23b0-4be2-9545-3c4f8498f31c,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+57776484-7e3b-421e-a2d2-d3b98e2a7956,ed4714d9-5906-41ff-a685-387dd7d473d7,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,4
+713baa4f-a57f-4239-beb0-42872d6bc873,ed4714d9-5906-41ff-a685-387dd7d473d7,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,8
+724f0744-9564-4e3c-8741-41810b439746,ed4714d9-5906-41ff-a685-387dd7d473d7,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,50,50,g,50,g,EXACT,false,,9
+c3731f68-0f37-4d92-9897-c2b46209fcf9,ed4714d9-5906-41ff-a685-387dd7d473d7,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,14
+10fadb48-2dd0-4ad7-a01a-60f2ca13d21e,ee16621e-7abe-4da5-9321-8bf106bdb97b,20fe512f-96eb-4d3f-bb3c-6a131ce90851,Quế chi,1,1,miếng,,,UNKNOWN,false,,2
+1e49b510-9e95-418b-8514-14b6b400610f,ee16621e-7abe-4da5-9321-8bf106bdb97b,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,2,2,chén,400,ml,ESTIMATED,false,,4
+77d1b0c7-8f78-42f1-91d1-5d598e166464,ee16621e-7abe-4da5-9321-8bf106bdb97b,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,250,250,g,250,g,EXACT,false,,9
+043c29d3-004e-4aef-bc77-3f2b3753e674,eee7b837-d2b5-48e7-af46-f7525637e510,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,1
+37152934-34c9-4b91-8fac-4a6065b2e8f5,eee7b837-d2b5-48e7-af46-f7525637e510,057994fc-df85-4da0-b96c-43ef09b73070,Phô mai sợi,100,100,g,100,g,EXACT,false,,6
+feab47d2-d6a5-4662-b7a8-49596ff4f9ba,eee7b837-d2b5-48e7-af46-f7525637e510,0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,100,100,g,100,g,EXACT,false,,9
+0b884f52-a88f-49d8-aa17-45f0b4468da8,ef9a2894-268a-4bc0-abd3-73c006dc596b,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,1,1,M,15,ml,ESTIMATED,false,,1
+83bb5eb9-d46f-4c74-a9a5-d0fbcfc02755,ef9a2894-268a-4bc0-abd3-73c006dc596b,2435dd23-a044-4f9c-b193-404b9638ac32,Cánh gà khúc giữa,300,300,g,300,g,EXACT,false,,6
+c1b3b92a-e82b-45a8-a7bb-bcc22cd8f43e,eff7ba81-f9fe-45ea-b928-362652ad1f00,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,3,3,trái,,,UNKNOWN,false,,8
+e593ae5f-67e5-4b99-81ba-8e795879cee5,eff7ba81-f9fe-45ea-b928-362652ad1f00,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,10
+27adab50-c7e9-47c7-bac5-98a676a3fd66,f25de8a8-ccca-4307-871a-89329ea6de6e,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,3
+5a123a82-08cb-4bac-b2bf-54d8cdd992a2,f25de8a8-ccca-4307-871a-89329ea6de6e,160db501-7a64-4435-91d9-4f2c97a45772,Rau răm,50,50,g,50,g,EXACT,false,,6
+7681c1f3-bd91-4450-86eb-ca056c3bbd9e,f25de8a8-ccca-4307-871a-89329ea6de6e,112e615a-e8ec-4dc4-87a4-40486559fb52,Hành phi,1,1,M,,,UNKNOWN,false,,9
+a73dd685-ff19-4782-82a3-eba5c9e15456,f25de8a8-ccca-4307-871a-89329ea6de6e,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang,2,2,M,,,UNKNOWN,false,,11
+b4433a4e-0808-4ec8-8b87-ce0c310304f7,f25de8a8-ccca-4307-871a-89329ea6de6e,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,12
+c0fdc502-ced7-47af-88d6-60c000ebae14,f25de8a8-ccca-4307-871a-89329ea6de6e,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,14
+4cee4f4b-7a24-4562-ae6d-6e8b35b7f9e6,f2bd2d17-2050-44f1-9087-4bf09e5ecd91,12ab9605-3097-4cc7-b0d1-d419338a1944,Kỷ tử,10,10,g,10,g,EXACT,false,,6
+0b59595d-e559-41c7-82a7-083187439a70,f2fde139-ee54-42dc-8db6-2425197897e0,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+37258aee-6052-4bfe-97b8-e69305007024,f2fde139-ee54-42dc-8db6-2425197897e0,19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột Chiên Giòn,,,,,,UNKNOWN,true,,3
+c0c80b78-e6a4-42f7-adbc-22862e37add5,f2fde139-ee54-42dc-8db6-2425197897e0,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,10
+fd290198-2ee6-4596-988a-09d2ccb8b826,f2fde139-ee54-42dc-8db6-2425197897e0,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,17
+078c5abf-90f1-4304-b6f6-941bfe05e7bd,f34ebc22-96e8-4fd2-91c4-a0431e1811f9,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,1
+b0128425-856b-450d-9ff1-c6f99709756d,f34ebc22-96e8-4fd2-91c4-a0431e1811f9,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,2,2,trái,,,UNKNOWN,false,,13
+ca7257cc-6edb-4bc6-895e-bfa6bec7deda,f34ebc22-96e8-4fd2-91c4-a0431e1811f9,0294d36d-7a00-4e79-be05-f26428c871a3,húng quế,,,,,,UNKNOWN,true,,15
+e53e0585-8250-4631-bc4a-1dabeab7774a,f34ebc22-96e8-4fd2-91c4-a0431e1811f9,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng rang giã nhuyễn,100,100,g,100,g,EXACT,false,,18
+f9c04b3b-1d50-43bb-8117-8e192d1f537f,f34ebc22-96e8-4fd2-91c4-a0431e1811f9,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,1/2,0.5,chén,100,ml,ESTIMATED,false,,20
+5964d05d-38ca-4bbf-a6a3-69b09fd43405,f3c3ac5e-0ca2-4dcf-9ae6-08a39a9b68ba,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,7
+c14df175-03fe-4276-82b3-0ea2a1fedb78,f3c3ac5e-0ca2-4dcf-9ae6-08a39a9b68ba,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,15
+1372fa79-1cf4-4f2d-a8fd-8d17fb6749a7,f52eb623-6dcc-4797-b2cd-27b4e20a0d51,4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,,,,,,UNKNOWN,true,,3
+317d296b-afed-46d2-839b-2a8d41087bcf,f52eb623-6dcc-4797-b2cd-27b4e20a0d51,23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo Nhật,,,,,,UNKNOWN,true,,6
+37ecb6be-e136-471f-9566-bc3e0354bb30,f52eb623-6dcc-4797-b2cd-27b4e20a0d51,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu đen cà bể,,,,,,UNKNOWN,true,,8
+4372886d-155b-402e-91ca-c95b89f018ca,f52eb623-6dcc-4797-b2cd-27b4e20a0d51,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,9
+6083f76b-09b5-45e6-9dfa-29ce29101b18,f52eb623-6dcc-4797-b2cd-27b4e20a0d51,23667275-511a-4900-acdb-2c62c450ac52,Bò Sirlion Úc (,,,,,,UNKNOWN,true,,11
+aab22d8b-4d04-4556-ade2-e5b3175bd97d,f52eb623-6dcc-4797-b2cd-27b4e20a0d51,1313e957-4800-4618-910f-27148087efbd,Rong nho,30,30,g,30,g,EXACT,false,,14
+41390964-a076-42a4-9ed5-c2ab4fa0653b,f62bf6e3-4d70-46f9-92c3-5a1f84cc3acb,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,100,100,g,100,g,EXACT,false,,3
+c02e8e2d-cefd-418d-a6cc-e0a12b916ebd,f62bf6e3-4d70-46f9-92c3-5a1f84cc3acb,172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,1/2,0.5,chén,100,ml,ESTIMATED,false,,10
+4abe21aa-1607-47bd-b7b1-317c5f207841,f6ee9360-5d72-4066-a769-65ddcf12d37f,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,4
+50a0cb21-5bfd-449a-b7d6-21d0094c93cf,f6ee9360-5d72-4066-a769-65ddcf12d37f,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,5
+6bb83e5f-0cae-4842-b795-e2e2a5ed16bb,f6ee9360-5d72-4066-a769-65ddcf12d37f,31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,,,,,,UNKNOWN,true,,6
+37614ca1-35e9-4a5b-9a88-777b8cef2910,f7b4ef8b-2458-498b-adbc-4f3af29a2402,1bcdada8-7d57-4b29-ba1d-70f72c61c97e,escarol sợi,,,,,,UNKNOWN,true,,6
+594d9425-7615-45a9-949f-55367f94dedc,f7b4ef8b-2458-498b-adbc-4f3af29a2402,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,cà chua múi cau,,,,,,UNKNOWN,true,step_2,11
+6b8a98a9-a881-43f3-a78f-9ef4d6c099e6,f7b4ef8b-2458-498b-adbc-4f3af29a2402,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,12
+76a8dc45-fb12-4e00-9bd0-f2c1d1ec3416,f7b4ef8b-2458-498b-adbc-4f3af29a2402,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,14
+9fbaee07-000b-4536-8afe-34b3bbbbaba7,f7b4ef8b-2458-498b-adbc-4f3af29a2402,93ded6ac-a453-44e3-9176-1f502e8b64f2,rau muống bào,,,,,,UNKNOWN,true,,17
+a348e815-e442-4f30-8a4d-b6f2a6a85eb5,f7b4ef8b-2458-498b-adbc-4f3af29a2402,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,19
+d4792196-5924-43ca-ad7b-fc886d3db457,f7b4ef8b-2458-498b-adbc-4f3af29a2402,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua cắt nhỏ,2,2,quả,,,UNKNOWN,false,,23
+2399d5d1-e2b6-4ef2-ad34-6c8eff1b4544,f94874e5-709e-4084-a249-6019b49de69b,09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu petit pois hạt (xanh),3,3,M,,,UNKNOWN,false,,2
+2c938079-0552-467d-90fd-9b178be9e525,f94874e5-709e-4084-a249-6019b49de69b,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt cắt hạt lựu,1,1,M,,,UNKNOWN,false,,4
+5c4759bf-bb08-4c2d-981e-35d20a3bd423,f94874e5-709e-4084-a249-6019b49de69b,047b0f28-eabd-4329-b9ab-e4d56475d6a6,bột bắp,,,,,,UNKNOWN,true,,5
+a038b6c5-f5dd-416e-8f47-aeb392eea277,f94874e5-709e-4084-a249-6019b49de69b,04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt Mayonnaise Vị Nguyên Bản,,,,,,UNKNOWN,true,,12
+1bbb88cb-ea3f-4fbb-839d-eee9959009ae,fa120f10-e19a-43fe-8622-1d36eabe7130,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,3
+2497c004-80a4-4eff-9293-ba1c3d12ca3b,fa120f10-e19a-43fe-8622-1d36eabe7130,31ad5262-d767-4ba1-b109-ad78c6dbbe80,nước mắm,,,,,,UNKNOWN,true,,4
+4d18f862-cccc-4ed0-b651-9c1f79bcbce0,fa120f10-e19a-43fe-8622-1d36eabe7130,978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,200,200,g,200,g,EXACT,false,,6
+6faef560-ac0f-4581-9f4f-02233e554967,fa120f10-e19a-43fe-8622-1d36eabe7130,09745e18-4e07-44b2-99a3-06aa365d65ca,dầu điều,,,,,,UNKNOWN,true,,7
+8bb87f5c-9208-4edc-9ed9-4007186b0eb9,fa120f10-e19a-43fe-8622-1d36eabe7130,0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,,,,,,UNKNOWN,true,,9
+435241f0-1e4e-4ab6-bf0a-f3e77967a495,fd232a34-2a88-4f0a-a5fd-4052dfdfe405,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,,,,,,UNKNOWN,true,,3
+77a4c586-ec2c-4daa-a811-b3a83610b733,fd232a34-2a88-4f0a-a5fd-4052dfdfe405,190b57f1-d917-41e5-b08f-714f21f1e072,Nấm đùi gà,150,150,g,150,g,EXACT,false,,6
+b9bf18f2-70fe-4c5f-b31b-1df08c9507c1,fd232a34-2a88-4f0a-a5fd-4052dfdfe405,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,10
+8380a3ce-7834-4962-aa26-4b24e56279fa,fe88835c-670f-4092-b751-6cc717074173,1b048369-1673-4ba2-84b7-2ca5f54425b4,bột ngọt,,,,,,UNKNOWN,true,,10
+cb289bdd-62d2-48ab-b52c-203a4e96fb96,fe88835c-670f-4092-b751-6cc717074173,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,14
+ebd6434a-6007-4c57-9075-3dca218bf012,fe88835c-670f-4092-b751-6cc717074173,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,70,70,g,70,g,EXACT,false,,17
+11106f1d-2dca-4e3f-8d76-d204066c4fb7,fee29ec2-cd3b-4d66-a832-b822d092a93a,01ccade8-b41e-47aa-a303-6e0e550bc9ef,đậu phộng rang,,,,,,UNKNOWN,true,step_2,3
+2236a55c-291f-464b-b974-f8cfcda66fd0,fee29ec2-cd3b-4d66-a832-b822d092a93a,1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,,,,,,UNKNOWN,true,,6
+3878247d-e94b-4ccb-bc4f-92c7af6f8ae0,fee29ec2-cd3b-4d66-a832-b822d092a93a,1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước dão dừa 1 tô,,,,,,UNKNOWN,true,,7
+5c528ef5-dbf9-4c74-bf1c-28590958c7b5,fee29ec2-cd3b-4d66-a832-b822d092a93a,01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng luộc nguyên vỏ,60,60,g,60,g,EXACT,false,,14
+618b0108-4abc-4442-b4fe-8a799f5e9de5,fee29ec2-cd3b-4d66-a832-b822d092a93a,1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,1/2,0.5,củ,,,UNKNOWN,false,,16
+b4c2a003-b82c-402e-8cdf-61b132db3099,ffb3f235-f9dc-493b-959b-f5bdc887685c,d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,1,1,trái,,,UNKNOWN,false,,9
+b55d8df5-18aa-4a66-bc7c-3f545dd6d628,ffb3f235-f9dc-493b-959b-f5bdc887685c,0012fa7d-2e61-490e-8424-ddf2ea8eed61,tiêu,,,,,,UNKNOWN,true,,10

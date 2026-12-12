@@ -1,0 +1,334 @@
+{
+  "description": "FW-F11-A label OCR cases (docs/contracts/F11_LABEL_SCAN.md §7.1). providerResult has the OcrExtractionResult shape returned by an OcrProvider; expected is the scan_items row after audit. Dates are fixed; scannedOn is the 'today' the case assumes. Synthetic data, no real receipts.",
+  "scannedOn": "2026-12-03",
+  "cases": [
+    {
+      "id": "meatdeli-full",
+      "contractRef": "§4.1",
+      "sourceType": "PRODUCT_LABEL",
+      "providerResult": {
+        "providerId": "fixture",
+        "modelId": "fixture",
+        "sourceType": "PRODUCT_LABEL",
+        "merchant": "MEATDeli",
+        "purchasedAt": null,
+        "receiptSubtotalVnd": null,
+        "receiptDiscountVnd": null,
+        "receiptTotalVnd": null,
+        "lines": [
+          {
+            "rawName": "THIT BA ROI MEATDELI",
+            "normalizedName": "Thịt ba rọi heo",
+            "lineType": "FOOD",
+            "purchaseQty": 0.412,
+            "purchaseUnit": "kg",
+            "packQty": null,
+            "packUnit": null,
+            "unitPriceVnd": 159000,
+            "lineDiscountVnd": null,
+            "lineTotalVnd": 65508,
+            "expiryDate": "2026-12-06",
+            "manufacturedAt": "2026-12-02",
+            "ocrConfidence": 0.95
+          }
+        ],
+        "usage": {
+          "latencyMs": 0,
+          "promptTokens": null,
+          "thoughtsTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "pagesProcessed": 1,
+          "estimatedCostUsd": null
+        },
+        "warnings": []
+      },
+      "expected": {
+        "itemCount": 1,
+        "qtyDisplay": 0.412,
+        "unitDisplay": "kg",
+        "unitPriceVnd": 159000,
+        "priceVnd": 65508,
+        "expiryDate": "2026-12-06",
+        "expirySource": "LABEL",
+        "manufacturedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "nsx-only",
+      "contractRef": "§4.4 L1, D5",
+      "sourceType": "PRODUCT_LABEL",
+      "providerResult": {
+        "providerId": "fixture",
+        "modelId": "fixture",
+        "sourceType": "PRODUCT_LABEL",
+        "merchant": null,
+        "purchasedAt": null,
+        "receiptSubtotalVnd": null,
+        "receiptDiscountVnd": null,
+        "receiptTotalVnd": null,
+        "lines": [
+          {
+            "rawName": "BUN TUOI 500G",
+            "normalizedName": "Bún tươi",
+            "lineType": "FOOD",
+            "purchaseQty": 1,
+            "purchaseUnit": "gói",
+            "packQty": 500,
+            "packUnit": "g",
+            "unitPriceVnd": null,
+            "lineDiscountVnd": null,
+            "lineTotalVnd": null,
+            "expiryDate": null,
+            "manufacturedAt": "2026-12-02",
+            "ocrConfidence": 0.9
+          }
+        ],
+        "usage": {
+          "latencyMs": 0,
+          "promptTokens": null,
+          "thoughtsTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "pagesProcessed": 1,
+          "estimatedCostUsd": null
+        },
+        "warnings": []
+      },
+      "expected": {
+        "itemCount": 1,
+        "expiryDate": null,
+        "expirySource": "NONE",
+        "manufacturedAt": "2026-12-02",
+        "reviewStatus": "PENDING"
+      }
+    },
+    {
+      "id": "expired-label",
+      "contractRef": "§4.4 L2, D6",
+      "sourceType": "PRODUCT_LABEL",
+      "providerResult": {
+        "providerId": "fixture",
+        "modelId": "fixture",
+        "sourceType": "PRODUCT_LABEL",
+        "merchant": "WinMart",
+        "purchasedAt": null,
+        "receiptSubtotalVnd": null,
+        "receiptDiscountVnd": null,
+        "receiptTotalVnd": null,
+        "lines": [
+          {
+            "rawName": "DAU HU NON 300G",
+            "normalizedName": "Đậu hũ non",
+            "lineType": "FOOD",
+            "purchaseQty": 1,
+            "purchaseUnit": "hộp",
+            "packQty": 300,
+            "packUnit": "g",
+            "unitPriceVnd": 12000,
+            "lineDiscountVnd": null,
+            "lineTotalVnd": 12000,
+            "expiryDate": "2026-12-01",
+            "manufacturedAt": "2026-11-26",
+            "ocrConfidence": 0.93
+          }
+        ],
+        "usage": {
+          "latencyMs": 0,
+          "promptTokens": null,
+          "thoughtsTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "pagesProcessed": 1,
+          "estimatedCostUsd": null
+        },
+        "warnings": []
+      },
+      "expected": {
+        "itemCount": 1,
+        "expiryDate": "2026-12-01",
+        "expirySource": "LABEL",
+        "uiWarning": "Nhãn ghi đã hết hạn"
+      }
+    },
+    {
+      "id": "dates-swapped",
+      "contractRef": "§4.4 L5",
+      "sourceType": "PRODUCT_LABEL",
+      "providerResult": {
+        "providerId": "fixture",
+        "modelId": "fixture",
+        "sourceType": "PRODUCT_LABEL",
+        "merchant": null,
+        "purchasedAt": null,
+        "receiptSubtotalVnd": null,
+        "receiptDiscountVnd": null,
+        "receiptTotalVnd": null,
+        "lines": [
+          {
+            "rawName": "SUA CHUA UONG 180ML",
+            "normalizedName": "Sữa chua uống",
+            "lineType": "FOOD",
+            "purchaseQty": 1,
+            "purchaseUnit": "chai",
+            "packQty": 180,
+            "packUnit": "ml",
+            "unitPriceVnd": null,
+            "lineDiscountVnd": null,
+            "lineTotalVnd": null,
+            "expiryDate": "2026-12-20",
+            "manufacturedAt": "2026-12-28",
+            "ocrConfidence": 0.81
+          }
+        ],
+        "usage": {
+          "latencyMs": 0,
+          "promptTokens": null,
+          "thoughtsTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "pagesProcessed": 1,
+          "estimatedCostUsd": null
+        },
+        "warnings": []
+      },
+      "expected": {
+        "itemCount": 1,
+        "expiryDate": "2026-12-20",
+        "expirySource": "LABEL",
+        "manufacturedAt": null,
+        "reviewStatus": "PENDING"
+      }
+    },
+    {
+      "id": "invalid-date",
+      "contractRef": "§4.4 L3",
+      "sourceType": "PRODUCT_LABEL",
+      "providerResult": {
+        "providerId": "fixture",
+        "modelId": "fixture",
+        "sourceType": "PRODUCT_LABEL",
+        "merchant": null,
+        "purchasedAt": null,
+        "receiptSubtotalVnd": null,
+        "receiptDiscountVnd": null,
+        "receiptTotalVnd": null,
+        "lines": [
+          {
+            "rawName": "CHA LUA 250G",
+            "normalizedName": "Chả lụa",
+            "lineType": "FOOD",
+            "purchaseQty": 1,
+            "purchaseUnit": "cây",
+            "packQty": 250,
+            "packUnit": "g",
+            "unitPriceVnd": null,
+            "lineDiscountVnd": null,
+            "lineTotalVnd": null,
+            "expiryDate": "2026-02-31",
+            "manufacturedAt": null,
+            "ocrConfidence": 0.7
+          }
+        ],
+        "usage": {
+          "latencyMs": 0,
+          "promptTokens": null,
+          "thoughtsTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "pagesProcessed": 1,
+          "estimatedCostUsd": null
+        },
+        "warnings": []
+      },
+      "expected": {
+        "itemCount": 1,
+        "expiryDate": null,
+        "expirySource": "NONE"
+      }
+    },
+    {
+      "id": "expiry-only-tag",
+      "contractRef": "§4.2",
+      "sourceType": "EXPIRY_LABEL",
+      "providerResult": {
+        "providerId": "fixture",
+        "modelId": "fixture",
+        "sourceType": "EXPIRY_LABEL",
+        "merchant": null,
+        "purchasedAt": null,
+        "receiptSubtotalVnd": null,
+        "receiptDiscountVnd": null,
+        "receiptTotalVnd": null,
+        "lines": [
+          {
+            "rawName": "HSD 10/12/2026",
+            "normalizedName": null,
+            "lineType": "FOOD",
+            "purchaseQty": null,
+            "purchaseUnit": null,
+            "packQty": null,
+            "packUnit": null,
+            "unitPriceVnd": null,
+            "lineDiscountVnd": null,
+            "lineTotalVnd": null,
+            "expiryDate": "2026-12-10",
+            "manufacturedAt": null,
+            "ocrConfidence": 0.88
+          }
+        ],
+        "usage": {
+          "latencyMs": 0,
+          "promptTokens": null,
+          "thoughtsTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "pagesProcessed": 1,
+          "estimatedCostUsd": null
+        },
+        "warnings": []
+      },
+      "expected": {
+        "itemCount": 1,
+        "expiryDate": "2026-12-10",
+        "expirySource": "LABEL",
+        "androidWrite": {
+          "rpc": "update_food_details",
+          "p_expiry_date": "2026-12-10",
+          "p_expiry_source": "LABEL"
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "contractRef": "§4.3, EC-17",
+      "sourceType": "PRODUCT_LABEL",
+      "providerResult": {
+        "providerId": "fixture",
+        "modelId": "fixture",
+        "sourceType": "PRODUCT_LABEL",
+        "merchant": null,
+        "purchasedAt": null,
+        "receiptSubtotalVnd": null,
+        "receiptDiscountVnd": null,
+        "receiptTotalVnd": null,
+        "lines": [],
+        "usage": {
+          "latencyMs": 0,
+          "promptTokens": null,
+          "thoughtsTokens": null,
+          "outputTokens": null,
+          "totalTokens": null,
+          "pagesProcessed": 1,
+          "estimatedCostUsd": null
+        },
+        "warnings": []
+      },
+      "expected": {
+        "itemCount": 0,
+        "scanStatus": "FAILED",
+        "errorMessage": "NO_ITEMS_DETECTED"
+      }
+    }
+  ]
+}

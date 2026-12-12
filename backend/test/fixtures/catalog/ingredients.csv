@@ -1,0 +1,224 @@
+id,name,search_text,base_unit,pcs_to_gram,category,image_url,is_active
+0007f225-dcaa-4adc-bb1c-ee1c04a83a62,Sữa chua dưa gang,sua chua dua gang,g,,Sữa & phô mai,,true
+0012fa7d-2e61-490e-8424-ddf2ea8eed61,Tiêu,tieu,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+0068c55c-75ed-46e3-9c0d-23475ba8261c,Ổi đài loan,oi dai loan,g,,Trái cây,/assets/trai_cay.webp,true
+008c8b4d-317f-4be4-b4b7-6918ccdbbf03,Sữa chua uống bạc hà & việt quất,sua chua uong bac ha & viet quat,ml,,Sữa & phô mai,,true
+01735082-2eeb-4679-b717-8a3d485f5058,Thăn lưng bò mềm,than lung bo mem,g,,Thịt bò & bê,/assets/thit_bo.webp,true
+01b556fd-b28b-48e6-89f5-edcb8830fd7c,Chả giò tôm,cha gio tom,g,,Thịt chế biến,,true
+01b71c09-b982-4b8e-9ad6-4e1d986c2d16,Tương ớt cay nồng,tuong ot cay nong,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+01ccade8-b41e-47aa-a303-6e0e550bc9ef,Đậu phộng,dau phong,g,,Đậu & hạt,,true
+01cd4362-200c-4b6f-ad0f-09117657668f,Măng chua,mang chua,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+021e4c08-e70a-4013-9532-cce52d715938,Nho mỹ nâu,nho my nau,g,,Trái cây,/assets/trai_cay.webp,true
+0240daee-7ca5-43d3-bccd-8dd2f27a0619,Hẹ tăm thái nhỏ,he tam thai nho,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+02493497-cca5-419b-b44e-ffce3fa5ce42,Su hào,su hao,g,,Củ & gia vị tươi,/assets/cu.webp,true
+027e3278-62d1-4354-ba92-6670ba278b88,Cá kèo,ca keo,g,,Cá & hải sản,/assets/hai_san.webp,true
+0294d36d-7a00-4e79-be05-f26428c871a3,Húng quế,hung que,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+02bcda5e-d670-4f22-9047-eddcaab5c488,Bóng bì lợn,bong bi lon,g,,Thịt heo,/assets/thit_heo.webp,true
+0302317a-bdd8-4b8e-8131-1640e1320ad1,Mì hải sản chua ngọt mini,mi hai san chua ngot mini,g,,"Bún, mì & phở",/assets/bun.webp,true
+031d8fa6-1344-47cb-b54e-2021b24d06fe,Gia vị ướp xá xíu,gia vi uop xa xiu,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+032f6668-975c-4e9b-bb22-d4b9dd621ee0,Bánh đa cua,banh da cua,g,,"Bún, mì & phở",/assets/bun.webp,true
+0418fc0e-3bda-4657-94a4-6b090bce1a82,Xúc xích đức,xuc xich duc,g,,Thịt chế biến,,true
+04227647-aefe-4fda-a1c1-4a4b6ad899f0,Xốt mayonnaise vị nguyên bản,xot mayonnaise vi nguyen ban,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+04548a50-df33-4e3b-bca4-842df5c98b3c,Mỡ chài,mo chai,g,,Dầu & mỡ,,true
+0462a858-1d76-4663-af9d-0f1b3590d7c0,Tokbokki phô mai,tokbokki pho mai,g,,Bánh & thực phẩm chế biến,,true
+047b0f28-eabd-4329-b9ab-e4d56475d6a6,Bột bắp,bot bap,g,,Ngũ cốc & bột,,true
+05455ee1-166e-4086-bbd3-9153be8dafc7,Lá hẹ,la he,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+056fe812-c445-4d94-85a4-e22f4757346e,Sữa chua hương tự nhiên,sua chua huong tu nhien,g,,Sữa & phô mai,,true
+057994fc-df85-4da0-b96c-43ef09b73070,Phô mai sợi,pho mai soi,g,,Sữa & phô mai,,true
+058028d2-e2f9-4916-8701-a54b52a3e1df,Cá ngừ sốt cay,ca ngu sot cay,g,,Cá & hải sản,/assets/hai_san.webp,true
+05ced768-355a-40ab-a8a2-292643510296,Lê,le,g,,Trái cây,/assets/trai_cay.webp,true
+05e82793-dfa6-49ff-91d1-24fb08063143,Mỡ vịt,mo vit,g,,Dầu & mỡ,,true
+0612be29-d30d-4144-9db0-b33303107cac,Thịt gấc,thit gac,g,,Trái cây,/assets/trai_cay.webp,true
+061e9d40-7447-4c36-8044-a4498d9be67e,Sữa trái cây dâu có thạch,sua trai cay dau co thach,ml,,Sữa & phô mai,,true
+0624cc02-1954-4c72-b9dc-0256f1a522ab,Muối tôm tây ninh,muoi tom tay ninh,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+06383dbd-3fa2-43fe-994e-1a4fdbaee454,Tép bạc ruộng,tep bac ruong,g,,Cá & hải sản,/assets/hai_san.webp,true
+0638f54c-5b1e-4402-afe5-18794dec6d48,Bánh giò nhân thịt heo 1 trứng cút,banh gio nhan thit heo 1 trung cut,g,,Bánh & thực phẩm chế biến,,true
+069850f6-a79f-4b35-a51f-3e55e66a7646,Cá hồi coho cắt khúc,ca hoi coho cat khuc,g,,Cá & hải sản,/assets/hai_san.webp,true
+0702eb8a-d5ed-4d49-a9c0-29f5cd289856,Sữa chua ít đường,sua chua it duong,g,,Sữa & phô mai,,true
+073fdfbe-2c45-4d66-87ea-ed118a3c9b65,Mì khô gà phô mai quattro,mi kho ga pho mai quattro,g,,"Bún, mì & phở",/assets/bun.webp,true
+076ab1e0-d20e-4ed0-85d3-eb8c73fb62d3,Sốt sườn xào chua ngọt,sot suon xao chua ngot,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+07e2cc6b-b74f-4757-b906-6a4e8e0925cc,Cà pháo,ca phao,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0834cc70-9994-40f4-ada0-e9e2e8949ac0,Sốt lẩu thái,sot lau thai,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+08446dec-7e8d-46d7-98db-cad09128544c,Khoai tây đông lạnh,khoai tay dong lanh,g,,Củ & gia vị tươi,/assets/cu.webp,true
+087521a6-3f08-4594-b9ad-ac105686bea6,Mì khô gà cực cay,mi kho ga cuc cay,g,,"Bún, mì & phở",/assets/bun.webp,true
+08b3fa38-a6b6-4cf6-91ce-cd4fd52011f7,Xốt mayonnaise vị ngọt dịu,xot mayonnaise vi ngot diu,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+09125d29-2a1e-4ff7-baf0-1976ad5e189e,Đậu hà lan,dau ha lan,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+09135c8c-fcfd-4177-b053-f528246fb8f9,Rong biển rắc cơm vị cá hồi phô mai,rong bien rac com vi ca hoi pho mai,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0934e3ac-d5de-40a6-a702-0b36076d607d,Mực ống nguyên con đông lạnh,muc ong nguyen con dong lanh,g,,Cá & hải sản,/assets/hai_san.webp,true
+09745e18-4e07-44b2-99a3-06aa365d65ca,Dầu điều,dau dieu,ml,,Dầu & mỡ,,true
+09b70d2b-6187-4a9e-b9d5-0d90ef657900,Nấm,nam,g,,Nấm,/assets/nam.webp,true
+09fb131e-5d15-481e-836c-ce7b536ac229,Bơ booth,bo booth,g,,Trái cây,/assets/trai_cay.webp,true
+0ab6105d-56c3-4e7d-a71c-331c7c10ec95,"Rau xà lách, đồ chua","rau xa lach, do chua",g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0af0afcd-d824-43be-945d-d3efb07f9399,Bánh xếp hải sản,banh xep hai san,g,,Bánh & thực phẩm chế biến,,true
+0b1bd0d1-48dc-403f-8052-f074a05c3f35,Xoài cát chu,xoai cat chu,g,,Trái cây,/assets/trai_cay.webp,true
+0b2bfa41-e212-4bed-9f22-72506102268c,Xúc xích tiệt trùng vị bò,xuc xich tiet trung vi bo,g,,Thịt chế biến,,true
+0b996ebf-deaa-4752-97ae-ec6bc95912b8,Gà chiên giòn karaage,ga chien gion karaage,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+0ba06be5-b250-4bb2-82ca-e1520226aac9,Xá bấu,xa bau,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0c050d6a-73f6-497c-9592-e6967a94630b,Lòng trắng trứng,long trang trung,pcs,,Trứng,/assets/gia_cam.webp,true
+0c094d61-8a28-448a-a3e0-5e98463a73f8,Bánh canh,banh canh,g,,"Bún, mì & phở",/assets/bun.webp,true
+0c0c4163-e992-4c16-97c9-40078f35db61,Ớt sợi,ot soi,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0c88295a-fb99-466a-8652-dafedcf4a7ea,Cá lóc bông phi lê,ca loc bong phi le,g,,Cá & hải sản,/assets/hai_san.webp,true
+0d63aa64-c027-470b-bf69-7b1d914554e8,Xúc xích sốt spaghetti,xuc xich sot spaghetti,g,,Thịt chế biến,,true
+0dee5156-7c5d-4d5b-9d8b-19015a47fbeb,Hạt sen,hat sen,g,,Đậu & hạt,,true
+0e03cb3d-dc64-4018-b384-f2a7a009e058,Đường phèn hạt,duong phen hat,g,,Đường & chất tạo ngọt,/assets/duong.webp,true
+0e26c916-6fd2-49a6-b4e7-e2bea40a9623,Rong biển vị muối hồng,rong bien vi muoi hong,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0e698618-3765-4d9a-8b0a-2cfe654d258a,Rong nho tách nước,rong nho tach nuoc,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0e772b0c-c098-4867-928c-c1fcf56e600c,Râu mực đông lạnh,rau muc dong lanh,g,,Cá & hải sản,/assets/hai_san.webp,true
+0e7ad307-64bf-4d0f-9ffd-2908aaaa7c5a,Mì sườn heo tỏi phi,mi suon heo toi phi,g,,"Bún, mì & phở",/assets/bun.webp,true
+0eb37433-9149-4c0e-8279-55a12e5acebe,Lá chanh cắt nhuyễn,la chanh cat nhuyen,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0eb69199-fc9f-48a8-9067-ea6c9406ddc0,Hủ tiếu chay,hu tieu chay,g,,"Bún, mì & phở",/assets/bun.webp,true
+0eff8633-cff5-4b48-8ada-7c1904f3e730,Bí đỏ hạt đậu,bi do hat dau,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0eff990e-9426-417d-b049-aa78e99a8678,Sữa ca cao có thạch,sua ca cao co thach,ml,,Sữa & phô mai,,true
+0f257e16-bd4b-47ec-ba37-16875bb1031e,Mì trộn tương tàu dầu olive,mi tron tuong tau dau olive,g,,"Bún, mì & phở",/assets/bun.webp,true
+0f263a0f-0e2c-40a1-a47a-c35096094405,Nấm rơm,nam rom,g,,Nấm,/assets/nam.webp,true
+0f26af7a-b9f0-4498-96a8-5aef016c4a4f,Mì spaghetti số 4,mi spaghetti so 4,g,,"Bún, mì & phở",/assets/bun.webp,true
+0f4dce04-bd2b-4890-b6b8-7eb66511949e,Lá oregano khô,la oregano kho,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+0f4e7370-aa48-4dd5-b156-0c9899972e40,Bánh mandu thịt và rau củ,banh mandu thit va rau cu,g,,Bánh & thực phẩm chế biến,,true
+0f6110af-bcb6-4b8d-a244-1c9d5921193f,Nui rau củ ống xoắn,nui rau cu ong xoan,g,,"Bún, mì & phở",/assets/bun.webp,true
+0f749123-b93d-4a82-af96-ad14ff6d67f0,Pate gan heo,pate gan heo,g,,Thịt chế biến,,true
+0fcf4a51-2e74-4660-8573-de2a7357e5c1,Nui rau củ ống dài,nui rau cu ong dai,g,,"Bún, mì & phở",/assets/bun.webp,true
+10373012-1cc6-405a-be26-8dc7a087c99b,Xốt cà chua,xot ca chua,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+10524032-780b-4509-8bfb-407336380ae4,Ốc mỡ,oc mo,g,,Cá & hải sản,/assets/hai_san.webp,true
+10600542-7e57-4e37-9315-19ed5db98e73,Mỡ hành,mo hanh,g,,Dầu & mỡ,,true
+1071f991-037d-4f98-ab56-d346dcc885b5,Sữa dinh dưỡng ít đường,sua dinh duong it duong,ml,,Sữa & phô mai,,true
+10c0c640-56b3-4040-86d4-7331e9c6128f,Ốc hương,oc huong,g,,Cá & hải sản,/assets/hai_san.webp,true
+10e3010d-4ae1-4b01-94e8-2708d9320884,Khoai tây cắt thẳng 10mm,khoai tay cat thang 10mm,g,,Củ & gia vị tươi,/assets/cu.webp,true
+10effd13-fa16-4b9e-bb7f-0f7cba771064,Dầu hào chay,dau hao chay,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+112e615a-e8ec-4dc4-87a4-40486559fb52,Hành phi,hanh phi,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+115a2153-c054-408b-a9cb-a5a1fe4e7996,Bánh mì,banh mi,g,,Bánh & thực phẩm chế biến,,true
+11d3b990-2a90-453a-aa84-b6ea3edbb290,Mắm ruốc,mam ruoc,g,,Mắm,/assets/mam_tom.webp,true
+11f84cf1-5284-4b9d-823f-b307c619adc8,Bơ đậu phộng mịn,bo dau phong min,g,,Đậu & hạt,,true
+124670d0-31c2-4efa-9ddb-465eab7c2bb1,Mì lẩu nấm chua cay,mi lau nam chua cay,g,,"Bún, mì & phở",/assets/bun.webp,true
+128886ea-7fdc-4070-b303-e22d7cf7f5f5,Bột baking soda,bot baking soda,g,,Ngũ cốc & bột,,true
+12ab9605-3097-4cc7-b0d1-d419338a1944,Kỷ tử,ky tu,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+12e37fd3-0db9-4e6b-8952-7214a51d87d2,Rau muống hạt,rau muong hat,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+12f38bff-a383-49ab-abc1-9a436df120e5,Sữa chua uống kem dâu,sua chua uong kem dau,ml,,Sữa & phô mai,,true
+1313e957-4800-4618-910f-27148087efbd,Rong nho,rong nho,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+132802e9-26db-4f57-8984-53c0007165b8,Cọng ngò rí,cong ngo ri,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+132be885-d016-402e-a99d-8d65758e7997,Chả cá chiên,cha ca chien,g,,Cá & hải sản,/assets/hai_san.webp,true
+1345e5b5-4880-4810-b197-8301d05351fe,Lá húng quế cắt rối,la hung que cat roi,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+134b4311-15fc-455e-8704-9e62f8a839c1,Bột chiên giòn đỏ,bot chien gion do,g,,Ngũ cốc & bột,,true
+1385e6d5-8c2d-4751-bd49-2d16b217a9e9,Cà rốt,ca rot,g,,Củ & gia vị tươi,/assets/cu.webp,true
+139ad3d1-fb63-4e9b-9d64-dd172c230a52,Cá cơm than làm sạch,ca com than lam sach,g,,Cá & hải sản,/assets/hai_san.webp,true
+13a24599-3e79-412c-ba17-2a2fa141dd50,"Ngò om, ngò gai, tiêu, dầu điều, đường","ngo om, ngo gai, tieu, dau dieu, duong",g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+13d25684-1451-4d27-9017-02e74f2ddb27,Ngò,ngo,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+13d31874-1d72-4581-a43b-3d10c71284a1,Mì chay,mi chay,g,,"Bún, mì & phở",/assets/bun.webp,true
+14566361-fcba-4853-b0b1-51720e85241e,Ớt trái khô,ot trai kho,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+1470b0d8-4b08-4521-b01e-432cb5c0b12f,Cải thìa,cai thia,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+1475b10c-6eba-497b-a7d5-c0ac24a1479d,Sữa chua hương dâu,sua chua huong dau,g,,Sữa & phô mai,,true
+14b8d4cd-357f-480a-aee2-5b7d45ac4d83,Sườn cốt lết heo,suon cot let heo,g,,Thịt heo,/assets/suon.webp,true
+15d5eb62-b202-4a90-bd32-2de5759a35cd,"Hạt nêm thịt, xương ống","hat nem thit, xuong ong",g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+160db501-7a64-4435-91d9-4f2c97a45772,Rau răm,rau ram,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+1642b541-664f-4378-ae6e-191ad895c05a,Sữa uống lên men hương đào,sua uong len men huong dao,ml,,Sữa & phô mai,,true
+1651df3c-f4e8-4f7a-9f7b-36f69994ca77,Nước,nuoc,ml,,Đồ uống,,true
+16a5bdb8-02d1-4915-b6b5-c735898e8596,Snack xúc xích phô mai cube,snack xuc xich pho mai cube,g,,Bánh & thực phẩm chế biến,,true
+17151db5-7571-4477-a566-ae536429fefb,Cá viên,ca vien,g,,Cá & hải sản,/assets/hai_san.webp,true
+171d9de5-3184-4c26-ba0e-b975eb4e6b46,Sốt ướp thịt vị cay,sot uop thit vi cay,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+172b7b8e-774a-42cb-b8ee-92f8276169c7,Nước dừa tươi,nuoc dua tuoi,ml,,Đồ uống,,true
+17c71298-eea9-40a9-a3b1-1d512cd699d6,Cua đồng xay,cua dong xay,g,,Cá & hải sản,/assets/hai_san.webp,true
+18bcdba1-9280-4284-896a-db40049b259c,Gà nugget vòng chiên giòn,ga nugget vong chien gion,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+18c38f31-c92f-4545-85e4-5b886edfee6b,Nghêu tươi,ngheu tuoi,g,,Cá & hải sản,/assets/hai_san.webp,true
+190a09c8-ceb3-4a81-83ae-ccf384f0bf8b,Bánh gạo có sốt,banh gao co sot,g,,Bánh & thực phẩm chế biến,,true
+190b57f1-d917-41e5-b08f-714f21f1e072,Nấm đùi gà,nam dui ga,g,,Nấm,/assets/nam.webp,true
+196756c0-0c5f-4474-918a-36c861bca601,Mận róc hạt,man roc hat,g,,Trái cây,/assets/trai_cay.webp,true
+199e2eb4-f49d-4d2e-a1b2-65d258e14183,Lươn,luon,g,,Cá & hải sản,/assets/hai_san.webp,true
+19ea52cc-a9cc-476e-8b28-679e594f8ce7,Bột chiên giòn,bot chien gion,g,,Ngũ cốc & bột,,true
+19eff867-197d-4c70-bf21-2ce9d9fb9a51,Thịt ba chỉ bò mỹ cuộn,thit ba chi bo my cuon,g,,Thịt bò & bê,/assets/thit_bo.webp,true
+1a3179b9-4c58-4488-aca2-89acf0484d4e,Mì chùm ngây,mi chum ngay,g,,"Bún, mì & phở",/assets/bun.webp,true
+1a6e84b9-0649-4a0f-a8e0-18670ccb2e6c,Hạt óc chó ( walnut ),hat oc cho ( walnut ),g,,Đậu & hạt,,true
+1a85a4c5-c8a7-46c0-af48-5a5e53f25be6,Sữa 9 loại hạt ít đường,sua 9 loai hat it duong,ml,,Sữa & phô mai,,true
+1abf9467-6c13-4352-afcf-968878a2faf9,Khoai cao,khoai cao,g,,Củ & gia vị tươi,/assets/cu.webp,true
+1ac53ee9-9cb6-488a-90f5-cd719c1c4206,Rau muống/ cải bẹ xanh,rau muong/ cai be xanh,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+1ae7f2f9-e837-4f0e-be71-83f1729bb181,Mì trộn spaghetti sốt bò bằm,mi tron spaghetti sot bo bam,g,,"Bún, mì & phở",/assets/bun.webp,true
+1b048369-1673-4ba2-84b7-2ca5f54425b4,Bột ngọt,bot ngot,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+1b6903ef-b538-4c48-b4d0-8186c372fced,Mì xào mi goreng,mi xao mi goreng,g,,"Bún, mì & phở",/assets/bun.webp,true
+1bcdada8-7d57-4b29-ba1d-70f72c61c97e,Escarol sợi,escarol soi,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+1bdf57c0-6fa0-4d8d-b9e3-e3e7589bcc0c,Chà bông heo,cha bong heo,g,,Thịt chế biến,/assets/cha_bong_gion.webp,true
+1c04905c-33ff-427b-9cc0-2b71b4d8ee84,Cà paste hộp,ca paste hop,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+1c56e380-ff79-412d-8bc0-a16bdd6d5870,Nếp bắc,nep bac,g,,Ngũ cốc & bột,,true
+1c689988-5929-4b20-9b07-d2f5d47c3e8b,Cá khoai tươi,ca khoai tuoi,g,,Cá & hải sản,/assets/hai_san.webp,true
+1cbc0f2c-e391-4427-91e3-dd5b576b4c1f,Cốt bún riêu cua,cot bun rieu cua,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+1cec7159-6034-426e-87ca-9fc0d58c77a7,Bạch tuộc baby,bach tuoc baby,g,,Cá & hải sản,/assets/hai_san.webp,true
+1d0da08a-abab-4d00-bd45-056619c2010a,Trứng vịt bắc thảo,trung vit bac thao,pcs,,Trứng,/assets/gia_cam.webp,true
+1d483142-a990-4f00-91f8-c1029e525054,Mía lau : khoảng 15cm (cắt khúc vừa nồi),mia lau : khoang 15cm (cat khuc vua noi),g,,Trái cây,/assets/trai_cay.webp,true
+1d67c9d0-b694-4b0a-9ecd-d22d9d4d3665,Dưa hấu đỏ,dua hau do,g,,Trái cây,/assets/trai_cay.webp,true
+1dc38c85-f69f-41eb-bdff-4a6bb6fc5496,Mực,muc,g,,Cá & hải sản,/assets/hai_san.webp,true
+1dc543e5-5cd6-41dc-9c96-364fdc4c4fdd,Thức uống gạo lứt,thuc uong gao lut,ml,,Đồ uống,,true
+1dc5b9aa-b465-460e-897e-6d11bdf850a9,Ếch làm sạch,ech lam sach,g,,Thịt khác,,true
+1de1004f-22e4-492c-8af7-2ba3614504f0,Mực trứng,muc trung,g,,Cá & hải sản,/assets/hai_san.webp,true
+1e089893-83b8-4dac-8dab-e2f08a909b39,Sốt gia vị thịt nướng,sot gia vi thit nuong,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+1e1e5a96-a9d9-4c56-a817-5c4874e19056,Kiwi xanh,kiwi xanh,g,,Trái cây,/assets/trai_cay.webp,true
+1e8dd959-81d8-4ace-81e1-9394a6291f79,Lá chúc,la chuc,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+1ea6331a-a61a-4c42-a0a7-61fc3e96b753,Sữa dinh dưỡng pha sẵn hương vani,sua dinh duong pha san huong vani,ml,,Sữa & phô mai,,true
+1ea8bab5-b908-43ef-b90c-2fada736b081,Bột canh,bot canh,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+1ebdcc30-207e-4c25-9649-e824cb712d67,Gốc ngò,goc ngo,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+1f00f997-893d-4b59-a5e4-18ae2e3f4b9a,Cá thác nác nạo,ca thac nac nao,g,,Cá & hải sản,/assets/hai_san.webp,true
+1f09c014-e0d5-4ff0-92f3-c5d3f79aa351,Cá lóc đồng,ca loc dong,g,,Cá & hải sản,/assets/hai_san.webp,true
+1f20143d-dc92-4278-bf45-254d243ad45a,Nước màu dừa,nuoc mau dua,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+1f47be71-c0e2-4dac-a17a-62b833750080,Mì tomyum,mi tomyum,g,,"Bún, mì & phở",/assets/bun.webp,true
+1f8a6df4-9de7-471b-99b1-c46a1ea9b7d6,Bột ngũ vị hương,bot ngu vi huong,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+1fb67918-87fe-4b5b-9a38-692f8a3ff3bd,Bánh tráng ớt 22cm,banh trang ot 22cm,pcs,,Bánh tráng,/assets/banh_trang.webp,true
+1fce6aa6-b00b-477c-bbf7-65cf00089d16,Đùi gà góc tư,dui ga goc tu,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+1fdf694b-1e8e-41d1-833b-4e6443cc8f8a,Cà hộp,ca hop,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+1fe41b50-2241-492d-92fc-6e352d015538,Gốc hành lá,goc hanh la,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+2019df76-b86f-485d-9b15-926d11a0d65d,Bí đao,bi dao,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+20326eb2-4543-458a-8610-9ac8fdf1b5fc,Táo đỏ có hạt,tao do co hat,g,,Trái cây,/assets/trai_cay.webp,true
+2039b00a-0adc-4a12-acdf-e16e57e4c399,Lựu ngọt tứ xuyên,luu ngot tu xuyen,g,,Trái cây,/assets/trai_cay.webp,true
+206dafe1-617c-4594-ac9c-c11c2e0dca41,Chả giò gia đình tôm mực,cha gio gia dinh tom muc,g,,Thịt chế biến,,true
+20816ed7-bbd1-4e51-96a6-12e80b6a4721,Cháo tươi thịt bò,chao tuoi thit bo,g,,Bánh & thực phẩm chế biến,,true
+209f8b07-73fb-481e-9ed7-09d527e1df04,Su su,su su,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+20b868fe-c822-41a1-b4db-e627642c555c,Gà đùi,ga dui,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+20cb64dd-2623-47ac-9b32-d0d15b3ceed3,Bánh phồng rau củ,banh phong rau cu,g,,Bánh & thực phẩm chế biến,,true
+20fe512f-96eb-4d3f-bb3c-6a131ce90851,Quế chi,que chi,g,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+21142ec2-02d8-4f1c-a7d1-2dfe3bcd800d,Sốt ướp nướng bbq,sot uop nuong bbq,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+2118c1e6-ed84-4cf4-af4c-6bd92181cb9d,Mì khô gà cay,mi kho ga cay,g,,"Bún, mì & phở",/assets/bun.webp,true
+212701b8-5e27-4791-a1d9-0880616ef433,Sốt spaghetti phô mai kem,sot spaghetti pho mai kem,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+215aa802-eee5-4b0d-bff4-918c0e1b448f,Sữa chua nha đam,sua chua nha dam,g,,Sữa & phô mai,,true
+21ac8376-bcc6-4a94-b56e-ec79c3e457cc,Nấm linh chi,nam linh chi,g,,Nấm,/assets/nam.webp,true
+21b0f7ad-b6db-4c06-bdb7-a1f67386f6f3,Mì trộn spaghetti sốt bò hầm,mi tron spaghetti sot bo ham,g,,"Bún, mì & phở",/assets/bun.webp,true
+21cda460-fbce-4b09-ae46-4dcce0f6b7e0,Sữa dinh dưỡng có đường,sua dinh duong co duong,ml,,Sữa & phô mai,,true
+21ce6b2d-dd25-4a7e-8dd7-aabd76ae008d,Dồi sụn,doi sun,g,,Thịt heo,/assets/thit_heo.webp,true
+21e07a1e-93d6-4d44-8298-cd41775068c5,Sữa đặc,sua dac,ml,,Sữa & phô mai,,true
+21ef7689-c1a5-4e7d-81f5-6120d460c4b2,Sữa chua nếp cẩm,sua chua nep cam,g,,Sữa & phô mai,,true
+225aa181-2a36-4cb3-a96d-93546539788f,Miến,mien,g,,"Bún, mì & phở",/assets/bun.webp,true
+226bd888-cc30-4795-90e5-c03490f245d3,Mì xào tương đen,mi xao tuong den,g,,"Bún, mì & phở",/assets/bun.webp,true
+22a3f536-1c5f-4f85-b73b-ec25173163e4,Rong biển rắc cơm vị truyền thống,rong bien rac com vi truyen thong,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+22aae566-1699-4e98-a4c9-527a8b979bdf,Dầu olive extra virgin,dau olive extra virgin,ml,,Dầu & mỡ,,true
+22b0f994-c689-426a-878a-6c05f036ddd7,Bột mì,bot mi,g,,Ngũ cốc & bột,,true
+22cd2a6a-5e4c-4972-8e9e-24299ff25d68,Cá thác lác,ca thac lac,g,,Cá & hải sản,/assets/hai_san.webp,true
+22fcf45a-6725-4342-b022-938b34c390c9,Tỏi bắc nguyên củ,toi bac nguyen cu,g,,Củ & gia vị tươi,/assets/cu.webp,true
+23667275-511a-4900-acdb-2c62c450ac52,Bò sirlion úc (,bo sirlion uc (,g,,Thịt bò & bê,/assets/thit_bo.webp,true
+239d6a59-e5c1-4c02-b125-b5544b99f821,Hành băm,hanh bam,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+23ad6690-0457-472c-b5e8-63711723d3b6,Nước mắm 32 độ đạm,nuoc mam 32 do dam,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+23b9563b-9b97-485d-920c-aa6077ce4c28,Dầu tỏi phi,dau toi phi,ml,,Dầu & mỡ,,true
+23cd01bd-bb09-43b4-96ae-9acd1f45cae1,Sườn bò mỹ có xương,suon bo my co xuong,g,,Thịt bò & bê,/assets/thit_bo.webp,true
+23d303d2-ba99-4bc1-baef-d992db53f342,Xúc xích bò tiệt trùng,xuc xich bo tiet trung,g,,Thịt chế biến,,true
+23dbe71e-2d26-4516-a195-f41a21792c19,Dưa leo,dua leo,g,,Rau & quả dùng nấu ăn,/assets/cu.webp,true
+24022154-b1b6-4905-9f97-72be0f34fa1a,Nước mắm cá cơm than,nuoc mam ca com than,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+2435dd23-a044-4f9c-b193-404b9638ac32,Cánh gà,canh ga,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+24569da1-ed0d-409b-8ae5-ec2dc1a95cd1,Bột bánh rán truyền thống,bot banh ran truyen thong,g,,Ngũ cốc & bột,,true
+254fd684-a8c7-458e-aaae-9cf26f49e151,Tỏi tép,toi tep,g,,Củ & gia vị tươi,/assets/cu.webp,true
+256aa97c-33f6-4a41-94a7-f40756a203d4,Sữa tươi socola,sua tuoi socola,ml,,Sữa & phô mai,,true
+27bf1454-9e32-4841-8419-70774dfe0254,Ức gà không da,uc ga khong da,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+31ad5262-d767-4ba1-b109-ad78c6dbbe80,Nước mắm,nuoc mam,ml,,Gia vị & nước chấm,/assets/hat_nem.webp,true
+33eb7fd3-563e-43d4-a998-b721cf79e867,Cá thu sốt cà chua,ca thu sot ca chua,g,,Cá & hải sản,/assets/hai_san.webp,true
+3587d798-d90d-4e0e-9ae6-9d73ff855bad,Thịt ba chỉ rút sườn,thit ba chi rut suon,g,,Thịt heo,/assets/ba_chi.webp,true
+370e6554-1633-4574-b9bb-339b5b3e0930,Cá trích sốt cà chua,ca trich sot ca chua,g,,Cá & hải sản,/assets/hai_san.webp,true
+3ac78dc5-9b1e-4322-9dea-12edd63c9a20,Ức gà phi lê có da,uc ga phi le co da,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+4d88e5a6-601f-48cd-be9d-49806c1b8466,Cà chua bi,ca chua bi,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+61488048-e73f-4e9d-9c94-77f17867e019,Cá mòi sốt cà chua,ca moi sot ca chua,g,,Cá & hải sản,/assets/hai_san.webp,true
+76f99d33-12ee-4505-9abc-56d2effe664a,Nước lọc,nuoc loc,ml,,Đồ uống,,true
+7f4b02d7-7c93-4b84-9fd8-fbee974ac65f,Ba chỉ bò mỹ hot pot,ba chi bo my hot pot,g,,Thịt bò & bê,/assets/thit_bo.webp,true
+82de1a34-cd5f-497a-b5c8-95570fe5a6f6,Thịt ba chỉ heo,thit ba chi heo,g,,Thịt heo,/assets/ba_chi.webp,true
+8520330c-9ad5-4580-a899-ef38b46ba7b4,Ba chỉ bò úc,ba chi bo uc,g,,Thịt bò & bê,/assets/thit_bo.webp,true
+90b3396b-1c2c-4884-a726-b0f3c94e0e91,Mì trộn gà sốt kem cà chua,mi tron ga sot kem ca chua,g,,"Bún, mì & phở",/assets/bun.webp,true
+93ded6ac-a453-44e3-9176-1f502e8b64f2,Rau muống,rau muong,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+978db9d2-3162-4385-a385-005fa933dd66,Thịt ba chỉ,thit ba chi,g,,Thịt heo,/assets/ba_chi.webp,true
+afcdda47-b771-4fc4-a593-34f59382f409,Cà chua beef,ca chua beef,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
+b2ada8af-e22b-4775-8fd9-820919e8adab,Ức gà có xương,uc ga co xuong,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+b3e26b2e-e329-4d11-9883-edb1044bb6c2,Ức gà phi lê lớn,uc ga phi le lon,g,,Thịt gia cầm,/assets/thit_ga.webp,true
+bb8fd42f-a14c-4466-896b-074461b7b428,Cá nục sốt cà chua,ca nuc sot ca chua,g,,Cá & hải sản,/assets/hai_san.webp,true
+be7080cf-0063-42f5-9ae8-08243cd636c7,Ba chỉ bò úc thái lát,ba chi bo uc thai lat,g,,Thịt bò & bê,/assets/thit_bo.webp,true
+c868e6a0-94a4-42d4-9363-7d2868adb571,Ba chỉ bò úc cuộn,ba chi bo uc cuon,g,,Thịt bò & bê,/assets/thit_bo.webp,true
+d62208c3-08eb-41c9-ba64-72b16fd9b3c9,Ba chỉ heo rút sườn,ba chi heo rut suon,g,,Thịt heo,/assets/ba_chi.webp,true
+d8b9095a-f2c5-4d0f-ad7e-03f3990ecb2c,Cà chua,ca chua,g,,Rau & quả dùng nấu ăn,/assets/rau.webp,true
